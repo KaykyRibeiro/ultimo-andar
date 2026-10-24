@@ -1,8 +1,9 @@
 # QA_TESTER — Qualidade e testes
 
-- Modelo original: Codex — Sol 6.1, esforço xhigh (`gpt-6.1-sol`, `xhigh`) — **sem cota desde 2026-10-24** (liberação prevista para 24/10/2026 01:10)
-- 1º substituto: Antigravity — Gemini 3.8 Flash (High) (`gemini-3.8-flash-high`) — **sem cota desde 2026-10-24** (reset em ~7 dias)
-- Modelo ativo (último recurso): Claude Code — Opus 5.5 (`claude-opus-5-5`)
+A partir da Etapa 2 (D-017):
+- QA principal: Codex — Sol 6.1, esforço xhigh (`gpt-6.1-sol`, `xhigh`)
+- QA substituto: Claude Code — Opus 5.5 (`claude-opus-5-5`), usado se o Codex ficar sem cota ou falhar
+- Antigravity Gemini 3.8 Flash (High): fora da equipe (sem cota)
 - Execução: terminal próprio no Orca
 
 ## Missão

@@ -17,4 +17,6 @@
 | D-014 | 2026-10-23 | Origem lógica do tiro: Etapa 1 usa pés + mira × 16 (não o ponto `bocaArma` do atlas, que inclui altura visual ≈ −22 y); o projétil nasce visualmente abaixo do cano. Solução definitiva (mira medida a partir de um ombro lógico ou ajuste de atlas) fica para GAME_DESIGNER + GAME_ARTIST | Pendente — provisório aceito para a Etapa 1 | Gerente |
 | D-015 | 2026-10-24 | QA_TESTER substituído: Codex sem cota → Antigravity Gemini 3.8 Flash (High). Se o Antigravity falhar, último recurso: Claude Code Opus 5.5 | Aprovada | Proprietário |
 | D-016 | 2026-10-24 | Antigravity também sem cota → QA_TESTER passa ao último recurso, Claude Code Opus 5.5, para finalizar a T07 | Aprovada | Proprietário |
+| D-017 | 2026-10-24 | Etapa 2: Codex volta como QA principal; Claude Code Opus 5.5 permanece como QA substituto; Antigravity sai da equipe | Aprovada | Proprietário |
+| D-018 | 2026-10-24 | Repositório privado github.com/KaykyRibeiro/ultimo-andar, branch `main` | Aprovada | Proprietário |
 | D-013 | 2026-10-23 | Na Etapa 1 a morte vale só para a sessão de laboratório; a persistência da morte entra na etapa de salvamento local | Adotada para a Etapa 1 | Gerente |
