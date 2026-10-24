@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
     "test:e2e": "playwright test",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "perf": "node tools/perf/medir.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

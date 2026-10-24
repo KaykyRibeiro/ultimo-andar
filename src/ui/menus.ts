@@ -164,6 +164,8 @@ export interface PauseMenuCallbacks {
   resume(): void;
   restart(): void;
   setSetting<K extends keyof HudSettings>(key: K, value: HudSettings[K]): void;
+  /** Ciclo (Etapa 3): "Sair para o menu" no lugar de "Reiniciar arena". */
+  exitToMenu?(): void;
 }
 
 /** Nome completo, classe e elemento de cada espaço (etapa2-inventario.md §4.3); vazio = "—". */
@@ -187,6 +189,13 @@ const CONTROL_ROWS: Array<[string, (b: HudSnapshot['bindings'], slots: Array<Hud
   ['Menus', () => 'Tab · ↑ ↓ · Enter · Espaço · Esc'],
 ];
 
+/** Linhas extras do ciclo (etapa3-ciclo.md §14.4). */
+const CYCLE_CONTROL_ROWS: Array<[string, (b: HudSnapshot['bindings']) => string]> = [
+  ['Interagir (ciclo)', (b) => `${b.interact ?? 'E'} também: portas, terminal, recipiente, arena e elevador de retorno`],
+  ['Balcão', (b) => `[ ] abas · ${b.reload} ${b.heal} ${b.weapon1} ${b.weapon2} ${b.weapon3} como no jogo`],
+  ['Pausa e contagem', () => 'Enter retoma · Esc menu'],
+];
+
 export class PauseMenu {
   readonly overlay = new MenuOverlay('pause-menu', 'Pausa');
   private readonly seedText = el('p', { class: 'menu-foot', 'data-hud': 'pause-seed' });
@@ -197,8 +206,11 @@ export class PauseMenu {
   private readonly volume: HTMLInputElement;
   private readonly volumeValue = el('span', { class: 'num setting-value' });
   private readonly toggles: Record<'reduceShake' | 'reduceFlashes', HTMLButtonElement>;
-  private readonly openers: Record<'controls' | 'settings' | 'confirm', HTMLButtonElement>;
+  private readonly openers: Record<'controls' | 'settings' | 'confirm' | 'exit', HTMLButtonElement>;
   private settings: HudSettings = { volume: 100, reduceShake: false, reduceFlashes: false };
+  private cycle = false;
+  /** Controles/Configurações abertos a partir do menu inicial: Voltar chama isto em vez da raiz da pausa. */
+  private standaloneClose: (() => void) | null = null;
 
   constructor(private readonly cb: PauseMenuCallbacks) {
     const o = this.overlay;
@@ -206,12 +218,14 @@ export class PauseMenu {
       controls: o.button('Controles', () => this.open('controls'), { 'data-hud': 'pause-controls' }),
       settings: o.button('Configurações', () => this.open('settings'), { 'data-hud': 'pause-settings' }),
       confirm: o.button('Reiniciar arena', () => this.open('confirm'), { 'data-hud': 'pause-restart' }),
+      exit: o.button('Sair para o menu', () => this.open('exit'), { 'data-hud': 'pause-exit' }),
     };
+    this.openers.exit.classList.add('hidden');
     const resume = o.button('Continuar', () => cb.resume(), { 'data-hud': 'pause-resume' });
     resume.append(el('span', { class: 'menu-hint' }, ['[Esc]']));
     o.addView('root', [
       el('h2', { class: 'menu-title' }, ['PAUSA']),
-      el('div', { class: 'menu-list' }, [resume, this.openers.controls, this.openers.settings, this.openers.confirm]),
+      el('div', { class: 'menu-list' }, [resume, this.openers.controls, this.openers.settings, this.openers.confirm, this.openers.exit]),
       this.seedText,
       this.smallWarning,
     ]);
@@ -267,25 +281,54 @@ export class PauseMenu {
         o.button('Reiniciar', () => cb.restart(), { 'data-hud': 'confirm-restart' }),
       ]),
     ]);
+
+    o.addView('exit', [
+      el('h2', { class: 'menu-title' }, ['SAIR PARA O MENU']),
+      el('p', { class: 'menu-text' }, [
+        'Sair para o menu? A tentativa continua salva e pode ser retomada. O que aconteceu depois da última gravação pode voltar alguns segundos.',
+      ]),
+      el('div', { class: 'menu-list menu-row' }, [
+        o.button('Cancelar', () => this.back(), { 'data-hud': 'exit-cancel' }),
+        o.button('Sair para o menu', () => cb.exitToMenu?.(), { 'data-hud': 'exit-confirm' }),
+      ]),
+    ]);
   }
 
   get isOpen(): boolean {
     return this.overlay.isOpen;
   }
 
-  show(snap: HudSnapshot, seed: number, scale: number, lab = false): void {
+  /** info: linha do ciclo ("Andar 1 · Exploração · seed … · salvo há 3 s"); sem ela, a pausa da arena (Etapas 1–2). */
+  show(snap: HudSnapshot, seed: number, scale: number, lab = false, info: string | null = null): void {
+    this.standaloneClose = null;
+    this.prepare(snap, scale, info !== null);
+    setText(this.seedText, info ?? `${lab ? 'Laboratório' : 'Arena'} · seed ${seed}`);
+    this.overlay.show('root');
+  }
+
+  /** Atualiza a linha de informação com a pausa aberta (idade da última gravação). */
+  setInfo(info: string): void {
+    if (this.cycle) setText(this.seedText, info);
+  }
+
+  /** Controles ou Configurações direto do menu inicial. */
+  openStandalone(view: 'controls' | 'settings', snap: HudSnapshot, scale: number, onClose: () => void): void {
+    this.prepare(snap, scale, true);
+    this.standaloneClose = onClose;
+    this.overlay.show(view);
+  }
+
+  private prepare(snap: HudSnapshot, scale: number, cycle: boolean): void {
+    this.cycle = cycle;
+    this.openers.confirm.classList.toggle('hidden', cycle);
+    this.openers.exit.classList.toggle('hidden', !cycle);
     this.settings = { ...snap.settings };
     this.renderSettings();
-    setText(this.seedText, `${lab ? 'Laboratório' : 'Arena'} · seed ${seed}`);
     const slots = Array.from({ length: slotCount(snap) }, (_, i) => slotWeapon(snap, i));
     this.smallWarning.classList.toggle('hidden', scale >= 2);
-    this.controlsTable.replaceChildren(
-      ...CONTROL_ROWS.flatMap(([action, value]) => [
-        el('dt', {}, [action]),
-        el('dd', {}, [value(snap.bindings, slots)]),
-      ]),
-    );
-    this.overlay.show('root');
+    const rows: Array<[string, string]> = CONTROL_ROWS.map(([action, value]) => [action, value(snap.bindings, slots)]);
+    if (cycle) rows.push(...CYCLE_CONTROL_ROWS.map(([action, value]): [string, string] => [action, value(snap.bindings)]));
+    this.controlsTable.replaceChildren(...rows.flatMap(([action, value]) => [el('dt', {}, [action]), el('dd', {}, [value])]));
   }
 
   hide(): void {
@@ -295,15 +338,22 @@ export class PauseMenu {
   /** Esc: volta um nível; na raiz, continua. */
   back(): void {
     const view = this.overlay.view;
+    if (this.standaloneClose && (view === 'controls' || view === 'settings')) {
+      const close = this.standaloneClose;
+      this.standaloneClose = null;
+      this.overlay.hide();
+      close();
+      return;
+    }
     if (view === 'root' || view === null) {
       this.cb.resume();
       return;
     }
-    const opener = view === 'controls' || view === 'settings' || view === 'confirm' ? this.openers[view] : undefined;
+    const opener = view === 'controls' || view === 'settings' || view === 'confirm' || view === 'exit' ? this.openers[view] : undefined;
     this.overlay.show('root', opener);
   }
 
-  private open(view: 'controls' | 'settings' | 'confirm'): void {
+  private open(view: 'controls' | 'settings' | 'confirm' | 'exit'): void {
     this.overlay.show(view);
   }
 

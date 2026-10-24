@@ -4,9 +4,15 @@ import type { SolidTag } from '../config';
 import { circleBlockedStatic, isWalkableTile, segmentBlocked, tileCenter, tileOf, type Arena } from './arena';
 import { DEG_TO_RAD } from './math';
 
+/** Etapa 3 acrescenta recipiente de arma, terminal de energia, porta e retorno (spec-ciclo.md, "Objetivos…"). */
+export type InteractionKind = 'weapon' | 'crate' | 'container' | 'terminal' | 'door' | 'return';
+
+/** Desempate de E por tipo no empate exato de distância. */
+const KIND_ORDER: Readonly<Record<InteractionKind, number>> = { weapon: 0, crate: 1, container: 2, terminal: 3, door: 4, return: 5 };
+
 export interface InteractionCandidate {
-  kind: 'weapon' | 'crate';
-  /** instanceId da arma ou da caixa. */
+  kind: InteractionKind;
+  /** instanceId da arma ou da caixa; ID do recipiente/terminal/porta/retorno. */
   id: string;
   pickupId: string | null;
   x: number;
@@ -14,10 +20,10 @@ export interface InteractionCandidate {
   distance: number;
 }
 
-/** Distância crescente; empate exato: arma antes de caixa; depois ID em ordem lexicográfica. */
+/** Distância crescente; empate exato: arma, caixa, recipiente, terminal, porta, retorno; depois ID em ordem lexicográfica. */
 export function compareCandidates(a: InteractionCandidate, b: InteractionCandidate): number {
   if (a.distance !== b.distance) return a.distance - b.distance;
-  if (a.kind !== b.kind) return a.kind === 'weapon' ? -1 : 1;
+  if (a.kind !== b.kind) return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 

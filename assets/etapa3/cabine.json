@@ -1,0 +1,135 @@
+{
+  "frames": {
+    "cabine/interior/f00": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "cabine/interior/f01": {
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "cabine/interior/f02": {
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 320,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "cabine/interior/f03": {
+      "frame": {
+        "x": 320,
+        "y": 192,
+        "w": 320,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  },
+  "meta": {
+    "app": "Ultimo Andar / arte autoral etapa3",
+    "version": "1.0",
+    "image": "cabine.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 640,
+      "h": 384
+    },
+    "scale": "1"
+  }
+}

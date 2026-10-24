@@ -64,6 +64,7 @@ import {
   reloadProgress,
   startReload,
   updateReload,
+  type AcquisitionOrigin,
   type WeaponInstance,
 } from './weapons';
 import { WaveDirector, type WaveHost } from './waves';
@@ -102,7 +103,7 @@ export interface PlayerState {
   flasks: number;
 }
 
-interface Projectile {
+export interface Projectile {
   id: number;
   active: boolean;
   activationId: number;
@@ -118,10 +119,12 @@ interface Projectile {
   critical: boolean;
 }
 
-interface Capsule {
+export interface Capsule {
   id: number;
   key: string;
-  source: 'enemy' | 'crate' | 'qa';
+  source: 'enemy' | 'crate' | 'qa' | 'boss';
+  /** Sala dona (Etapa 3); vazio nas Etapas 1–2. Só a sala ativa coleta; todas envelhecem pelo relógio do andar. */
+  roomId: string;
   x: number;
   y: number;
   /** Passos de combate ativo vividos (inteiro: limiares exatos, sem acúmulo de 1/60). */
@@ -133,9 +136,10 @@ interface Capsule {
   crateId: string | null;
 }
 
-interface Heart {
+export interface Heart {
   id: number;
   key: string;
+  roomId: string;
   x: number;
   y: number;
   /** Passos de combate ativo vividos (inteiro: limiares exatos, sem acúmulo de 1/60). */
@@ -144,19 +148,43 @@ interface Heart {
   enemyId: number | null;
 }
 
-interface GroundWeapon {
+export interface GroundWeapon {
   pickupId: string;
   instanceId: string;
+  roomId: string;
   x: number;
   y: number;
 }
 
-interface Crate {
+export interface Crate {
   instanceId: string;
+  roomId: string;
   x: number;
   y: number;
   opened: boolean;
   capsuleIds: number[];
+  /** Lote fixo e espalhamento (Etapa 2: 6 em um anel; caixas de B001: 12 em dois anéis). */
+  capsules: number;
+  radii: number[];
+  angles: number[];
+  /** Caixa de boss travada até o limiar de vida (Etapa 3); as demais nascem destravadas. */
+  unlocked: boolean;
+}
+
+/** Alvo de projétil aliado além dos inimigos do pool (Etapa 3: B001). */
+export interface ProjectileTarget {
+  id: number;
+  x: number;
+  y: number;
+  r: number;
+  damageable(): boolean;
+  hit(base: number, proj: Projectile): void;
+}
+
+/** Fonte do dano em P07 para a tela de morte e as estatísticas. */
+export interface DamageSource {
+  attackName: string;
+  enemyName: string;
 }
 
 interface Comparison {
@@ -201,23 +229,23 @@ export class Simulation {
   slots: Array<WeaponInstance | null> = [];
   activeSlot = 0;
   readonly enemies: Enemy[] = [];
-  private readonly projectiles: Projectile[] = [];
+  protected readonly projectiles: Projectile[] = [];
   /** Registros vivos; nunca descartados por falta de espaço (O-01). */
-  private capsules: Capsule[] = [];
-  private hearts: Heart[] = [];
+  protected capsules: Capsule[] = [];
+  protected hearts: Heart[] = [];
   capsuleCapacity = 0;
   heartCapacity = 0;
   /** Registro autoritativo por instanceId (espaço ou chão). */
-  private readonly weaponRecords = new Map<string, WeaponInstance>();
-  private usedInstanceIds = new Set<string>();
-  private groundWeapons: GroundWeapon[] = [];
-  private crates: Crate[] = [];
-  private comparison: Comparison | null = null;
+  protected readonly weaponRecords = new Map<string, WeaponInstance>();
+  protected usedInstanceIds = new Set<string>();
+  protected groundWeapons: GroundWeapon[] = [];
+  protected crates: Crate[] = [];
+  protected comparison: Comparison | null = null;
   /** Tick em que o hold de E começou a contar (inteiro: progresso e confirmação sem erro de 1/60). */
-  private holdStart: number | null = null;
+  protected holdStart: number | null = null;
   /** Pressão consumida com E ainda segurado. */
-  private requiresRelease = false;
-  private pendingPress = false;
+  protected requiresRelease = false;
+  protected pendingPress = false;
   waves!: WaveDirector;
   killedTotal = 0;
   materializedTotal = 0;
@@ -226,36 +254,36 @@ export class Simulation {
   criticalEnabled = true;
   playerInvulnerable = false;
 
-  private rng!: Rng;
-  private heartRng!: Rng;
-  private heartRollOverrides: number[] = [];
-  private actions: InputAction[] = [];
-  private nextEnemyId = 1;
-  private nextProjectileId = 1;
-  private nextActivationId = 1;
-  private nextCapsuleId = 1;
-  private nextHeartId = 1;
-  private nextQaId = 1;
-  private nextAttackId = 1;
-  private spawnOrder = 0;
-  private rewardedEnemyIds = new Set<number>();
-  private wasFireHeld = false;
-  private lastFireBlocked = false;
-  private assetErrorReported = new Set<string>();
-  private damageLog: Array<DeathCause & { time: number }> = [];
-  private lastHit: DeathCause | null = null;
+  protected rng!: Rng;
+  protected heartRng!: Rng;
+  protected heartRollOverrides: number[] = [];
+  protected actions: InputAction[] = [];
+  protected nextEnemyId = 1;
+  protected nextProjectileId = 1;
+  protected nextActivationId = 1;
+  protected nextCapsuleId = 1;
+  protected nextHeartId = 1;
+  protected nextQaId = 1;
+  protected nextAttackId = 1;
+  protected spawnOrder = 0;
+  protected rewardedEnemyIds = new Set<number>();
+  protected wasFireHeld = false;
+  protected lastFireBlocked = false;
+  protected assetErrorReported = new Set<string>();
+  protected damageLog: Array<DeathCause & { time: number }> = [];
+  protected lastHit: DeathCause | null = null;
   /** Abates de E001 de onda (a tela de morte compara com o total das ondas). */
-  private waveKills = 0;
+  protected waveKills = 0;
   /** Cápsulas já anunciadas como "reserva cheia" para a instância ativa atual. */
-  private reserveFullNotified = new Set<number>();
-  private reserveFullInstance = '';
+  protected reserveFullNotified = new Set<number>();
+  protected reserveFullInstance = '';
   /** Corações já anunciados como "vida cheia" enquanto ao alcance. */
-  private fullHealthNotified = new Set<number>();
+  protected fullHealthNotified = new Set<number>();
 
-  private readonly eventListeners = new Set<(e: GameEvent) => void>();
-  private pendingEvents: GameEvent[] = [];
-  private readonly eventLog: Array<GameEvent & { index: number }> = [];
-  private eventIndex = 0;
+  protected readonly eventListeners = new Set<(e: GameEvent) => void>();
+  protected pendingEvents: GameEvent[] = [];
+  protected readonly eventLog: Array<GameEvent & { index: number }> = [];
+  protected eventIndex = 0;
 
   constructor(cfg: GameConfig, seed: number = cfg.seed) {
     this.cfg = cfg;
@@ -273,6 +301,70 @@ export class Simulation {
 
   get time(): number {
     return this.tick * this.dt;
+  }
+
+  // ---------------------------------------------------------------- ganchos (Etapa 3 sobrescreve; Etapas 1–2 usam o padrão)
+
+  /** Sala ativa (Etapa 3); vazio nas Etapas 1–2. */
+  protected currentRoomId(): string {
+    return '';
+  }
+
+  /** Idade dos pickups conta neste passo (estado no início do passo). Etapa 2: tudo menos LOOT. */
+  protected pickupClockRunning(): boolean {
+    return this.waves.phase !== 'loot';
+  }
+
+  /** Coleta automática e E permitidos (Etapa 3 bloqueia o primeiro segundo de SAQUE). */
+  protected collectionAllowed(): boolean {
+    return true;
+  }
+
+  protected extraInteractionCandidates(): InteractionCandidate[] {
+    return [];
+  }
+
+  /** Pressão de E num alvo que não é arma nem caixa (Etapa 3: recipiente, terminal, porta, retorno). */
+  protected pressSpecial(_target: InteractionCandidate): void {}
+
+  protected projectileExtraTargets(): ProjectileTarget[] {
+    return [];
+  }
+
+  /** Ativação que acertou ao menos um alvo (precisão da Etapa 3). */
+  protected onActivationHit(_activationId: number): void {}
+
+  /** IA de inimigos que não são E001 (Etapa 3: E002). */
+  protected updateOtherEnemy(_e: Enemy): void {}
+
+  protected otherEnemyStateProgress(_e: Enemy): number {
+    return 0;
+  }
+
+  /** Campos de onda do evento playerDied (Etapa 3 usa as salas do andar). */
+  protected deathEventFields(): { waveIndex: number; kills: number; totalEnemies: number; activeSeconds: number } {
+    return {
+      waveIndex: Math.max(0, this.waves.waveIndex + 1),
+      kills: this.waveKills,
+      totalEnemies: this.cfg.arena.waves.definitions.reduce((n, w) => n + w.spawnPointOrder.length, 0),
+      activeSeconds: this.time,
+    };
+  }
+
+  protected makeCrate(instanceId: string, roomId: string, x: number, y: number, extra: Partial<Pick<Crate, 'capsules' | 'radii' | 'angles' | 'unlocked'>> = {}): Crate {
+    const sv = this.cfg.survival.supplies;
+    return {
+      instanceId,
+      roomId,
+      x,
+      y,
+      opened: false,
+      capsuleIds: [],
+      capsules: extra.capsules ?? sv.capsulesPerCrate,
+      radii: extra.radii ?? [sv.scatterRadius],
+      angles: extra.angles ?? [...sv.scatterAnglesDegrees],
+      unlocked: extra.unlocked ?? true,
+    };
   }
 
   /** Armas ocupando espaço, indexadas pelo espaço (prefixo). */
@@ -357,9 +449,9 @@ export class Simulation {
     for (const g of sv.groundWeapons) {
       const w = this.createRecord(g.instanceId, g.definitionId, g.magazine, g.reserve, { kind: 'ground', position: { ...g.position } });
       if (!w) throw new Error(`arma do chão inválida: ${g.instanceId}`);
-      this.groundWeapons.push({ pickupId: g.pickupId, instanceId: g.instanceId, x: g.position.x, y: g.position.y });
+      this.groundWeapons.push({ pickupId: g.pickupId, instanceId: g.instanceId, roomId: '', x: g.position.x, y: g.position.y });
     }
-    this.crates = sv.crates.map((c) => ({ instanceId: c.instanceId, x: c.position.x, y: c.position.y, opened: false, capsuleIds: [] }));
+    this.crates = sv.crates.map((c) => this.makeCrate(c.instanceId, '', c.position.x, c.position.y));
     this.comparison = null;
     this.holdStart = null;
     this.requiresRelease = false;
@@ -454,12 +546,12 @@ export class Simulation {
     return origin ? shoulderOf(p, origin) : { x: p.x, y: p.y };
   }
 
-  private updateAimFromInput(): void {
+  protected updateAimFromInput(): void {
     const p = this.player;
     p.aim = updateAim(p.aim, this.aimReference(), { x: this.input.aimX, y: this.input.aimY }, this.cfg.aim);
   }
 
-  private processActions(): void {
+  protected processActions(): void {
     const actions = this.actions;
     this.actions = [];
     for (const a of actions) {
@@ -470,10 +562,10 @@ export class Simulation {
           this.selectSlot(Number(a.slice(-1)) - 1);
           break;
         case 'weapon-next':
-          this.switchWeapon((this.activeSlot + 1) % this.weapons.length);
+          if (this.weapons.length > 0) this.switchWeapon((this.activeSlot + 1) % this.weapons.length);
           break;
         case 'weapon-prev':
-          this.switchWeapon((this.activeSlot - 1 + this.weapons.length) % this.weapons.length);
+          if (this.weapons.length > 0) this.switchWeapon((this.activeSlot - 1 + this.weapons.length) % this.weapons.length);
           break;
         case 'reload':
           this.requestReload();
@@ -502,7 +594,7 @@ export class Simulation {
     }
   }
 
-  private selectSlot(slot: number): void {
+  protected selectSlot(slot: number): void {
     if (slot < 0 || slot >= this.slots.length) return;
     if (!this.slots[slot]) {
       // Espaço vazio: não muda a ativa, não cria arma, não dá carga.
@@ -512,7 +604,7 @@ export class Simulation {
     this.switchWeapon(slot);
   }
 
-  private switchWeapon(slot: number): void {
+  protected switchWeapon(slot: number): void {
     if (slot === this.activeSlot || slot < 0 || !this.slots[slot]) return;
     const from = this.activeSlot;
     this.cancelInteraction('active-slot-change');
@@ -521,9 +613,14 @@ export class Simulation {
     this.emit({ type: 'weaponSwitched', from, to: slot, weaponId: this.activeWeapon.def.id });
   }
 
-  private requestReload(): void {
+  protected requestReload(): void {
     const p = this.player;
-    const w = this.activeWeapon;
+    const w = this.slots[this.activeSlot];
+    // Etapa 3: depois de vender a última arma o inventário pode ficar vazio.
+    if (!w) {
+      this.emit({ type: 'reloadRejected', slot: this.activeSlot, reason: 'state' });
+      return;
+    }
     if (p.dashActive || p.healing || !canStartReload(w)) {
       const reason =
         p.dashActive || p.healing || w.reload !== 'none'
@@ -538,18 +635,18 @@ export class Simulation {
     this.emit({ type: 'reloadStarted', slot: this.activeSlot, waitingCadence: w.reload === 'waiting-cadence' });
   }
 
-  private cancelActiveReload(reason: ReloadCancelReason): void {
-    const w = this.activeWeapon;
-    if (cancelReload(w)) this.emit({ type: 'reloadCancelled', slot: this.activeSlot, reason });
+  protected cancelActiveReload(reason: ReloadCancelReason): void {
+    const w = this.slots[this.activeSlot];
+    if (w && cancelReload(w)) this.emit({ type: 'reloadCancelled', slot: this.activeSlot, reason });
   }
 
-  private cancelHeal(reason: HealInterruptReason): void {
+  protected cancelHeal(reason: HealInterruptReason): void {
     if (!this.player.healing) return;
     this.player.healing = false;
     this.emit({ type: 'healInterrupted', reason });
   }
 
-  private requestDash(): void {
+  protected requestDash(): void {
     const p = this.player;
     const d = this.cfg.player.dash;
     if (p.dashActive || p.dashCharges <= 0) {
@@ -587,7 +684,7 @@ export class Simulation {
     });
   }
 
-  private requestHeal(): void {
+  protected requestHeal(): void {
     const p = this.player;
     if (p.dashActive || p.healing || p.flasks <= 0 || p.health >= this.cfg.player.maxHealth) {
       const reason = p.dashActive ? 'dash' : p.healing ? 'state' : p.flasks <= 0 ? 'noFlask' : 'fullHealth';
@@ -601,7 +698,7 @@ export class Simulation {
     this.emit({ type: 'healStarted' });
   }
 
-  private tryFire(): void {
+  protected tryFire(): void {
     const held = this.input.fire;
     const pressed = held && !this.wasFireHeld;
     this.wasFireHeld = held;
@@ -610,8 +707,12 @@ export class Simulation {
       return;
     }
     const p = this.player;
-    const w = this.activeWeapon;
+    const w = this.slots[this.activeSlot];
     const now = this.time;
+    if (!w) {
+      if (pressed) this.emit({ type: 'shotRejected', slot: this.activeSlot, reason: 'empty' });
+      return;
+    }
     // Entradas durante dash/cura/recarga não ficam guardadas para depois.
     if (p.dashActive || p.healing || w.reload !== 'none') {
       if (pressed) this.emit({ type: 'shotRejected', slot: this.activeSlot, reason: 'blocked' });
@@ -686,7 +787,7 @@ export class Simulation {
 
   // ---------------------------------------------------------------- jogador
 
-  private updatePlayerMovement(): void {
+  protected updatePlayerMovement(): void {
     const p = this.player;
     if (!p.alive) {
       p.moving = false;
@@ -739,7 +840,7 @@ export class Simulation {
     return this.playerInvulnerable || this.isDashInvulnerable() || this.isPostDamageProtected();
   }
 
-  private damagePlayer(amount: number, attackId: number, enemyId: number): 'hit' | 'blocked' {
+  protected damagePlayer(amount: number, attackId: number, enemyId: number, source: DamageSource = { attackName: E001_ATTACK_NAME, enemyName: this.cfg.enemy.name }): 'hit' | 'blocked' {
     const p = this.player;
     if (this.isPlayerProtected()) {
       // Impacto bloqueado não renova nem soma proteção.
@@ -748,7 +849,7 @@ export class Simulation {
     }
     p.health -= amount;
     p.postDamageUntil = this.time + this.cfg.player.postDamageProtectionSeconds;
-    const cause: DeathCause = { attackName: E001_ATTACK_NAME, enemyName: this.cfg.enemy.name, amount };
+    const cause: DeathCause = { attackName: source.attackName, enemyName: source.enemyName, amount, ...(this.cfg.stage === 3 ? { label: source.attackName } : {}) };
     this.lastHit = cause;
     this.damageLog.push({ time: this.time, ...cause });
     while (this.damageLog.length > 0 && (this.damageLog[0]?.time ?? 0) < this.time - DEATH_RECAP_WINDOW_SECONDS - TIME_EPS) {
@@ -769,7 +870,7 @@ export class Simulation {
     return 'hit';
   }
 
-  private killPlayer(): void {
+  protected killPlayer(): void {
     const p = this.player;
     if (!p.alive) return;
     p.health = 0;
@@ -786,16 +887,13 @@ export class Simulation {
       type: 'playerDied',
       cause: this.lastHit,
       topDamageLast5s: this.topDamageContributor(),
-      waveIndex: Math.max(0, this.waves.waveIndex + 1),
-      kills: this.waveKills,
-      totalEnemies: this.cfg.arena.waves.definitions.reduce((n, w) => n + w.spawnPointOrder.length, 0),
-      activeSeconds: this.time,
+      ...this.deathEventFields(),
       seed: this.seed,
     });
   }
 
   /** Maior fonte de dano nos últimos 5 s de tempo ativo antes da morte. */
-  private topDamageContributor(): DamageContributor | null {
+  protected topDamageContributor(): DamageContributor | null {
     const from = this.time - DEATH_RECAP_WINDOW_SECONDS - TIME_EPS;
     const byName = new Map<string, DamageContributor>();
     for (const d of this.damageLog) {
@@ -811,11 +909,11 @@ export class Simulation {
   }
 
   /** Confirmações após impactos, pickups e E: recarga, cura e cargas de dash (morte já prevaleceu). */
-  private confirmTimers(): void {
+  protected confirmTimers(): void {
     const p = this.player;
     const now = this.time;
-    const w = this.activeWeapon;
-    const transferred = updateReload(w, now);
+    const w = this.slots[this.activeSlot];
+    const transferred = w ? updateReload(w, now) : null;
     if (transferred !== null) this.emit({ type: 'reloadCompleted', slot: this.activeSlot, transferred });
 
     const h = this.cfg.player.healing;
@@ -844,7 +942,7 @@ export class Simulation {
 
   // ---------------------------------------------------------------- projéteis
 
-  private spawnProjectile(def: WeaponDef, slot: number, activationId: number, critical: boolean, angleDeg: number, muzzle: Vec2): void {
+  protected spawnProjectile(def: WeaponDef, slot: number, activationId: number, critical: boolean, angleDeg: number, muzzle: Vec2): void {
     let proj = this.projectiles.find((q) => !q.active);
     if (!proj) {
       // Pool fixo: recicla o projétil mais antigo (maior distância percorrida).
@@ -878,7 +976,7 @@ export class Simulation {
     }
   }
 
-  private updateProjectiles(): void {
+  protected updateProjectiles(): void {
     for (const proj of this.projectiles) {
       if (!proj.active) continue;
       const len = Math.min(proj.def.projectileSpeed * this.dt, proj.def.range - proj.traveled);
@@ -896,29 +994,34 @@ export class Simulation {
    * Resolve impactos ao longo de (x,y) → (x+dx, y+dy) pelo primeiro tempo de impacto.
    * Cobertura vence empate e bloqueia o que está atrás. Retorna false se o projétil foi destruído.
    */
-  private resolveProjectileSegment(proj: Projectile, dx: number, dy: number, includeCover: boolean): boolean {
+  protected resolveProjectileSegment(proj: Projectile, dx: number, dy: number, includeCover: boolean): boolean {
     const r = proj.def.projectileRadius;
     let coverT = Infinity;
     if (includeCover) {
       const hit = sweepCircleStatic(this.arena, proj.x, proj.y, dx, dy, r, this.cfg.combat.projectileBlockTags);
       if (hit) coverT = hit.t;
     }
-    const hits: Array<{ t: number; e: Enemy }> = [];
-    const er = this.cfg.enemy.radius;
+    const hits: Array<{ t: number; target: ProjectileTarget }> = [];
+    const consider = (target: ProjectileTarget): void => {
+      if (!target.damageable() || proj.hitIds.includes(target.id)) return;
+      const h = segmentHit(lineCircle(proj.x, proj.y, dx, dy, target.x, target.y, r + target.r));
+      if (h && h.t < coverT) hits.push({ t: h.t, target });
+    };
     for (const e of this.enemies) {
-      if (!isDamageable(e) || proj.hitIds.includes(e.id)) continue;
-      const h = segmentHit(lineCircle(proj.x, proj.y, dx, dy, e.x, e.y, r + er));
-      if (h && h.t < coverT) hits.push({ t: h.t, e });
-    }
-    hits.sort((a, b) => a.t - b.t || a.e.id - b.e.id);
-    for (const { t, e } of hits) {
       if (!isDamageable(e)) continue;
+      consider({ id: e.id, x: e.x, y: e.y, r: e.radius, damageable: () => isDamageable(e), hit: (base, q) => this.damageEnemy(e, base, q) });
+    }
+    for (const target of this.projectileExtraTargets()) consider(target);
+    hits.sort((a, b) => a.t - b.t || a.target.id - b.target.id);
+    for (const { t, target } of hits) {
+      if (!target.damageable()) continue;
       const base =
         proj.def.kind === 'pierce' && proj.hitIds.length > 0
           ? proj.def.damagePerProjectile * proj.def.secondTargetDamageMultiplier
           : proj.def.damagePerProjectile;
-      proj.hitIds.push(e.id);
-      this.damageEnemy(e, base, proj);
+      proj.hitIds.push(target.id);
+      this.onActivationHit(proj.activationId);
+      target.hit(base, proj);
       if (proj.hitIds.length >= proj.def.maxDistinctTargetsPerProjectile) {
         proj.x += dx * t;
         proj.y += dy * t;
@@ -935,12 +1038,12 @@ export class Simulation {
     return true;
   }
 
-  private damageEnemy(e: Enemy, base: number, proj: Projectile): void {
+  protected damageEnemy(e: Enemy, base: number, proj: Projectile): void {
     const c = this.cfg.combat;
     const amount = computeDamage(base, {
       instancePower: c.instancePower,
       elementMultiplier: c.physicalVsPhysicalMultiplier,
-      armor: this.cfg.enemy.armor,
+      armor: e.armor,
       phaseVulnerability: c.phaseVulnerability,
       criticalMultiplier: proj.critical ? c.criticalMultiplier : null,
     });
@@ -958,7 +1061,7 @@ export class Simulation {
   }
 
   /** DEAD prevalece: cancela ataque, remove o corpo e recompensa uma única vez por instância (cápsula + rolagem de coração). */
-  private killEnemy(e: Enemy): void {
+  protected killEnemy(e: Enemy): void {
     if (e.state === 'DEAD') return;
     e.state = 'DEAD';
     e.active = false;
@@ -970,6 +1073,11 @@ export class Simulation {
     this.rewardedEnemyIds.add(e.id);
     // Morte elegível: o ponto dos pés de E001 é sempre chão válido; se não for, o centro livre mais próximo.
     const point = nearestFreePoint(this.arena, e.x, e.y, 0, this.cfg.combat.pickupBlockTags) ?? { x: e.x, y: e.y };
+    this.rewardEnemy(e, point);
+  }
+
+  /** Recompensa única da morte elegível: cápsula + rolagem de coração (Etapa 3 acrescenta moeda e pontos). */
+  protected rewardEnemy(e: Enemy, point: Vec2): void {
     this.addCapsule(point.x, point.y, { source: 'enemy', key: `enemy-${e.id}`, enemyId: e.id, crateId: null, collectableTick: this.tick });
     const hearts = this.cfg.survival.hearts;
     if (hearts.dropChance > 0 && hearts.enemyClass !== '') {
@@ -978,22 +1086,22 @@ export class Simulation {
     }
   }
 
-  private nextHeartRoll(): number {
+  protected nextHeartRoll(): number {
     const forced = this.heartRollOverrides.shift();
     return forced ?? this.heartRng.next();
   }
 
   // ---------------------------------------------------------------- inimigos
 
-  private enemyBodies(exclude: Enemy | null): Body[] {
+  protected enemyBodies(exclude: Enemy | null): Body[] {
     const bodies: Body[] = [];
     for (const e of this.enemies) {
-      if (e !== exclude && isDamageable(e)) bodies.push({ id: e.id, x: e.x, y: e.y, r: this.cfg.enemy.radius });
+      if (e !== exclude && isDamageable(e)) bodies.push({ id: e.id, x: e.x, y: e.y, r: e.radius });
     }
     return bodies;
   }
 
-  private readonly enemyCtx: EnemyContext = {
+  protected readonly enemyCtx: EnemyContext = {
     time: 0,
     dt: 0,
     cfg: null as unknown as EnemyContext['cfg'],
@@ -1003,7 +1111,7 @@ export class Simulation {
     move: (e, dx, dy) => {
       const bodies = this.enemyBodies(e);
       if (this.player.alive) bodies.push({ id: PLAYER_BODY_ID, x: this.player.x, y: this.player.y, r: this.player.r });
-      const next = moveCircle(this.arena, e, dx, dy, this.cfg.enemy.radius, this.cfg.combat.movementSolidTags, bodies, e.id, this.cfg.combat.clearanceEpsilon);
+      const next = moveCircle(this.arena, e, dx, dy, e.radius, this.cfg.combat.movementSolidTags, bodies, e.id, this.cfg.combat.clearanceEpsilon);
       e.x = next.x;
       e.y = next.y;
     },
@@ -1012,7 +1120,7 @@ export class Simulation {
     onTelegraph: (e, center, radius) => this.emit({ type: 'enemyTelegraph', enemyId: e.id, x: center.x, y: center.y, radius }),
   };
 
-  private waypoint(e: Enemy, target: Vec2): Vec2 {
+  protected waypoint(e: Enemy, target: Vec2): Vec2 {
     const r = this.cfg.enemy.radius;
     const tags = this.cfg.combat.movementSolidTags;
     const clear = (to: Vec2) => sweepCircleStatic(this.arena, e.x, e.y, to.x - e.x, to.y - e.y, r, tags) === null;
@@ -1030,7 +1138,7 @@ export class Simulation {
     return first ? tileCenter(this.arena, first.tx, first.ty) : target;
   }
 
-  private enemyAttack(e: Enemy, center: Vec2, radius: number): AttackOutcome {
+  protected enemyAttack(e: Enemy, center: Vec2, radius: number): AttackOutcome {
     const p = this.player;
     if (!p.alive) return 'miss';
     if (!circlesOverlap(center.x, center.y, radius, p.x, p.y, p.r)) return 'miss';
@@ -1039,7 +1147,7 @@ export class Simulation {
     return this.damagePlayer(this.cfg.enemy.damage, e.attackId, e.id);
   }
 
-  private updateEnemies(): void {
+  protected updateEnemies(): void {
     const ctx = this.enemyCtx;
     ctx.time = this.time;
     ctx.dt = this.dt;
@@ -1054,13 +1162,18 @@ export class Simulation {
         this.updateSpawnWarning(e);
         continue;
       }
+      if (e.kind !== 'E001') {
+        this.updateOtherEnemy(e);
+        ctx.player.alive = this.player.alive;
+        continue;
+      }
       updateEnemy(e, ctx);
       // A mordida pode ter matado P07 neste passo.
       ctx.player.alive = this.player.alive;
     }
   }
 
-  private updateSpawnWarning(e: Enemy): void {
+  protected updateSpawnWarning(e: Enemy): void {
     e.stateElapsed += this.dt;
     const point: SpawnPoint = { id: e.spawnPointId ?? '', x: e.x, y: e.y };
     if (!this.isSpawnPointValid(point, e)) {
@@ -1078,7 +1191,7 @@ export class Simulation {
     }
   }
 
-  private isSpawnPointValid(point: SpawnPoint, self: Enemy | null): boolean {
+  protected isSpawnPointValid(point: SpawnPoint, self: Enemy | null): boolean {
     const w = this.cfg.arena.waves;
     if (circleBlockedStatic(this.arena, point.x, point.y, this.cfg.enemy.radius, this.cfg.combat.movementSolidTags)) return false;
     const p = this.player;
@@ -1090,15 +1203,20 @@ export class Simulation {
     return true;
   }
 
-  private allocEnemy(): Enemy | null {
+  protected allocEnemy(): Enemy | null {
     return this.enemies.find((e) => !e.active) ?? null;
   }
 
-  private initEnemy(e: Enemy, x: number, y: number, state: 'SPAWN_WARNING' | 'IDLE', spawnPointId: string | null, fromWave: boolean): void {
+  protected initEnemy(e: Enemy, x: number, y: number, state: 'SPAWN_WARNING' | 'IDLE', spawnPointId: string | null, fromWave: boolean): void {
     const fresh = createEnemySlot();
     Object.assign(e, fresh);
     e.id = this.nextEnemyId++;
     e.active = true;
+    e.kind = 'E001';
+    e.radius = this.cfg.enemy.radius;
+    e.armor = this.cfg.enemy.armor;
+    e.origin = fromWave ? 'wave' : 'qa';
+    e.roomId = this.currentRoomId();
     e.state = state;
     e.x = x;
     e.y = y;
@@ -1112,7 +1230,7 @@ export class Simulation {
     e.facing = 4;
   }
 
-  private readonly waveHost: WaveHost = createWaveHost(this, {
+  protected readonly waveHost: WaveHost = createWaveHost(this, {
     isSpawnPointValid: (point) => this.isSpawnPointValid(point, null),
     waveThreatCount: () => this.enemies.filter((e) => e.active && e.fromWave).length,
     createWarning: (point) => {
@@ -1129,7 +1247,7 @@ export class Simulation {
   // ---------------------------------------------------------------- pickups: registros e pools
 
   /** Garante capacidade para `needed` registros vivos, crescendo por fator (sem teto, sem evicção). */
-  private ensureCapacity(pool: 'capsule' | 'heart', needed: number): void {
+  protected ensureCapacity(pool: 'capsule' | 'heart', needed: number): void {
     const factor = this.cfg.survival.capsules.poolGrowthFactor;
     const current = pool === 'capsule' ? this.capsuleCapacity : this.heartCapacity;
     const next = grownCapacity(current, needed, factor);
@@ -1139,33 +1257,34 @@ export class Simulation {
     this.emit({ type: 'pickupPoolGrown', pool, capacity: next });
   }
 
-  private addCapsule(
+  protected addCapsule(
     x: number,
     y: number,
-    meta: { source: Capsule['source']; key: string; enemyId: number | null; crateId: string | null; collectableTick: number },
+    meta: { source: Capsule['source']; key: string; enemyId: number | null; crateId: string | null; collectableTick: number; roomId?: string },
   ): number {
     this.ensureCapacity('capsule', this.capsules.length + 1);
-    const c: Capsule = { id: this.nextCapsuleId++, x, y, ageTicks: 0, bornTick: this.tick, ...meta };
+    const c: Capsule = { id: this.nextCapsuleId++, x, y, ageTicks: 0, bornTick: this.tick, ...meta, roomId: meta.roomId ?? this.currentRoomId() };
     this.capsules.push(c);
     this.emit({ type: 'capsuleSpawned', capsuleId: c.id, enemyId: c.enemyId, x, y, key: c.key, source: c.source, crateId: c.crateId });
     return c.id;
   }
 
-  private addHeart(x: number, y: number, enemyId: number | null, key: string): number {
+  protected addHeart(x: number, y: number, enemyId: number | null, key: string): number {
     this.ensureCapacity('heart', this.hearts.length + 1);
-    const h: Heart = { id: this.nextHeartId++, key, x, y, ageTicks: 0, bornTick: this.tick, enemyId };
+    const h: Heart = { id: this.nextHeartId++, key, roomId: this.currentRoomId(), x, y, ageTicks: 0, bornTick: this.tick, enemyId };
     this.hearts.push(h);
     this.emit({ type: 'heartSpawned', heartId: h.id, enemyId, x, y });
     return h.id;
   }
 
-  private createRecord(
+  protected createRecord(
     instanceId: string,
     definitionId: WeaponId,
     magazine: number,
     reserve: number,
     location: WeaponInstance['location'],
     affixes?: readonly unknown[],
+    acquisition: { acquisitionOrigin: AcquisitionOrigin; priceActuallyPaid?: number | null } = { acquisitionOrigin: location.kind === 'ground' ? 'found' : 'initial' },
   ): WeaponInstance | null {
     if (this.usedInstanceIds.has(instanceId)) return null;
     const sv = this.cfg.survival;
@@ -1180,6 +1299,7 @@ export class Simulation {
       location,
       nextActivationAt: sv.defaultNextActivationAt,
       ...(affixes ? { affixes } : {}),
+      ...acquisition,
     });
     if (!w) return null;
     this.usedInstanceIds.add(instanceId);
@@ -1190,11 +1310,13 @@ export class Simulation {
   // ---------------------------------------------------------------- pickups: expiração e coleta automática
 
   /** Expiração → corações → cápsulas, por ID estável (ordem de criação). Só com P07 viva. */
-  private updatePickups(): void {
+  protected updatePickups(): void {
     const p = this.player;
     const sv = this.cfg.survival;
     // Idade pelo estado no início do passo (as ondas só avançam no fim): LOOT congela a partir do passo seguinte.
-    const countsTime = this.waves.phase !== 'loot';
+    const countsTime = this.pickupClockRunning();
+    const room = this.currentRoomId();
+    const collect = this.collectionAllowed();
     const age = <T extends { ageTicks: number; bornTick: number }>(item: T): void => {
       if (countsTime && item.bornTick !== this.tick) item.ageTicks++;
     };
@@ -1218,6 +1340,7 @@ export class Simulation {
     const max = this.cfg.player.maxHealth;
     const tags = this.cfg.combat.pickupBlockTags;
     this.hearts = this.hearts.filter((h) => {
+      if (!collect || h.roomId !== room) return true;
       if (reachable(this.arena, p, h, sv.hearts.pickupRadius, tags) === null) {
         this.fullHealthNotified.delete(h.id);
         return true;
@@ -1237,14 +1360,16 @@ export class Simulation {
     });
 
     // Cápsulas: uma carga para a reserva da ativa no instante da coleta; reserva cheia = fica no chão.
-    const w = this.activeWeapon;
+    const w = this.slots[this.activeSlot];
+    // Sem arma (Etapa 3, depois de vender a última): cápsulas ficam no chão.
+    if (!w) return;
     if (this.reserveFullInstance !== w.instanceId) {
       this.reserveFullInstance = w.instanceId;
       this.reserveFullNotified.clear();
     }
     const pickR = sv.capsules.pickupRadius;
     this.capsules = this.capsules.filter((c) => {
-      if (this.tick < c.collectableTick) return true;
+      if (!collect || c.roomId !== room || this.tick < c.collectableTick) return true;
       if (distSq(p.x, p.y, c.x, c.y) > pickR * pickR || segmentBlocked(this.arena, p.x, p.y, c.x, c.y, tags)) {
         this.reserveFullNotified.delete(c.id);
         return true;
@@ -1271,15 +1396,18 @@ export class Simulation {
     const r = this.cfg.survival.interaction.radius;
     const tags = this.cfg.combat.pickupBlockTags;
     const out: InteractionCandidate[] = [];
+    const room = this.currentRoomId();
     for (const g of this.groundWeapons) {
+      if (g.roomId !== room) continue;
       const d = reachable(this.arena, p, g, r, tags);
       if (d !== null) out.push({ kind: 'weapon', id: g.instanceId, pickupId: g.pickupId, x: g.x, y: g.y, distance: d });
     }
     for (const c of this.crates) {
-      if (c.opened) continue;
+      if (c.opened || !c.unlocked || c.roomId !== room) continue;
       const d = reachable(this.arena, p, c, r, tags);
       if (d !== null) out.push({ kind: 'crate', id: c.instanceId, pickupId: null, x: c.x, y: c.y, distance: d });
     }
+    out.push(...this.extraInteractionCandidates());
     return out.sort(compareCandidates);
   }
 
@@ -1294,12 +1422,12 @@ export class Simulation {
     return this.interactionCandidates()[0] ?? null;
   }
 
-  private freeSlot(): number {
+  protected freeSlot(): number {
     return this.slots.findIndex((s) => s === null);
   }
 
   /** Cancela comparação e hold; exige soltar E se ainda estiver segurado. */
-  private cancelInteraction(reason: ComparisonCancelReason): void {
+  protected cancelInteraction(reason: ComparisonCancelReason): void {
     if (this.holdStart !== null || this.comparison) this.requiresRelease = this.input.interact;
     this.holdStart = null;
     const c = this.comparison;
@@ -1308,7 +1436,7 @@ export class Simulation {
     this.emit({ type: 'comparisonCancelled', reason, pickupId: c.pickupId });
   }
 
-  private comparisonInvalid(c: Comparison): ComparisonCancelReason | null {
+  protected comparisonInvalid(c: Comparison): ComparisonCancelReason | null {
     const g = this.groundWeapons.find((k) => k.instanceId === c.instanceId);
     if (!g || this.freeSlot() !== -1 || !this.slots[c.slot]) return 'target-invalid';
     if (this.activeSlot !== c.slot) return 'active-slot-change';
@@ -1318,14 +1446,14 @@ export class Simulation {
     return null;
   }
 
-  private holdProgress(): number {
+  protected holdProgress(): number {
     if (this.holdStart === null) return 0;
     const hold = this.cfg.survival.interaction.confirmHoldSeconds;
     const holdTicks = this.ticksOf(hold);
     return holdTicks > 0 ? Math.max(0, Math.min(1, (this.tick - this.holdStart) / holdTicks)) : 1;
   }
 
-  private updateInteraction(): void {
+  protected updateInteraction(): void {
     const now = this.time;
     const c0 = this.comparison;
     if (c0) {
@@ -1356,10 +1484,15 @@ export class Simulation {
     }
   }
 
-  private pressInteract(): void {
+  protected pressInteract(): void {
     const target = this.interactionCandidates()[0];
     if (!target) {
       this.emit({ type: 'interactionRejected', reason: 'no-target' });
+      return;
+    }
+    if (target.kind !== 'weapon' && target.kind !== 'crate') {
+      this.pressSpecial(target);
+      this.requiresRelease = this.input.interact;
       return;
     }
     if (target.kind === 'crate') {
@@ -1385,7 +1518,7 @@ export class Simulation {
   }
 
   /** Espaço livre: recolhe para o menor espaço vazio e equipa; a anterior fica no seu espaço. */
-  private pickupToSlot(g: GroundWeapon, slot: number): void {
+  protected pickupToSlot(g: GroundWeapon, slot: number): void {
     const incoming = this.weaponRecords.get(g.instanceId);
     if (!incoming) return;
     const from = this.activeSlot;
@@ -1400,7 +1533,7 @@ export class Simulation {
   }
 
   /** Substituição atômica: a selecionada vai ao ponto do pickup; a recebida ocupa o mesmo espaço e fica ativa. */
-  private commitReplacement(c: Comparison): void {
+  protected commitReplacement(c: Comparison): void {
     const p = this.player;
     const invalid = !p.alive || p.dashActive || p.healing ? 'target-invalid' : this.comparisonInvalid(c);
     if (invalid) {
@@ -1421,7 +1554,7 @@ export class Simulation {
     outgoing.location = { kind: 'ground', position: { ...position } };
     incoming.location = { kind: 'slot', slotIndex: c.slot };
     this.slots[c.slot] = incoming;
-    this.groundWeapons = this.groundWeapons.map((k) => (k === g ? { pickupId: droppedPickupId, instanceId: outgoing.instanceId, x: position.x, y: position.y } : k));
+    this.groundWeapons = this.groundWeapons.map((k) => (k === g ? { pickupId: droppedPickupId, instanceId: outgoing.instanceId, roomId: g.roomId, x: position.x, y: position.y } : k));
     this.comparison = null;
     this.holdStart = null;
     // Uma transação por pressão: a arma largada no mesmo ponto só volta com nova soltura e pressão.
@@ -1439,12 +1572,11 @@ export class Simulation {
   }
 
   /** Commit único: reserva o lote, cria as seis cápsulas físicas e marca a caixa aberta. */
-  private openCrate(crate: Crate): void {
-    if (crate.opened) return;
-    const sv = this.cfg.survival;
-    const angles = sv.supplies.scatterAnglesDegrees;
-    const points = scatterPoints(this.arena, crate, sv.supplies.scatterRadius, angles, this.cfg.combat.pickupBlockTags);
-    if (points.length !== sv.supplies.capsulesPerCrate) {
+  protected openCrate(crate: Crate): void {
+    if (crate.opened || !crate.unlocked) return;
+    const tags = this.cfg.combat.pickupBlockTags;
+    const points = crate.radii.flatMap((r) => scatterPoints(this.arena, crate, r, crate.angles, tags));
+    if (points.length !== crate.capsules) {
       // Falha antes de reservar o lote: a caixa continua fechada.
       this.emit({ type: 'assetError', resource: `supplies/${crate.instanceId}`, detail: 'ângulos de espalhamento ≠ cápsulas por caixa' });
       return;
@@ -1454,7 +1586,7 @@ export class Simulation {
     const keys: string[] = [];
     points.forEach((pt, i) => {
       const key = `${crate.instanceId}:${i}`;
-      ids.push(this.addCapsule(pt.x, pt.y, { source: 'crate', key, enemyId: null, crateId: crate.instanceId, collectableTick: this.tick + 1 }));
+      ids.push(this.addCapsule(pt.x, pt.y, { source: 'crate', key, enemyId: null, crateId: crate.instanceId, collectableTick: this.tick + 1, roomId: crate.roomId }));
       keys.push(key);
     });
     crate.opened = true;
@@ -1464,11 +1596,11 @@ export class Simulation {
 
   // ---------------------------------------------------------------- eventos
 
-  private emit(body: GameEventBody): void {
+  protected emit(body: GameEventBody): void {
     this.pendingEvents.push({ ...body, tick: this.tick } as GameEvent);
   }
 
-  private flushEvents(): void {
+  protected flushEvents(): void {
     const events = this.pendingEvents;
     if (events.length === 0) return;
     this.pendingEvents = [];
@@ -1492,7 +1624,7 @@ export class Simulation {
     return this.weaponRecords.get(instanceId);
   }
 
-  private weaponIdentity(w: WeaponInstance, now: number): Omit<WeaponView, 'slot' | 'active' | 'reload' | 'reloadProgress'> {
+  protected weaponIdentity(w: WeaponInstance, now: number): Omit<WeaponView, 'slot' | 'active' | 'reload' | 'reloadProgress'> {
     return {
       id: w.def.id,
       instanceId: w.instanceId,
@@ -1524,20 +1656,23 @@ export class Simulation {
     const enemies: EnemyView[] = [];
     for (const e of this.enemies) {
       if (!e.active) continue;
-      const area = e.state === 'TELEGRAPH' || e.state === 'ATTACK' ? attackCenter(e, this.cfg.enemy) : null;
+      const area = e.kind === 'E001' && (e.state === 'TELEGRAPH' || e.state === 'ATTACK') ? attackCenter(e, this.cfg.enemy) : null;
       enemies.push({
         id: e.id,
         state: e.state,
         x: e.x,
         y: e.y,
-        radius: this.cfg.enemy.radius,
+        radius: e.radius,
         health: e.health,
         maxHealth: e.maxHealth,
         facing: e.facing,
         attackArea: area ? { x: area.x, y: area.y, radius: this.cfg.enemy.attack.radius } : null,
-        stateProgress: enemyStateProgress(e, this.cfg.enemy),
+        stateProgress: e.kind === 'E001' ? enemyStateProgress(e, this.cfg.enemy) : this.otherEnemyStateProgress(e),
         spawnPointId: e.spawnPointId,
         frozen: e.frozen,
+        kind: e.kind,
+        roomId: e.roomId,
+        diveLine: e.kind === 'E002' && (e.state === 'TELEGRAPH' || e.state === 'DIVE') ? { from: { ...e.commitOrigin }, to: { ...e.diveReach } } : null,
       });
     }
     const projectiles: ProjectileView[] = [];
@@ -1556,6 +1691,7 @@ export class Simulation {
       enemyId: c.enemyId,
       crateId: c.crateId,
       collectableFromTick: c.collectableTick,
+      roomId: c.roomId,
     }));
     const hearts: HeartView[] = this.hearts.map((h) => ({
       id: h.id,
@@ -1567,13 +1703,23 @@ export class Simulation {
       lifetimeSeconds: sv.hearts.lifetimeSeconds,
       remainingSeconds: Math.max(0, this.ticksOf(sv.hearts.lifetimeSeconds) - h.ageTicks) / this.cfg.stepHz,
       enemyId: h.enemyId,
+      roomId: h.roomId,
     }));
     const groundWeapons: GroundWeaponView[] = [];
     for (const g of this.groundWeapons) {
       const w = this.weaponRecords.get(g.instanceId);
-      if (w) groundWeapons.push({ pickupId: g.pickupId, x: g.x, y: g.y, ...this.weaponIdentity(w, now) });
+      if (w) groundWeapons.push({ pickupId: g.pickupId, x: g.x, y: g.y, roomId: g.roomId, ...this.weaponIdentity(w, now) });
     }
-    const crates: CrateView[] = this.crates.map((c) => ({ instanceId: c.instanceId, x: c.x, y: c.y, opened: c.opened, capsuleIds: [...c.capsuleIds] }));
+    const crates: CrateView[] = this.crates.map((c) => ({
+      instanceId: c.instanceId,
+      x: c.x,
+      y: c.y,
+      opened: c.opened,
+      capsuleIds: [...c.capsuleIds],
+      roomId: c.roomId,
+      unlocked: c.unlocked,
+      capsules: c.capsules,
+    }));
     const target = this.interactionTarget();
     const interaction: InteractionView = {
       target: target ? { kind: target.kind, id: target.id, pickupId: target.pickupId, x: target.x, y: target.y, distance: target.distance } : null,
@@ -1726,7 +1872,7 @@ export class Simulation {
     for (const e of this.enemies) e.active = false;
   }
 
-  private pickupPointValid(x: number, y: number): boolean {
+  protected pickupPointValid(x: number, y: number): boolean {
     return Number.isFinite(x) && Number.isFinite(y) && !circleBlockedStatic(this.arena, x, y, 0, this.cfg.combat.pickupBlockTags);
   }
 
@@ -1750,9 +1896,10 @@ export class Simulation {
       options.reserve ?? def.initialReserve,
       { kind: 'ground', position: { x, y } },
       options.affixes ? [...options.affixes] : undefined,
+      { acquisitionOrigin: 'qa' },
     );
     if (!w) return null;
-    this.groundWeapons.push({ pickupId: `ground-${instanceId}`, instanceId, x, y });
+    this.groundWeapons.push({ pickupId: `ground-${instanceId}`, instanceId, roomId: this.currentRoomId(), x, y });
     return instanceId;
   }
 
@@ -1760,7 +1907,7 @@ export class Simulation {
     if (!this.pickupPointValid(x, y)) return null;
     const instanceId = options.instanceId ?? `qa-crate-${this.nextQaId++}`;
     if (this.crates.some((c) => c.instanceId === instanceId)) return null;
-    this.crates.push({ instanceId, x, y, opened: false, capsuleIds: [] });
+    this.crates.push(this.makeCrate(instanceId, this.currentRoomId(), x, y));
     return instanceId;
   }
 

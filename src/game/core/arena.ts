@@ -27,7 +27,7 @@ export interface Arena {
   playerSpawn: Vec2;
   spawnPoints: SpawnPoint[];
   /** Retângulos de desenho por tipo, em unidades de mundo. */
-  visuals: Array<{ id: string; kind: 'wall' | 'phaseable' | 'void'; rect: Rect }>;
+  visuals: Array<{ id: string; kind: 'wall' | 'phaseable' | 'void' | 'column'; rect: Rect }>;
 }
 
 /** Corpo circular dinâmico (pés de P07 ou de E001). */
@@ -255,4 +255,57 @@ export function nearestFreePoint(arena: Arena, x: number, y: number, r: number, 
     }
   }
   return best;
+}
+
+/**
+ * Caminho em tiles para um corpo de raio r (Etapa 3: B001 r24): só centros de tile onde o círculo cabe.
+ * O tile inicial entra mesmo se apertado (o corpo já está lá). Vazio se inalcançável.
+ */
+export function findClearancePath(arena: Arena, from: Vec2, to: Vec2, r: number, tags: ReadonlySet<SolidTag>): Array<{ tx: number; ty: number }> {
+  const w = arena.widthTiles;
+  const h = arena.heightTiles;
+  const fits = (tx: number, ty: number): boolean => {
+    if (tx < 0 || ty < 0 || tx >= w || ty >= h) return false;
+    const c = tileCenter(arena, tx, ty);
+    return !circleBlockedStatic(arena, c.x, c.y, r, tags);
+  };
+  const start = tileOf(arena, from.x, from.y);
+  const startIdx = start.ty * w + start.tx;
+  // Alvo: o tile livre mais próximo do destino (o destino pode estar junto a uma parede).
+  let goalIdx = -1;
+  let best = Infinity;
+  for (let ty = 0; ty < h; ty++) {
+    for (let tx = 0; tx < w; tx++) {
+      if (!fits(tx, ty)) continue;
+      const c = tileCenter(arena, tx, ty);
+      const d = (c.x - to.x) ** 2 + (c.y - to.y) ** 2;
+      if (d < best) {
+        best = d;
+        goalIdx = ty * w + tx;
+      }
+    }
+  }
+  if (goalIdx < 0 || goalIdx === startIdx) return [];
+  const prev = new Int32Array(w * h).fill(-2);
+  prev[startIdx] = -1;
+  const queue: number[] = [startIdx];
+  for (let head = 0; head < queue.length; head++) {
+    const idx = queue[head] as number;
+    if (idx === goalIdx) break;
+    const tx = idx % w;
+    const ty = (idx - tx) / w;
+    for (const [nx, ny] of NEIGHBORS) {
+      const x = tx + nx;
+      const y = ty + ny;
+      if (!fits(x, y)) continue;
+      const n = y * w + x;
+      if (prev[n] !== -2) continue;
+      prev[n] = idx;
+      queue.push(n);
+    }
+  }
+  if (prev[goalIdx] === -2) return [];
+  const path: Array<{ tx: number; ty: number }> = [];
+  for (let idx = goalIdx; idx !== startIdx && idx >= 0; idx = prev[idx] as number) path.push({ tx: idx % w, ty: Math.floor(idx / w) });
+  return path.reverse();
 }

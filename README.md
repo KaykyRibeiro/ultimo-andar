@@ -2,7 +2,7 @@
 
 Jogo 2D de elevador infinito para navegador (nome provisório), produzido por uma equipe de agentes de IA coordenada pelo Orca ADE.
 
-Estado: **Etapa 2 — sobrevivência concluída** (sobre a Etapa 1: P07, mira em 16 direções, dash, W001–W003, E001). A partida começa só com W001; armas no chão podem ser recolhidas, comparadas e trocadas com E (segurar 0,5 s com as três mãos cheias), caixas de suprimento soltam 6 cápsulas, coração cura 10, pickups expiram. `?loadout=lab` abre o laboratório da Etapa 1.
+Estado: **Etapa 3 — ciclo concluída**. Menu → cabine (loja do Ascensorista: comprar, vender, frascos, cápsulas) → andar 1 procedural no Saguão Esquecido (E001, E002, fios) → boss B001 Zelador das Chaves → saque → retorno → cabine; morte com resumo e pontuação local; partida salva no navegador (localStorage, com backup). Ao sair para o andar 2 a fatia jogável termina. `?loadout=lab` abre o laboratório de combate da Etapa 1.
 
 ## Rodar
 
@@ -12,6 +12,7 @@ npm run dev        # jogo em modo desenvolvimento
 npm test           # testes de unidade (Vitest)
 npm run test:e2e   # testes no navegador (Playwright)
 npm run build      # build de produção
+npm run perf       # medição de desempenho (tools/perf)
 ```
 
 Controles: WASD move, mouse mira, botão esquerdo atira, R recarrega, 1/2/3 ou rolagem trocam de arma, Espaço dash, Q cura, E recolhe/abre/troca, Esc pausa.

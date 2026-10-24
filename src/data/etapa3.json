@@ -1,0 +1,1772 @@
+{
+  "stage": {
+    "id": 3,
+    "status": "proposta-etapa3",
+    "baseConfigs": [
+      "src/data/etapa1.json",
+      "src/data/etapa2.json"
+    ],
+    "baseSpec": "design/etapa2/spec-sobrevivencia.md",
+    "spec": "design/etapa3/spec-ciclo.md",
+    "conflicts": "design/etapa3/contradicoes.md",
+    "playableFloors": [
+      1
+    ],
+    "environmentId": "AM01"
+  },
+  "flow": {
+    "states": [
+      "MENU",
+      "CABINE",
+      "ENTRADA",
+      "EXPLORACAO",
+      "BOSS",
+      "SAQUE",
+      "RETORNO",
+      "MORTE",
+      "FIM_FATIA"
+    ],
+    "oneTransitionAtATime": true,
+    "deathPriority": true,
+    "pauseIsOverlay": true,
+    "resumeCountdownSeconds": 3,
+    "lootDelaySeconds": 1,
+    "controls": {
+      "MENU": [
+        "new-run",
+        "continue"
+      ],
+      "CABINE": [
+        "move",
+        "reload",
+        "heal",
+        "shop",
+        "pickup",
+        "confirm-departure"
+      ],
+      "ENTRADA": [],
+      "EXPLORACAO": [
+        "move",
+        "fire",
+        "reload",
+        "dash",
+        "heal",
+        "interact",
+        "pause"
+      ],
+      "BOSS": [
+        "move",
+        "fire",
+        "reload",
+        "dash",
+        "heal",
+        "interact",
+        "pause"
+      ],
+      "SAQUE": [
+        "move",
+        "reload",
+        "heal",
+        "interact",
+        "confirm-return",
+        "pause"
+      ],
+      "RETORNO": [],
+      "MORTE": [
+        "view-summary",
+        "new-run",
+        "menu"
+      ],
+      "FIM_FATIA": [
+        "view-summary",
+        "new-run",
+        "menu"
+      ]
+    },
+    "transitions": [
+      {
+        "from": "MENU",
+        "to": "CABINE",
+        "event": "new-run-committed"
+      },
+      {
+        "from": "MENU",
+        "to": "RESTORED_STATE",
+        "event": "continue-valid-committed-run"
+      },
+      {
+        "from": "CABINE",
+        "to": "ENTRADA",
+        "event": "confirm-departure-floor-1"
+      },
+      {
+        "from": "ENTRADA",
+        "to": "EXPLORACAO",
+        "event": "validated-map-and-entry-checkpoint-committed"
+      },
+      {
+        "from": "EXPLORACAO",
+        "to": "BOSS",
+        "event": "mandatory-objectives-complete-and-arena-entry-confirmed"
+      },
+      {
+        "from": "BOSS",
+        "to": "SAQUE",
+        "event": "boss-dead-and-player-alive-same-step-reward-committed"
+      },
+      {
+        "from": "SAQUE",
+        "to": "RETORNO",
+        "event": "after-loot-delay-confirm-return"
+      },
+      {
+        "from": "RETORNO",
+        "to": "CABINE",
+        "event": "floor-settlement-and-next-visit-committed"
+      },
+      {
+        "from": "ANY_LIVE",
+        "to": "MORTE",
+        "event": "player-health-zero"
+      },
+      {
+        "from": "CABINE",
+        "to": "FIM_FATIA",
+        "event": "confirm-departure-floor-2"
+      }
+    ]
+  },
+  "random": {
+    "rootSeedType": "uint32",
+    "algorithm": "mulberry32",
+    "derivation": "fnv1a32-utf8",
+    "hashOffset": 2166136261,
+    "hashPrime": 16777619,
+    "derivationFields": [
+      "contentVersion",
+      "rootSeed",
+      "floor",
+      "stream",
+      "layoutAttempt",
+      "visitIndex",
+      "refreshIndex"
+    ],
+    "streams": [
+      "layout",
+      "population",
+      "loot",
+      "shop",
+      "cosmetics",
+      "combat"
+    ],
+    "lootSubstreams": [
+      "heart",
+      "weapon",
+      "boss-reward"
+    ],
+    "persistAllStates": true,
+    "failedLayoutChangesOnly": [
+      "layout",
+      "population"
+    ]
+  },
+  "generation": {
+    "tileSize": 32,
+    "totalRooms": 5,
+    "mandatoryRoomsBeforeArena": 3,
+    "maxAttempts": 20,
+    "minimumSafeWidth": 48,
+    "approachLaneWidth": 96,
+    "roomCap": 10,
+    "doorClearOpening": 48,
+    "doorFrameSpan": 64,
+    "roomSize": {
+      "widthTiles": 20,
+      "heightTiles": 11
+    },
+    "normalSafeLanes": [
+      {
+        "x": 1,
+        "y": 4,
+        "width": 18,
+        "height": 3
+      },
+      {
+        "x": 9,
+        "y": 1,
+        "width": 3,
+        "height": 9
+      }
+    ],
+    "ports": {
+      "W": {
+        "anchor": {
+          "x": 1.5,
+          "y": 5.5
+        },
+        "arrival": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "opposite": "E"
+      },
+      "E": {
+        "anchor": {
+          "x": 18.5,
+          "y": 5.5
+        },
+        "arrival": {
+          "x": 17.5,
+          "y": 5.5
+        },
+        "opposite": "W"
+      },
+      "N": {
+        "anchor": {
+          "x": 10.5,
+          "y": 1.5
+        },
+        "arrival": {
+          "x": 10.5,
+          "y": 2.5
+        },
+        "opposite": "S"
+      },
+      "S": {
+        "anchor": {
+          "x": 10.5,
+          "y": 9.5
+        },
+        "arrival": {
+          "x": 10.5,
+          "y": 8.5
+        },
+        "opposite": "N"
+      }
+    },
+    "nodes": [
+      {
+        "id": "R0",
+        "role": "entry",
+        "grid": {
+          "x": 0,
+          "y": 0
+        },
+        "templates": [
+          "entry"
+        ],
+        "objective": "reach-exit",
+        "budget": 0
+      },
+      {
+        "id": "R1",
+        "role": "mandatory",
+        "grid": {
+          "x": 1,
+          "y": 0
+        },
+        "templates": [
+          "hall-a",
+          "hall-b"
+        ],
+        "objective": "finite-waves",
+        "budget": 12
+      },
+      {
+        "id": "R2",
+        "role": "mandatory",
+        "grid": {
+          "x": 2,
+          "y": 0
+        },
+        "templates": [
+          "hall-a",
+          "hall-b"
+        ],
+        "objective": "restore-energy-after-waves",
+        "budget": 12
+      },
+      {
+        "id": "O1",
+        "role": "optional",
+        "grid": {
+          "x": 1,
+          "y": -1
+        },
+        "templates": [
+          "optional"
+        ],
+        "objective": "finite-waves",
+        "budget": 6
+      },
+      {
+        "id": "A1",
+        "role": "boss",
+        "grid": {
+          "x": 3,
+          "y": 0
+        },
+        "templates": [
+          "boss-arena"
+        ],
+        "objective": "defeat-B001",
+        "budget": 0
+      }
+    ],
+    "edges": [
+      {
+        "from": "R0",
+        "port": "E",
+        "to": "R1"
+      },
+      {
+        "from": "R1",
+        "port": "E",
+        "to": "R2"
+      },
+      {
+        "from": "R1",
+        "port": "N",
+        "to": "O1"
+      },
+      {
+        "from": "R2",
+        "port": "E",
+        "to": "A1"
+      }
+    ],
+    "templates": [
+      {
+        "id": "entry",
+        "role": "entry",
+        "widthTiles": 20,
+        "heightTiles": 11,
+        "availablePorts": [
+          "W",
+          "E",
+          "N",
+          "S"
+        ],
+        "phaseable": [
+          {
+            "x": 5,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          },
+          {
+            "x": 14,
+            "y": 8,
+            "width": 2,
+            "height": 1
+          }
+        ],
+        "columns": [],
+        "wires": []
+      },
+      {
+        "id": "hall-a",
+        "role": "normal",
+        "widthTiles": 20,
+        "heightTiles": 11,
+        "availablePorts": [
+          "W",
+          "E",
+          "N",
+          "S"
+        ],
+        "phaseable": [
+          {
+            "x": 5,
+            "y": 8,
+            "width": 2,
+            "height": 1
+          }
+        ],
+        "columns": [
+          {
+            "x": 14,
+            "y": 2,
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "wires": [
+          {
+            "x": 2,
+            "y": 8,
+            "width": 2,
+            "height": 1
+          }
+        ]
+      },
+      {
+        "id": "hall-b",
+        "role": "normal",
+        "widthTiles": 20,
+        "heightTiles": 11,
+        "availablePorts": [
+          "W",
+          "E",
+          "N",
+          "S"
+        ],
+        "phaseable": [
+          {
+            "x": 16,
+            "y": 8,
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "columns": [
+          {
+            "x": 3,
+            "y": 2,
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "wires": [
+          {
+            "x": 16,
+            "y": 2,
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      {
+        "id": "optional",
+        "role": "optional",
+        "widthTiles": 20,
+        "heightTiles": 11,
+        "availablePorts": [
+          "W",
+          "E",
+          "N",
+          "S"
+        ],
+        "phaseable": [
+          {
+            "x": 6,
+            "y": 8,
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "columns": [
+          {
+            "x": 16,
+            "y": 2,
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "wires": [
+          {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        ]
+      },
+      {
+        "id": "boss-arena",
+        "role": "boss",
+        "widthTiles": 20,
+        "heightTiles": 11,
+        "availablePorts": [
+          "W",
+          "E",
+          "N",
+          "S"
+        ],
+        "phaseable": [],
+        "columns": [
+          {
+            "x": 6,
+            "y": 4,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "x": 13,
+            "y": 4,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "x": 6,
+            "y": 6,
+            "width": 1,
+            "height": 1
+          },
+          {
+            "x": 13,
+            "y": 6,
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "wires": [
+          {
+            "x": 8,
+            "y": 5,
+            "width": 1,
+            "height": 1
+          }
+        ]
+      }
+    ],
+    "permittedTransforms": [
+      "identity",
+      "mirror-y-normal-only"
+    ],
+    "populationPockets": [
+      {
+        "x": 4.5,
+        "y": 2.5
+      },
+      {
+        "x": 15.5,
+        "y": 2.5
+      },
+      {
+        "x": 4.5,
+        "y": 8.5
+      },
+      {
+        "x": 15.5,
+        "y": 8.5
+      },
+      {
+        "x": 7.5,
+        "y": 2.5
+      },
+      {
+        "x": 12.5,
+        "y": 8.5
+      }
+    ],
+    "routeCrates": [
+      {
+        "id": "route-supply-0",
+        "roomId": "R0",
+        "position": {
+          "x": 3.5,
+          "y": 5.5
+        }
+      },
+      {
+        "id": "route-supply-1",
+        "roomId": "R1",
+        "position": {
+          "x": 16.5,
+          "y": 5.5
+        }
+      },
+      {
+        "id": "route-supply-2",
+        "roomId": "R2",
+        "position": {
+          "x": 3.5,
+          "y": 5.5
+        }
+      }
+    ],
+    "routeCrateCapsules": 6,
+    "weaponContainer": {
+      "id": "floor-weapon",
+      "roomId": "R2",
+      "position": {
+        "x": 16.5,
+        "y": 5.5
+      },
+      "unlock": "room-objective-complete",
+      "weaponCount": 1
+    },
+    "energyTerminal": {
+      "roomId": "R2",
+      "position": {
+        "x": 10.5,
+        "y": 5.5
+      },
+      "pressesRequired": 1
+    },
+    "fallback": {
+      "id": "AM01-safe-v1",
+      "templateByNode": {
+        "R0": "entry",
+        "R1": "hall-a",
+        "R2": "hall-b",
+        "O1": "optional",
+        "A1": "boss-arena"
+      },
+      "transform": "identity",
+      "useAfterFailedAttempts": 20
+    },
+    "validation": [
+      "connected-graph",
+      "compatible-ports",
+      "walkable-player-radius",
+      "48-unit-safe-corridor",
+      "two-escape-directions-around-hazards",
+      "safe-entry-and-door-opening",
+      "reachable-resources-and-pickup-segments",
+      "spawn-outside-reserved-corridor",
+      "spawn-distance-96-at-materialization",
+      "budget-and-finite-ids"
+    ],
+    "roomEntryDelaySeconds": 1,
+    "spawnWarningSeconds": 0.9,
+    "spawnMinimumPlayerDistance": 96,
+    "blockedSpawnRetrySeconds": 0.25,
+    "doorsSealDuringWaves": true,
+    "roomReentryDoesNotRespawn": true,
+    "graphVariants": [
+      "optional-north",
+      "optional-south"
+    ]
+  },
+  "population": {
+    "regularBudgetBase": 24,
+    "regularBudgetPerFloor": 6,
+    "weakCost": 1,
+    "mediumCost": 3,
+    "strongCost": 7,
+    "floor1Budget": 30,
+    "floor1SimultaneousCap": 18,
+    "rangedCap": 12,
+    "areaControlCap": 4,
+    "sameTypeCap": 20,
+    "allowedEnemyIds": [
+      "E001",
+      "E002"
+    ],
+    "waveDelaySeconds": 1,
+    "encounters": {
+      "R1": [
+        {
+          "E001": 3,
+          "E002": 3
+        },
+        {
+          "E001": 3,
+          "E002": 3
+        }
+      ],
+      "R2": [
+        {
+          "E001": 3,
+          "E002": 3
+        },
+        {
+          "E001": 3,
+          "E002": 3
+        }
+      ],
+      "O1": [
+        {
+          "E001": 2,
+          "E002": 1
+        },
+        {
+          "E001": 1,
+          "E002": 2
+        }
+      ]
+    }
+  },
+  "environment": {
+    "id": "AM01",
+    "name": "Saguão Esquecido",
+    "affinity": "fisico",
+    "wires": {
+      "warningSeconds": 1,
+      "activeSeconds": 0.5,
+      "restSeconds": 2,
+      "damage": 8,
+      "maximumHitsPerActivation": 1,
+      "blocksMovement": false
+    },
+    "temperatureEnabled": false,
+    "darknessEnabled": false,
+    "maxMainHazardsPerNormalRoom": 2,
+    "hints": [
+      "Os relógios pararam, mas o chão ainda tem pressa.",
+      "Onde todos chegavam, ninguém mais sai pela porta da frente.",
+      "Traga atenção para o que ficou debaixo do tapete."
+    ]
+  },
+  "enemyE002": {
+    "id": "E002",
+    "name": "Morcego de Duto",
+    "affinity": "fisico",
+    "health": 18,
+    "damage": 12,
+    "moveSpeed": 125,
+    "armor": 0,
+    "colliderRadius": 8,
+    "frame": {
+      "width": 48,
+      "height": 48,
+      "pivot": {
+        "x": 24,
+        "y": 38
+      }
+    },
+    "perception": 260,
+    "lastSeenMemorySeconds": 2,
+    "spawnWarningSeconds": 0.9,
+    "attackTriggerDistance": 128,
+    "telegraphSeconds": 0.65,
+    "diveDistance": 120,
+    "diveSeconds": 0.35,
+    "landingRecoverySeconds": 1,
+    "minimumGenericRecoverySeconds": 0.5,
+    "additionalIntervalSeconds": 0.45,
+    "homingAfterCommit": false,
+    "contactDamage": false,
+    "maxHitsPerDive": 1,
+    "diveBlockedBy": [
+      "structural_wall",
+      "locked_door",
+      "column",
+      "void",
+      "arena_boundary",
+      "phaseable"
+    ],
+    "states": [
+      "SPAWN_WARNING",
+      "IDLE",
+      "APPROACH",
+      "TELEGRAPH",
+      "DIVE",
+      "LANDED",
+      "REPOSITION",
+      "DEAD"
+    ]
+  },
+  "boss": {
+    "id": "B001",
+    "name": "Zelador das Chaves",
+    "floor": 1,
+    "class": "intermediario",
+    "affinity": "fisico",
+    "health": 400,
+    "referenceDamage": 10,
+    "moveSpeed": 82,
+    "colliderRadius": 24,
+    "frame": {
+      "width": 128,
+      "height": 128,
+      "pivot": {
+        "x": 64,
+        "y": 106
+      }
+    },
+    "initialPosition": {
+      "x": 10.5,
+      "y": 5.5
+    },
+    "playerEntryPosition": {
+      "x": 2.5,
+      "y": 5.5
+    },
+    "contactDamage": false,
+    "armorOutsideRecovery": 10,
+    "armorDuringRecovery": 0,
+    "vulnerabilityMultiplier": 1,
+    "controlDurationFactor": 0.25,
+    "controlImmunitySeconds": 3,
+    "phaseThresholdFraction": 0.6,
+    "phaseWarningSeconds": 1.2,
+    "phase1Pattern": [
+      "A",
+      "A",
+      "B"
+    ],
+    "phase2Pattern": [
+      "A",
+      "B"
+    ],
+    "sequenceIntervalSeconds": 2,
+    "phase2SequenceIntervalSeconds": 1.8,
+    "recoverySeconds": 1.2,
+    "pendingPhaseWaitsForRecovery": true,
+    "A": {
+      "telegraphSeconds": 0.9,
+      "executeSeconds": 0.25,
+      "coneDegrees": 120,
+      "range": 96,
+      "damageMultiplier": 1,
+      "maximumImpactHits": 1,
+      "residualDurationSeconds": 1,
+      "residualPulseSeconds": 1,
+      "residualDamagePerPulse": 2.5,
+      "armPinnedSeconds": 1,
+      "noStructureHitPolicy": "same-duration-follow-through",
+      "approachTriggerDistance": 112
+    },
+    "B": {
+      "telegraphSeconds": 1,
+      "executeSeconds": 0.1,
+      "falseDoorCount": 2,
+      "falseDoors": [
+        {
+          "x": 9,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "falseDoorLifetimeSeconds": 1.5,
+      "falseDoorBlocksWalk": false,
+      "falseDoorBlocksAlliedShots": true,
+      "falseDoorBlocksTrueKey": false,
+      "projectileSpeed": 220,
+      "projectileRadius": 6,
+      "projectileRange": 480,
+      "damageMultiplier": 1.25,
+      "maximumHits": 1
+    },
+    "reinforcement": {
+      "simultaneousCap": 4,
+      "lifetimeEligibleCap": 8,
+      "batches": [
+        {
+          "thresholdFraction": 0.85,
+          "E001": 2,
+          "E002": 2
+        },
+        {
+          "thresholdFraction": 0.5,
+          "E001": 2,
+          "E002": 2
+        }
+      ],
+      "pockets": [
+        {
+          "x": 4.5,
+          "y": 5.5
+        },
+        {
+          "x": 7.5,
+          "y": 5.5
+        },
+        {
+          "x": 12.5,
+          "y": 5.5
+        },
+        {
+          "x": 15.5,
+          "y": 5.5
+        }
+      ],
+      "materializeDuring": [
+        "APPROACH",
+        "RECOVERY",
+        "WAIT"
+      ],
+      "afterBudget": "no-more-summons",
+      "retreatOnBossDefeat": true
+    },
+    "supplies": [
+      {
+        "id": "boss-supply-0",
+        "position": {
+          "x": 3.5,
+          "y": 8.5
+        },
+        "unlockHealthFraction": 1,
+        "capsules": 12
+      },
+      {
+        "id": "boss-supply-1",
+        "position": {
+          "x": 16.5,
+          "y": 8.5
+        },
+        "unlockHealthFraction": 0.35,
+        "capsules": 12
+      }
+    ],
+    "reward": {
+      "capsules": 1,
+      "coins": 35,
+      "hearts": 2,
+      "heartHealth": 10,
+      "weaponChance": 0.35,
+      "relicEnabled": false,
+      "xpApplied": false,
+      "position": {
+        "x": 10.5,
+        "y": 8.5
+      },
+      "scatterRadius": 24,
+      "scatterAnglesDegrees": [0, 60, 120, 180, 240]
+    },
+    "supplyScatter": {
+      "radii": [24, 40],
+      "anglesDegrees": [0, 60, 120, 180, 240, 300],
+      "collectionEligible": "next-simulation-step"
+    },
+    "states": [
+      "INTRO",
+      "APPROACH",
+      "PREPARE_A",
+      "SWING_A",
+      "ARM_PINNED",
+      "FOLLOW_THROUGH",
+      "PREPARE_B",
+      "THROW_B",
+      "RECOVERY",
+      "WAIT",
+      "PHASE_TRANSITION",
+      "DEAD"
+    ]
+  },
+  "loot": {
+    "weakCoinValue": 1,
+    "coinPickupRadius": 20,
+    "coinLifetimeActiveSeconds": 30,
+    "coinWarningSeconds": 5,
+    "bossCoinAsSinglePickup": true,
+    "freezeIn": [
+      "CABINE",
+      "PAUSA",
+      "SAQUE",
+      "RETORNO",
+      "MORTE",
+      "FIM_FATIA"
+    ],
+    "capsulePoolPolicy": "inherit-stage2-grow-no-eviction",
+    "moneyMaximum": 9007199254740991,
+    "acquisition": {
+      "rarity": "comum",
+      "upgradeLevel": 0,
+      "affixes": [],
+      "foundReserveFraction": 0.25,
+      "purchasedReserve": 0
+    },
+    "bossRewardId": "runId-floor-boss-survived",
+    "floorSettlementId": "runId-floor-settlement",
+    "survivorRewardRequiresAliveSameStep": true,
+    "cleanupBossOwnedProjectiles": true,
+    "retiredAddsGiveLoot": false
+  },
+  "cabin": {
+    "merchant": "O Ascensorista",
+    "tabs": [
+      "preparar",
+      "comprar",
+      "vender"
+    ],
+    "initialCoins": 40,
+    "visitId": "runId-preparingFloor-visitIndex",
+    "stockWeaponOffers": 4,
+    "guaranteedPhysicalOffers": 1,
+    "rarityFactorCommon": 1,
+    "weaponBasePrices": {
+      "W001": 45,
+      "W002": 65,
+      "W003": 70
+    },
+    "weaponIntroductions": {
+      "W001": 1,
+      "W002": 1,
+      "W003": 2
+    },
+    "priceFloorDivisor": 25,
+    "weaponPaidUpgradeSurcharge": 0.25,
+    "buyRounding": "ceil",
+    "sellRounding": "floor",
+    "salePaidFraction": 0.3,
+    "saleFoundFraction": 0.3,
+    "salePaidUpgradeFraction": 0.1,
+    "ammoPackages": {
+      "quantityPerVisit": 2,
+      "charges": 18,
+      "basePrice": 18,
+      "floorDivisor": 20,
+      "requireFullReserveSpace": true,
+      "delivery": "active-reserve-atomic"
+    },
+    "flasks": {
+      "quantityPerVisit": 2,
+      "basePrice": 25,
+      "floorDivisor": 25,
+      "flasksPerPurchase": 1
+    },
+    "bandage": {
+      "usesPerVisit": 1,
+      "health": 35,
+      "basePrice": 20,
+      "floorDivisor": 25
+    },
+    "refresh": {
+      "usesPerVisit": 1,
+      "basePrice": 20,
+      "floorDivisor": 20,
+      "refreshesConsumables": false
+    },
+    "replacementDestination": "cabin-floor",
+    "chargeOnlyOnConfirmedReplacement": true,
+    "boughtWeaponMagazine": "full",
+    "weaponOffersMayRepeatDefinition": true,
+    "weaponRefreshGeneratesNewOfferIds": true,
+    "refundOnCancel": false,
+    "hintBeforePurchase": true,
+    "hintChangesAfterPurchase": false,
+    "riskResponse": "healing-and-safe-route-no-required-gear",
+    "discardedItemsRemainUntilDeparture": true,
+    "departureSummaryRequired": true,
+    "reloadUsesOwnedReserve": true,
+    "damageEnabled": false,
+    "spawnEnabled": false,
+    "freeAmmoRestore": false
+  },
+  "score": {
+    "version": "etapa3-score-v1",
+    "label": "neste dispositivo",
+    "weak": 10,
+    "medium": 30,
+    "strong": 80,
+    "bossBasePerFloor": 200,
+    "bossClassFactors": {
+      "intermediario": 1,
+      "dificil": 1.5,
+      "soberano": 2
+    },
+    "floorBasePerFloor": 100,
+    "noDamageBonusFraction": 0.2,
+    "optionalPerFloor": 50,
+    "comboIncrement": 0.1,
+    "comboCap": 10,
+    "comboTimeoutSeconds": 4,
+    "firstKillStack": 1,
+    "bossScoreCommit": "validated-boss-death",
+    "floorBonusCommit": "return-settlement",
+    "noDamageBonusScope": [
+      "boss-base",
+      "floor-settlement"
+    ],
+    "maximum": 9007199254740991,
+    "accuracyUnit": "activations-with-at-least-one-hit",
+    "deathDamageHistorySeconds": 5
+  },
+  "persistence": {
+    "schemaVersion": 1,
+    "contentVersion": "etapa3-v1",
+    "storage": "localStorage",
+    "keys": {
+      "profile": "ultimoAndar.profile.v1",
+      "run": "ultimoAndar.run.v1",
+      "backup": "ultimoAndar.backup.v1",
+      "staging": "ultimoAndar.staging.v1",
+      "terminal": "ultimoAndar.terminal.v1"
+    },
+    "runMaxBytes": 2097152,
+    "profileMaxBytes": 204800,
+    "byteMeasure": "utf8-envelope-including-checksum",
+    "checksum": "fnv1a32-canonical-json",
+    "checksumIsAntiCheat": false,
+    "periodicCombatSeconds": 5,
+    "dirtyMinimumFlushSeconds": 1,
+    "maximumDirtyCombatRollbackSeconds": 1,
+    "dirtyEvents": [
+      "weapon-activation",
+      "damage"
+    ],
+    "immediateEvents": [
+      "economic-commit",
+      "state-transition",
+      "player-death",
+      "boss-phase-change",
+      "crate-open",
+      "pickup",
+      "room-objective-complete",
+      "eligible-death",
+      "suspend",
+      "tab-hidden"
+    ],
+    "grouping": "one-full-candidate-per-step",
+    "commitAuthority": "active-run-key",
+    "stagingRecovery": "never-promote-uncommitted",
+    "backupPolicy": "previous-valid-committed-run",
+    "revisionStart": 0,
+    "revisionIncrement": 1,
+    "transactionIdScope": "attempt",
+    "repeatTransactionPolicy": "same-id-same-body-return-original-result",
+    "staleRevisionPolicy": "reject-and-reload-committed",
+    "terminalWriteOrder": [
+      "terminal-marker",
+      "active-terminal-run",
+      "terminal-backup",
+      "profile-summary"
+    ],
+    "writeFailurePolicy": "pause-preserve-active-no-success-ack",
+    "onCorruption": "valid-backup-unless-terminal-else-menu-warning",
+    "profileHistoryLimit": 20,
+    "terminalHistoryLimit": 20,
+    "limits": {
+      "rooms": 10,
+      "enemies": 64,
+      "projectiles": 256,
+      "capsules": 512,
+      "coins": 512,
+      "hearts": 512,
+      "weapons": 64,
+      "transactions": 2048,
+      "damageHistory": 256,
+      "identifierLength": 128,
+      "summaryTextLength": 512
+    },
+    "allowedEnvelopeFields": [
+      "schemaVersion",
+      "contentVersion",
+      "scoreVersion",
+      "runId",
+      "revision",
+      "status",
+      "payload",
+      "checksum"
+    ],
+    "allowedPayloadFields": [
+      "mode",
+      "rootSeed",
+      "rngStates",
+      "floor",
+      "cycle",
+      "flowState",
+      "previousState",
+      "paused",
+      "tick",
+      "simulationTime",
+      "activeCombatTime",
+      "player",
+      "weaponInstances",
+      "slots",
+      "activeSlot",
+      "map",
+      "activeRoomId",
+      "roomStates",
+      "encounters",
+      "enemies",
+      "boss",
+      "projectiles",
+      "hazards",
+      "pickups",
+      "crates",
+      "weaponContainer",
+      "cabinVisit",
+      "nextFloorPlan",
+      "coins",
+      "transactions",
+      "rewardLedger",
+      "score",
+      "stats",
+      "damageHistory",
+      "idCounters",
+      "pendingTransition",
+      "lootUnlockAt"
+    ],
+    "allowedPlayerFields": [
+      "x",
+      "y",
+      "health",
+      "shield",
+      "aim",
+      "move",
+      "dashCharges",
+      "dashRechargeAt",
+      "dash",
+      "protectionUntil",
+      "healing",
+      "flasks",
+      "alive"
+    ],
+    "allowedWeaponFields": [
+      "instanceId",
+      "definitionId",
+      "family",
+      "element",
+      "rarity",
+      "upgradeLevel",
+      "affixes",
+      "magazine",
+      "reserve",
+      "nextActivationAt",
+      "location",
+      "acquisitionOrigin",
+      "priceActuallyPaid",
+      "paidUpgradeCost"
+    ],
+    "excludedPayloadFields": [
+      "DOM",
+      "PhaserObjects",
+      "textures",
+      "audio",
+      "functions",
+      "arbitraryConfigOverrides",
+      "skills",
+      "xpProgression",
+      "equipment",
+      "relics",
+      "stash",
+      "exportImport"
+    ],
+    "inactiveRooms": "persistent-cleared-state-and-pickup-clocks",
+    "runtimeOverflowPolicy": "reject-save-not-delete-eligible-loot",
+    "incompatibleContentPolicy": "refuse-continue-preserve-backup-offer-new",
+    "maximumPassiveRollbackSeconds": 5,
+    "restoreInputPolicy": "clear-held-input-comparison-and-heal-request-buffer",
+    "profileAllowedFields": [
+      "schemaVersion",
+      "settings",
+      "knownCatalogIds",
+      "recordsByModeAndVersion",
+      "recentRuns",
+      "aggregateStats",
+      "seenHints",
+      "unlockedCosmetics"
+    ],
+    "recordFields": {
+      "enemy": [
+        "instanceId",
+        "definitionId",
+        "roomId",
+        "x",
+        "y",
+        "health",
+        "state",
+        "stateEnteredAt",
+        "stateUntil",
+        "lastSeenPosition",
+        "lastSeenAt",
+        "committedOrigin",
+        "committedTarget",
+        "committedDirection",
+        "attackId",
+        "attackHitPlayer",
+        "alive",
+        "eligible",
+        "rewarded"
+      ],
+      "boss": [
+        "instanceId",
+        "x",
+        "y",
+        "health",
+        "state",
+        "stateEnteredAt",
+        "stateUntil",
+        "phase",
+        "pendingPhase",
+        "lastAttack",
+        "patternIndex",
+        "committedOrigin",
+        "committedTarget",
+        "committedDirection",
+        "attackId",
+        "hitIds",
+        "reinforcementsIssued",
+        "reinforcementsPending",
+        "reinforcementsAlive",
+        "rewardCommitted",
+        "defeatedForStats",
+        "falseDoorIds",
+        "residualIds"
+      ],
+      "projectile": [
+        "instanceId",
+        "roomId",
+        "ownerId",
+        "ownerTeam",
+        "activationId",
+        "weaponId",
+        "x",
+        "y",
+        "previousX",
+        "previousY",
+        "angleDegrees",
+        "speed",
+        "radius",
+        "damage",
+        "critical",
+        "travelled",
+        "range",
+        "hitTargetIds",
+        "remainingDistinctTargets",
+        "alive"
+      ],
+      "pickup": [
+        "instanceId",
+        "roomId",
+        "kind",
+        "sourceId",
+        "x",
+        "y",
+        "value",
+        "createdAtActiveTime",
+        "ageTicks",
+        "lifetimeTicks",
+        "collected",
+        "expired",
+        "eligibleFromTick"
+      ],
+      "crate": [
+        "instanceId",
+        "roomId",
+        "x",
+        "y",
+        "capsules",
+        "unlocked",
+        "opened",
+        "unlockHealthFraction",
+        "spawnedCapsuleIds"
+      ],
+      "room": [
+        "roomId",
+        "templateId",
+        "transform",
+        "visited",
+        "objective",
+        "objectiveComplete",
+        "waveIndex",
+        "waveStatus",
+        "emissions",
+        "remainingBudget",
+        "doorsLocked",
+        "clearCommitted",
+        "wireStates",
+        "pickupIds",
+        "crateIds",
+        "weaponContainerOpened"
+      ],
+      "visit": [
+        "visitId",
+        "preparingFloor",
+        "visitIndex",
+        "environmentId",
+        "hintId",
+        "hintShown",
+        "stock",
+        "purchasedOfferIds",
+        "consumablesRemaining",
+        "refreshUsed",
+        "discardedWeaponIds",
+        "readOnly",
+        "nextFloorPlanId"
+      ],
+      "transaction": [
+        "id",
+        "kind",
+        "expectedRevision",
+        "appliedRevision",
+        "requestDigest",
+        "effects",
+        "result"
+      ]
+    }
+  },
+  "sliceEnd": {
+    "preparingFloor": 2,
+    "exitState": "FIM_FATIA",
+    "generateFloor2": false,
+    "generateB002": false,
+    "purchasesEnabledInCabin2": false,
+    "markStatus": "completed-slice",
+    "highestAttemptedFloor": 1,
+    "message": "Fim da fatia jogável: andar 1 concluído.",
+    "summaryCommittedOnce": true
+  },
+  "provenance": {
+    "policy": "longest-json-pointer-prefix",
+    "defaultStatus": "proposta-etapa3",
+    "defaultSource": "design/etapa3/spec-ciclo.md",
+    "sources": {
+      "T15": {
+        "file": "equipe/tarefas/etapa3.md",
+        "section": "T15; T18; T19; T20; contexto comum",
+        "status": "tarefa-do-gerente"
+      },
+      "FLOW": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/01_fluxo_e_estados.md",
+        "section": "Estados; Saque e retorno; Morte; Pausa",
+        "status": "concepcao-v0.1"
+      },
+      "SHOP": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/06_elevador_loja_e_bau.md",
+        "section": "Serviços por visita; Informação antecipada; Antiexploração",
+        "status": "concepcao-v0.1"
+      },
+      "PROC": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/07_procedural_ambientes_e_hordas.md",
+        "section": "Determinismo; mapa; orçamento; perigos; reforços",
+        "status": "concepcao-v0.1"
+      },
+      "DIFF": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/08_dificuldade_e_balanceamento.md",
+        "section": "Classes; curvas candidatas; limites de qualidade",
+        "status": "concepcao-v0.1"
+      },
+      "SAVE": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/10_persistencia_local.md",
+        "section": "Escopo; Perfil; Tentativa suspensa; Consistência",
+        "status": "concepcao-v0.1"
+      },
+      "SCORE": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/11_pontuacao_e_estatisticas.md",
+        "section": "Regra candidata; Anti-fazenda; Perfil",
+        "status": "concepcao-v0.1"
+      },
+      "HINT": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/13_enigmas_e_comerciante.md",
+        "section": "Roteiro; Regras",
+        "status": "concepcao-v0.1"
+      },
+      "LOOT": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/04_inventario_municao_e_loot.md",
+        "section": "Munição; Caixas; Elegibilidade; Loot adicional",
+        "status": "concepcao-v0.1"
+      },
+      "AM01": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/ambientes/am01.md",
+        "section": "Perigo; Procedural; Preparação; Três enigmas",
+        "status": "concepcao-v0.1"
+      },
+      "B001": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/bosses/b001.md",
+        "section": "Arena; ataques; fases; parâmetros; reforços; suprimento; recompensas",
+        "status": "concepcao-v0.1"
+      },
+      "E002": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/inimigos/fraco/e002.md",
+        "section": "Parâmetros; máquina; antecipação; recompensa",
+        "status": "concepcao-v0.1"
+      },
+      "ENEMIES": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/catalogos/02_inimigos.md",
+        "section": "E001; E002; introduções",
+        "status": "concepcao-v0.1"
+      },
+      "W001": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w001.md",
+        "section": "Preço-base; Aquisição",
+        "status": "concepcao-v0.1"
+      },
+      "W002": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w002.md",
+        "section": "Preço-base; Aquisição",
+        "status": "concepcao-v0.1"
+      },
+      "W003": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w003.md",
+        "section": "Preço-base; Aquisição",
+        "status": "concepcao-v0.1"
+      },
+      "P07": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/personagem/01_passageira_07.md",
+        "section": "Atributos iniciais",
+        "status": "concepcao-v0.1"
+      },
+      "BASE1": {
+        "file": "src/data/etapa1.json",
+        "section": "player; weapons; aim; combat",
+        "status": "base-etapa1"
+      },
+      "BASE2": {
+        "file": "src/data/etapa2.json",
+        "section": "instâncias; interação; loot; D-019",
+        "status": "base-etapa2"
+      },
+      "BASESPEC": {
+        "file": "design/etapa2/spec-sobrevivencia.md",
+        "section": "regras herdadas",
+        "status": "base-etapa2"
+      },
+      "ART": {
+        "file": "design/arte/guia-etapa3.md",
+        "section": "Contrato inicial comunicado ao gerente",
+        "status": "proposta-arte-t16"
+      },
+      "RNG": {
+        "file": "src/game/core/rng.ts",
+        "section": "Mulberry32 existente",
+        "status": "base-implementada"
+      },
+      "DECISIONS": {
+        "file": "equipe/decisoes.md",
+        "section": "D-019 e D-020",
+        "status": "decisao-do-gerente"
+      }
+    },
+    "assignments": [
+      {
+        "source": "T15",
+        "paths": [
+          "/stage/id",
+          "/stage/playableFloors",
+          "/stage/environmentId",
+          "/cabin/departureSummaryRequired"
+        ]
+      },
+      {
+        "source": "FLOW",
+        "paths": [
+          "/flow/states/0",
+          "/flow/states/1",
+          "/flow/states/2",
+          "/flow/states/3",
+          "/flow/states/4",
+          "/flow/states/5",
+          "/flow/states/6",
+          "/flow/states/7",
+          "/flow/oneTransitionAtATime",
+          "/flow/deathPriority",
+          "/flow/resumeCountdownSeconds",
+          "/flow/lootDelaySeconds",
+          "/loot/survivorRewardRequiresAliveSameStep",
+          "/loot/cleanupBossOwnedProjectiles",
+          "/loot/retiredAddsGiveLoot",
+          "/cabin/damageEnabled",
+          "/cabin/spawnEnabled"
+        ]
+      },
+      {
+        "source": "PROC",
+        "paths": [
+          "/random/streams/0",
+          "/random/streams/1",
+          "/random/streams/2",
+          "/random/streams/3",
+          "/random/streams/4",
+          "/random/persistAllStates",
+          "/generation/maxAttempts",
+          "/generation/minimumSafeWidth",
+          "/generation/roomCap",
+          "/generation/fallback/useAfterFailedAttempts",
+          "/generation/spawnWarningSeconds",
+          "/generation/spawnMinimumPlayerDistance",
+          "/population/regularBudgetBase",
+          "/population/regularBudgetPerFloor",
+          "/population/weakCost",
+          "/population/mediumCost",
+          "/population/strongCost",
+          "/population/rangedCap",
+          "/population/areaControlCap",
+          "/environment/maxMainHazardsPerNormalRoom"
+        ]
+      },
+      {
+        "source": "BASE1",
+        "paths": [
+          "/generation/tileSize",
+          "/generation/blockedSpawnRetrySeconds",
+          "/loot/coinPickupRadius"
+        ]
+      },
+      {
+        "source": "LOOT",
+        "paths": [
+          "/generation/routeCrateCapsules",
+          "/generation/weaponContainer/weaponCount",
+          "/loot/weakCoinValue",
+          "/loot/coinLifetimeActiveSeconds"
+        ]
+      },
+      {
+        "source": "AM01",
+        "paths": [
+          "/environment/id",
+          "/environment/name",
+          "/environment/affinity",
+          "/environment/wires/warningSeconds",
+          "/environment/wires/damage",
+          "/environment/hints"
+        ]
+      },
+      {
+        "source": "E002",
+        "paths": [
+          "/enemyE002/id",
+          "/enemyE002/name",
+          "/enemyE002/affinity",
+          "/enemyE002/health",
+          "/enemyE002/damage",
+          "/enemyE002/moveSpeed",
+          "/enemyE002/armor",
+          "/enemyE002/perception",
+          "/enemyE002/spawnWarningSeconds",
+          "/enemyE002/telegraphSeconds",
+          "/enemyE002/diveDistance",
+          "/enemyE002/landingRecoverySeconds",
+          "/enemyE002/minimumGenericRecoverySeconds",
+          "/enemyE002/additionalIntervalSeconds",
+          "/enemyE002/homingAfterCommit",
+          "/population/sameTypeCap"
+        ]
+      },
+      {
+        "source": "ART",
+        "paths": [
+          "/enemyE002/frame",
+          "/boss/frame",
+          "/generation/doorClearOpening",
+          "/generation/doorFrameSpan"
+        ]
+      },
+      {
+        "source": "B001",
+        "paths": [
+          "/boss/id",
+          "/boss/name",
+          "/boss/floor",
+          "/boss/class",
+          "/boss/affinity",
+          "/boss/health",
+          "/boss/referenceDamage",
+          "/boss/moveSpeed",
+          "/boss/armorOutsideRecovery",
+          "/boss/armorDuringRecovery",
+          "/boss/controlDurationFactor",
+          "/boss/controlImmunitySeconds",
+          "/boss/phaseThresholdFraction",
+          "/boss/phaseWarningSeconds",
+          "/boss/phase1Pattern",
+          "/boss/phase2Pattern",
+          "/boss/sequenceIntervalSeconds",
+          "/boss/recoverySeconds",
+          "/boss/pendingPhaseWaitsForRecovery",
+          "/boss/A/telegraphSeconds",
+          "/boss/A/damageMultiplier",
+          "/boss/A/armPinnedSeconds",
+          "/boss/B/telegraphSeconds",
+          "/boss/B/falseDoorCount",
+          "/boss/B/damageMultiplier",
+          "/boss/reinforcement/simultaneousCap",
+          "/boss/reinforcement/lifetimeEligibleCap",
+          "/boss/supplies/0/capsules",
+          "/boss/supplies/1/capsules",
+          "/boss/reward/capsules",
+          "/boss/reward/coins",
+          "/boss/reward/hearts",
+          "/boss/reward/heartHealth",
+          "/boss/reward/weaponChance"
+        ]
+      },
+      {
+        "source": "SHOP",
+        "paths": [
+          "/cabin/merchant",
+          "/cabin/stockWeaponOffers",
+          "/cabin/guaranteedPhysicalOffers",
+          "/cabin/priceFloorDivisor",
+          "/cabin/weaponPaidUpgradeSurcharge",
+          "/cabin/salePaidFraction",
+          "/cabin/saleFoundFraction",
+          "/cabin/salePaidUpgradeFraction",
+          "/cabin/ammoPackages/quantityPerVisit",
+          "/cabin/ammoPackages/charges",
+          "/cabin/ammoPackages/basePrice",
+          "/cabin/ammoPackages/floorDivisor",
+          "/cabin/flasks/quantityPerVisit",
+          "/cabin/flasks/basePrice",
+          "/cabin/flasks/floorDivisor",
+          "/cabin/bandage/usesPerVisit",
+          "/cabin/bandage/health",
+          "/cabin/bandage/basePrice",
+          "/cabin/bandage/floorDivisor",
+          "/cabin/refresh/usesPerVisit",
+          "/cabin/refresh/basePrice",
+          "/cabin/refresh/floorDivisor",
+          "/cabin/refresh/refreshesConsumables",
+          "/cabin/chargeOnlyOnConfirmedReplacement",
+          "/cabin/discardedItemsRemainUntilDeparture",
+          "/cabin/reloadUsesOwnedReserve",
+          "/cabin/freeAmmoRestore"
+        ]
+      },
+      {
+        "source": "HINT",
+        "paths": [
+          "/cabin/hintBeforePurchase",
+          "/cabin/hintChangesAfterPurchase"
+        ]
+      },
+      {
+        "source": "P07",
+        "paths": [
+          "/cabin/initialCoins"
+        ]
+      },
+      {
+        "source": "W001",
+        "paths": [
+          "/cabin/weaponBasePrices/W001",
+          "/cabin/weaponIntroductions/W001",
+          "/loot/acquisition/purchasedReserve",
+          "/cabin/boughtWeaponMagazine",
+          "/loot/acquisition/foundReserveFraction"
+        ]
+      },
+      {
+        "source": "W002",
+        "paths": [
+          "/cabin/weaponBasePrices/W002",
+          "/cabin/weaponIntroductions/W002"
+        ]
+      },
+      {
+        "source": "W003",
+        "paths": [
+          "/cabin/weaponBasePrices/W003",
+          "/cabin/weaponIntroductions/W003"
+        ]
+      },
+      {
+        "source": "SCORE",
+        "paths": [
+          "/score/label",
+          "/score/weak",
+          "/score/medium",
+          "/score/strong",
+          "/score/bossBasePerFloor",
+          "/score/bossClassFactors",
+          "/score/floorBasePerFloor",
+          "/score/noDamageBonusFraction",
+          "/score/optionalPerFloor",
+          "/score/comboIncrement",
+          "/score/comboCap",
+          "/score/comboTimeoutSeconds",
+          "/score/noDamageBonusScope",
+          "/score/maximum",
+          "/score/accuracyUnit"
+        ]
+      },
+      {
+        "source": "SAVE",
+        "paths": [
+          "/persistence/storage",
+          "/persistence/keys/profile",
+          "/persistence/keys/run",
+          "/persistence/keys/backup",
+          "/persistence/runMaxBytes",
+          "/persistence/profileMaxBytes",
+          "/persistence/periodicCombatSeconds",
+          "/persistence/checksumIsAntiCheat",
+          "/persistence/profileHistoryLimit"
+        ]
+      }
+    ]
+  }
+}

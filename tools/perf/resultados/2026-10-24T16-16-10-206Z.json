@@ -1,0 +1,904 @@
+{
+  "data": "2026-10-24T16:16:10.206Z",
+  "config": {
+    "segundos": 20,
+    "aquecimento": 2,
+    "seeds": [
+      1,
+      42,
+      1337
+    ],
+    "cenarios": [
+      "sala-ondas",
+      "carga",
+      "boss"
+    ],
+    "url": "http://localhost:4183/?autopause=0"
+  },
+  "maquina": {
+    "CPU": "AMD Ryzen 7 5700G with Radeon Graphics          (16 threads lógicas)",
+    "Memória total": "13.9 GiB",
+    "Sistema": "Windows_NT 10.0.26300 (x64)",
+    "Node": "v24.18.0",
+    "Navegador": "Chromium 156.0.8078.4 headless (Playwright)",
+    "Renderizador WebGL": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "Viewport": "1280×720",
+    "Contrato do jogo": "3"
+  },
+  "cenarios": [
+    {
+      "seed": 1,
+      "cenario": "sala-ondas",
+      "sala": "R1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-north",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "EXPLORACAO",
+      "quadro": {
+        "n": 1200,
+        "media": 16.666000000000114,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000291
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.337610833333334,
+      "cdp": {
+        "taskDurationS": 7.605133,
+        "scriptDurationS": 0.904771,
+        "jsHeapUsedBytes": 16981796
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 2.728395061728395,
+          "p50": 2,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.41975308641975306,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 1.8641975308641976,
+          "p50": 2,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 1.8641975308641976,
+          "p50": 2,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "boss": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.08271604923554408,
+        "p50": 0.09999999403953552,
+        "p95": 0.20000001788139343,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 11425
+          }
+        ],
+        "retratoQaBytesUtf8": 8470,
+        "hudBytesUtf8": 4868,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 1,
+      "cenario": "carga",
+      "sala": "R1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-north",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "EXPLORACAO",
+      "quadro": {
+        "n": 1200,
+        "media": 16.666,
+        "p50": 16.69999999999709,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.771913333333334,
+      "cdp": {
+        "taskDurationS": 8.126296,
+        "scriptDurationS": 0.977673,
+        "jsHeapUsedBytes": 17865516
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 11.160493827160494,
+          "p50": 10,
+          "p95": 20,
+          "p99": 20,
+          "max": 20
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.41975308641975306,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 10.444444444444445,
+          "p50": 11,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 10.444444444444445,
+          "p50": 11,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "boss": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.07160493694705727,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000002384185791,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 20825
+          }
+        ],
+        "retratoQaBytesUtf8": 13363,
+        "hudBytesUtf8": 6142,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 1,
+      "cenario": "boss",
+      "sala": "A1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-north",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "BOSS",
+      "quadro": {
+        "n": 1200,
+        "media": 16.665999999999997,
+        "p50": 16.69999999999709,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.681528333333331,
+      "cdp": {
+        "taskDurationS": 8.017833999999997,
+        "scriptDurationS": 0.9679409999999997,
+        "jsHeapUsedBytes": 18702836
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 1.4814814814814814,
+          "p50": 1,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.38271604938271603,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 0.7777777777777778,
+          "p50": 0,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 0.7777777777777778,
+          "p50": 0,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "boss": {
+          "n": 81,
+          "media": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.08024691321231701,
+        "p50": 0.09999999403953552,
+        "p95": 0.19999998807907104,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 12194
+          }
+        ],
+        "retratoQaBytesUtf8": 8830,
+        "hudBytesUtf8": 5154,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 42,
+      "cenario": "sala-ondas",
+      "sala": "R1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-north",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "EXPLORACAO",
+      "quadro": {
+        "n": 1199,
+        "media": 16.665971643035864,
+        "p50": 16.69999999999709,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.546329441201001,
+      "cdp": {
+        "taskDurationS": 7.849049000000001,
+        "scriptDurationS": 0.9299670000000004,
+        "jsHeapUsedBytes": 16521736
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 3.419753086419753,
+          "p50": 3,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.41975308641975306,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 1.5061728395061729,
+          "p50": 2,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 1.5061728395061729,
+          "p50": 2,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "boss": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.0703703691194087,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000002384185791,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 11471
+          }
+        ],
+        "retratoQaBytesUtf8": 8547,
+        "hudBytesUtf8": 4877,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 42,
+      "cenario": "carga",
+      "sala": "R1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-north",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "EXPLORACAO",
+      "quadro": {
+        "n": 1200,
+        "media": 16.66600000000001,
+        "p50": 16.69999999999709,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.880098333333327,
+      "cdp": {
+        "taskDurationS": 8.256117999999994,
+        "scriptDurationS": 1.0203239999999996,
+        "jsHeapUsedBytes": 13927156
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 12.62962962962963,
+          "p50": 11,
+          "p95": 19,
+          "p99": 20,
+          "max": 20
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.4691358024691358,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 11,
+          "p50": 12,
+          "p95": 14,
+          "p99": 14,
+          "max": 14
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 11,
+          "p50": 12,
+          "p95": 14,
+          "p99": 14,
+          "max": 14
+        },
+        "boss": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.0691358009238302,
+        "p50": 0.09999999403953552,
+        "p95": 0.19999998807907104,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 24091
+          }
+        ],
+        "retratoQaBytesUtf8": 14266,
+        "hudBytesUtf8": 6498,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 42,
+      "cenario": "boss",
+      "sala": "A1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-north",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "BOSS",
+      "quadro": {
+        "n": 1200,
+        "media": 16.66600000000001,
+        "p50": 16.69999999999709,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "max": 16.800000000017462
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.355260833333331,
+      "cdp": {
+        "taskDurationS": 7.626312999999996,
+        "scriptDurationS": 0.88889,
+        "jsHeapUsedBytes": 16892864
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 1.3209876543209877,
+          "p50": 1,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.38271604938271603,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 0.9382716049382716,
+          "p50": 0,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 0.9382716049382716,
+          "p50": 0,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "boss": {
+          "n": 81,
+          "media": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.059259260142291034,
+        "p50": 0.09999999403953552,
+        "p95": 0.10000002384185791,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 12212
+          }
+        ],
+        "retratoQaBytesUtf8": 8877,
+        "hudBytesUtf8": 5174,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 1337,
+      "cenario": "sala-ondas",
+      "sala": "R1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-south",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "EXPLORACAO",
+      "quadro": {
+        "n": 1198,
+        "media": 16.693823038397316,
+        "p50": 16.699999999982538,
+        "p95": 16.70000000001164,
+        "p99": 16.800000000017462,
+        "max": 49.89999999999418
+      },
+      "quadrosLentos": 1,
+      "mainThreadMsPorQuadro": 6.552844741235391,
+      "cdp": {
+        "taskDurationS": 7.850307999999998,
+        "scriptDurationS": 0.948283,
+        "jsHeapUsedBytes": 18494312
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 2.6790123456790123,
+          "p50": 2,
+          "p95": 6,
+          "p99": 6,
+          "max": 6
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.5061728395061729,
+          "p50": 0,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 3.728395061728395,
+          "p50": 3,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0.8765432098765432,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "moedas": {
+          "n": 81,
+          "media": 3.728395061728395,
+          "p50": 3,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "boss": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.07283950514263576,
+        "p50": 0.09999999403953552,
+        "p95": 0.19999998807907104,
+        "p99": 0.4000000059604645,
+        "max": 0.4000000059604645
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 13391
+          }
+        ],
+        "retratoQaBytesUtf8": 10403,
+        "hudBytesUtf8": 5379,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 1337,
+      "cenario": "carga",
+      "sala": "R1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-south",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "EXPLORACAO",
+      "quadro": {
+        "n": 1199,
+        "media": 16.665971643035864,
+        "p50": 16.699999999982538,
+        "p95": 16.70000000001164,
+        "p99": 16.800000000017462,
+        "max": 16.800000000017462
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 7.073317764803996,
+      "cdp": {
+        "taskDurationS": 8.480907999999992,
+        "scriptDurationS": 1.123410999999999,
+        "jsHeapUsedBytes": 25600468
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 12.839506172839506,
+          "p50": 12,
+          "p95": 19,
+          "p99": 19,
+          "max": 19
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.4444444444444444,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 11.25925925925926,
+          "p50": 12,
+          "p95": 14,
+          "p99": 14,
+          "max": 14
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0.9259259259259259,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "moedas": {
+          "n": 81,
+          "media": 11.25925925925926,
+          "p50": 12,
+          "p95": 14,
+          "p99": 14,
+          "max": 14
+        },
+        "boss": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.0851851874663506,
+        "p50": 0.09999999403953552,
+        "p95": 0.20000001788139343,
+        "p99": 0.30000001192092896,
+        "max": 0.30000001192092896
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 23346
+          }
+        ],
+        "retratoQaBytesUtf8": 14519,
+        "hudBytesUtf8": 6422,
+        "localStorageBytesUtf8": {}
+      }
+    },
+    {
+      "seed": 1337,
+      "cenario": "boss",
+      "sala": "A1",
+      "mapa": {
+        "id": "AM01-f1-a0",
+        "variant": "optional-south",
+        "attempt": 0,
+        "fallback": false,
+        "attemptsTried": 1
+      },
+      "fluxo": "BOSS",
+      "quadro": {
+        "n": 1200,
+        "media": 16.66591666666667,
+        "p50": 16.699999999982538,
+        "p95": 16.79999999998836,
+        "p99": 16.800000000017462,
+        "max": 16.800000000017462
+      },
+      "quadrosLentos": 0,
+      "mainThreadMsPorQuadro": 6.6942399999999935,
+      "cdp": {
+        "taskDurationS": 8.033087999999992,
+        "scriptDurationS": 0.9972690000000011,
+        "jsHeapUsedBytes": 20434888
+      },
+      "entidades": {
+        "inimigos": {
+          "n": 81,
+          "media": 1.0617283950617284,
+          "p50": 0,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "projeteis": {
+          "n": 81,
+          "media": 0.41975308641975306,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "capsulas": {
+          "n": 81,
+          "media": 0.09876543209876543,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "coracoes": {
+          "n": 81,
+          "media": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "moedas": {
+          "n": 81,
+          "media": 0.09876543209876543,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "boss": {
+          "n": 81,
+          "media": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        }
+      },
+      "getState": {
+        "n": 81,
+        "media": 0.06296296362523679,
+        "p50": 0.09999999403953552,
+        "p95": 0.19999998807907104,
+        "p99": 0.20000001788139343,
+        "max": 0.20000001788139343
+      },
+      "tamanhos": {
+        "snapshotPersistido": [
+          {
+            "funcao": "commands.serializeRun",
+            "bytesUtf8": 12647
+          }
+        ],
+        "retratoQaBytesUtf8": 8466,
+        "hudBytesUtf8": 5086,
+        "localStorageBytesUtf8": {}
+      }
+    }
+  ],
+  "errosPagina": []
+}

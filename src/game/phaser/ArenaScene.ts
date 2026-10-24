@@ -30,8 +30,10 @@ import {
   type WeaponId,
 } from '../../shared/contract';
 import type { GameController } from '../controller';
+import { buildArena } from '../core/arena';
 import { WEAPON_SHORT_NAMES } from '../hud';
 import { KEY_ACTIONS, KeyEdgeFilter } from '../keyEdges';
+import { RunRenderer } from './RunRenderer';
 
 interface ManifestAnimation {
   key: string;
@@ -58,6 +60,8 @@ const COLORS = {
 /** Origem dos sprites pelos pivôs do atlas (design/arte/guia-v0.md). */
 const P07_ORIGIN = { x: 0.5, y: 0.90625 };
 const E001_ORIGIN = { x: 0.5, y: 0.71875 };
+/** E002: 48 × 48, pivô (24, 38) (design/arte/guia-etapa3.md). */
+const E002_ORIGIN = { x: 0.5, y: 38 / 48 };
 /** Atlas loot: 40 × 40, pivô (20, 32). */
 const LOOT_ORIGIN = { x: 0.5, y: 0.8 };
 
@@ -73,6 +77,16 @@ const ENEMY_ANIM: Partial<Record<EnemyStateName, string>> = {
   TELEGRAPH: 'preparacao',
   ATTACK: 'ataque',
   RECOVERY: 'recuperacao',
+};
+
+/** E002 (assets/etapa3: idle, voo, preparacao, ataque, recuperacao, morte). */
+const E002_ANIM: Partial<Record<EnemyStateName, string>> = {
+  IDLE: 'idle',
+  APPROACH: 'voo',
+  REPOSITION: 'voo',
+  TELEGRAPH: 'preparacao',
+  DIVE: 'ataque',
+  LANDED: 'recuperacao',
 };
 
 const SHOT_POSE_MS = (4 / 24) * 1000;
@@ -129,6 +143,11 @@ export class ArenaScene extends Phaser.Scene {
   private suppressed = new Set<string>();
   private captureEnabled = true;
   private unsubscribe: (() => void) | null = null;
+  /** Arena fixa das Etapas 1–2 (oculta no stage 3, que desenha a sala ativa). */
+  private staticArena!: Phaser.GameObjects.Container;
+  private runRenderer!: RunRenderer;
+  /** Tipo por ID do último retrato (o evento de morte não traz o tipo). */
+  private enemyKinds = new Map<number, string>();
 
   constructor(
     private readonly ctrl: GameController,
@@ -149,6 +168,7 @@ export class ArenaScene extends Phaser.Scene {
     this.load.atlas('loot', lootPng, lootJson);
     this.load.atlas('interacao', interacaoPng, interacaoJson);
     this.load.json('manifesto-etapa2', manifesto2Json);
+    RunRenderer.preload(this.load);
   }
 
   create(): void {
@@ -169,6 +189,8 @@ export class ArenaScene extends Phaser.Scene {
     cam.setScroll(-WORLD_TO_SCREEN_OFFSET.x, -WORLD_TO_SCREEN_OFFSET.y);
 
     this.drawArena();
+    this.runRenderer = new RunRenderer(this);
+    this.runRenderer.create();
 
     this.legs = this.add.sprite(0, 0, 'p07-pernas', 'p07-pernas/parado/d00/f00').setOrigin(P07_ORIGIN.x, P07_ORIGIN.y);
     this.torso = this.add.sprite(0, 0, 'p07-tronco', 'p07-tronco/idle/d00/f00').setOrigin(P07_ORIGIN.x, P07_ORIGIN.y);
@@ -208,23 +230,35 @@ export class ArenaScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.unsubscribe?.());
   }
 
+  /** Arena fixa das Etapas 1–2, desenhada uma vez da configuração base (mesma geometria nos dois stages). */
   private drawArena(): void {
-    const arena = this.ctrl.sim.arena;
+    const arena = buildArena(this.ctrl.cfg);
     const ts = arena.tileSize;
+    const layer = this.add.container(0, 0);
+    const floor = this.add.container(0, 0).setDepth(-20);
     for (let ty = 0; ty < arena.heightTiles; ty++) {
       for (let tx = 0; tx < arena.widthTiles; tx++) {
-        this.add.image(tx * ts, ty * ts, 'tiles', 'tiles/chao').setOrigin(0, 0).setDepth(-20);
+        floor.add(this.add.image(tx * ts, ty * ts, 'tiles', 'tiles/chao').setOrigin(0, 0));
       }
     }
+    layer.add(floor);
     for (const v of arena.visuals) {
       const frame =
         v.kind === 'wall' ? 'tiles/parede-estrutural' : v.kind === 'void' ? 'tiles/fosso' : v.id === 'table' ? 'tiles/mesa-phaseable' : 'tiles/caixa-phaseable';
       for (let y = v.rect.y; y < v.rect.y + v.rect.h; y += ts) {
         for (let x = v.rect.x; x < v.rect.x + v.rect.w; x += ts) {
-          this.add.image(x, y, 'tiles', frame).setOrigin(0, 0).setDepth(v.kind === 'phaseable' ? y : -10);
+          // Profundidade própria por imagem: fora de um contêiner com profundidade fixa.
+          this.add.image(x, y, 'tiles', frame).setOrigin(0, 0).setDepth(v.kind === 'phaseable' ? y : -10).setData('staticArena', true);
         }
       }
     }
+    this.staticArena = layer;
+  }
+
+  private setStaticArenaVisible(visible: boolean): void {
+    if (this.staticArena.visible === visible) return;
+    this.staticArena.setVisible(visible);
+    for (const obj of this.children.list) if (obj.getData('staticArena')) (obj as Phaser.GameObjects.Image).setVisible(visible);
   }
 
   private setupInput(): void {
@@ -278,7 +312,19 @@ export class ArenaScene extends Phaser.Scene {
       return;
     }
     if (ev.code === 'Enter') {
-      if (this.opts.fallbackOverlay && ctrl.inputEnabled && !sim.player.alive) ctrl.restart();
+      // Etapa 3: Enter confirma a confirmação aberta (arena, retorno, saída da cabine); clique nunca confirma.
+      // Na cabine (só pelo balcão, D-022), Enter abre a saída.
+      const run = sim.cfg.stage === 3 ? sim.snapshot().run : undefined;
+      if (ctrl.inputEnabled && run?.confirmation) sim.confirm();
+      else if (ctrl.inputEnabled && run?.flowState === 'CABINE') sim.requestDeparture();
+      else if (this.opts.fallbackOverlay && ctrl.inputEnabled && !sim.player.alive) {
+        if (sim.cfg.stage === 3) ctrl.newRun();
+        else ctrl.restart();
+      }
+      return;
+    }
+    if (ev.code === 'Backspace') {
+      if (ctrl.inputEnabled) sim.cancelPending();
       return;
     }
     const action = KEY_ACTIONS[ev.code];
@@ -333,7 +379,14 @@ export class ArenaScene extends Phaser.Scene {
         const slot = this.deathFx.find((d) => d.until <= now) ?? this.deathFx[0];
         if (slot) {
           slot.until = now + DEATH_FX_MS;
-          slot.sprite.setPosition(e.x, e.y).setDepth(e.y).setVisible(true).play(`e001/morte/d${pad2(e.facing)}`);
+          const bat = this.enemyKinds.get(e.enemyId) === 'E002';
+          slot.sprite
+            .setTexture(bat ? 'e002' : 'e001')
+            .setOrigin(bat ? E002_ORIGIN.x : E001_ORIGIN.x, bat ? E002_ORIGIN.y : E001_ORIGIN.y)
+            .setPosition(e.x, e.y)
+            .setDepth(e.y)
+            .setVisible(true)
+            .play(`${bat ? 'e002' : 'e001'}/morte/d${pad2(e.facing)}`);
         }
         this.enemyFlashUntil.delete(e.enemyId);
         break;
@@ -398,6 +451,14 @@ export class ArenaScene extends Phaser.Scene {
 
     const fx = this.fx;
     fx.clear();
+    const room = s.run?.activeRoomId ?? '';
+    if (s.stage === 3) {
+      this.setStaticArenaVisible(false);
+      this.runRenderer.render(s, this.ctrl.sim.arena, settings, now);
+    } else {
+      this.setStaticArenaVisible(true);
+      this.runRenderer.hide();
+    }
 
     // Inimigos.
     const byId = new Map(s.enemies.map((e) => [e.id, e]));
@@ -412,9 +473,22 @@ export class ArenaScene extends Phaser.Scene {
         fx.lineStyle(1, COLORS.danger, settings.reduceFlashes || blink(150) ? 1 : 0.4).strokeCircle(e.x, e.y, r);
         continue;
       }
-      const anim = ENEMY_ANIM[e.state] ?? 'idle';
+      this.enemyKinds.set(e.id, e.kind);
+      const bat = e.kind === 'E002';
+      const anim = (bat ? E002_ANIM[e.state] : ENEMY_ANIM[e.state]) ?? 'idle';
+      if (sprite.texture.key !== (bat ? 'e002' : 'e001')) {
+        sprite.anims.stop();
+        sprite.setTexture(bat ? 'e002' : 'e001').setOrigin(bat ? E002_ORIGIN.x : E001_ORIGIN.x, bat ? E002_ORIGIN.y : E001_ORIGIN.y);
+      }
       sprite.setVisible(true).setPosition(e.x, e.y).setDepth(e.y);
-      this.playKeepingFrame(sprite, `e001/${anim}/d${pad2(e.facing)}`);
+      this.playKeepingFrame(sprite, `${bat ? 'e002' : 'e001'}/${anim}/d${pad2(e.facing)}`);
+      if (e.diveLine) {
+        // Trajetória real do mergulho (fixa no telegráfico) e sombra no ponto final.
+        const l = e.diveLine;
+        fx.lineStyle(4, COLORS.outline, 1).lineBetween(l.from.x, l.from.y, l.to.x, l.to.y);
+        fx.lineStyle(2, COLORS.danger, e.state === 'DIVE' ? 1 : 0.4 + 0.5 * e.stateProgress).lineBetween(l.from.x, l.from.y, l.to.x, l.to.y);
+        fx.fillStyle(COLORS.outline, 0.35).fillEllipse(l.to.x, l.to.y, 2 * e.radius + 8 * e.stateProgress, e.radius + 4 * e.stateProgress);
+      }
       const flashing = (this.enemyFlashUntil.get(e.id) ?? 0) > now && !settings.reduceFlashes;
       if (flashing) sprite.setTintFill(COLORS.white);
       else sprite.clearTint();
@@ -428,6 +502,7 @@ export class ArenaScene extends Phaser.Scene {
     }
     for (; i < this.enemySprites.length; i++) this.enemySprites[i]?.setVisible(false);
     for (const id of this.enemyFlashUntil.keys()) if (!byId.has(id)) this.enemyFlashUntil.delete(id);
+    if (this.enemyKinds.size > 256) for (const id of [...this.enemyKinds.keys()]) if (!byId.has(id)) this.enemyKinds.delete(id);
 
     for (const d of this.deathFx) if (d.until <= now && d.sprite.visible) d.sprite.setVisible(false);
 
@@ -440,8 +515,8 @@ export class ArenaScene extends Phaser.Scene {
     }
     for (; i < this.projectileSprites.length; i++) this.projectileSprites[i]?.setVisible(false);
 
-    // Cápsulas: piscam nos últimos 5 s ativos (o tempo restante congela com a idade).
-    s.capsules.forEach((c, k) => {
+    // Cápsulas: piscam nos últimos 5 s ativos (o tempo restante congela com a idade). Só a sala ativa.
+    s.capsules.filter((c) => c.roomId === room).forEach((c, k) => {
       const ending = c.remainingSeconds <= PICKUP_EXPIRY_WARNING_SECONDS;
       this.capsuleSprites
         .get(k)
@@ -450,10 +525,11 @@ export class ArenaScene extends Phaser.Scene {
         .setDepth(c.y - 1)
         .setAlpha(ending && !settings.reduceFlashes && blink(200) ? 0.4 : 1);
     });
-    this.capsuleSprites.hideFrom(s.capsules.length);
+    this.capsuleSprites.hideFrom(s.capsules.filter((c) => c.roomId === room).length);
 
     // Corações: ampulheta nos últimos 5 s; reduzir flashes usa o quadro estático.
-    s.hearts.forEach((h, k) => {
+    const hearts = s.hearts.filter((h) => h.roomId === room);
+    hearts.forEach((h, k) => {
       const ending = h.remainingSeconds <= PICKUP_EXPIRY_WARNING_SECONDS;
       const sprite = this.heartSprites.get(k).setVisible(true).setPosition(h.x, h.y).setDepth(h.y - 1);
       if (ending && settings.reduceFlashes) {
@@ -463,10 +539,11 @@ export class ArenaScene extends Phaser.Scene {
         this.playKeepingFrame(sprite, ending ? 'loot/coracao/expirando' : 'loot/coracao/idle');
       }
     });
-    this.heartSprites.hideFrom(s.hearts.length);
+    this.heartSprites.hideFrom(hearts.length);
 
     // Armas no chão (estáticas) e caixas; o alvo de E ganha contorno.
-    s.groundWeapons.forEach((g, k) => {
+    const ground = s.groundWeapons.filter((g) => g.roomId === room);
+    ground.forEach((g, k) => {
       this.groundWeaponSprites
         .get(k)
         .setVisible(true)
@@ -474,14 +551,16 @@ export class ArenaScene extends Phaser.Scene {
         .setPosition(g.x, g.y)
         .setDepth(g.y - 1);
     });
-    this.groundWeaponSprites.hideFrom(s.groundWeapons.length);
+    this.groundWeaponSprites.hideFrom(ground.length);
+    for (const sprite of this.crateSprites.values()) sprite.setVisible(false);
     for (const c of s.crates) {
+      if (c.roomId !== room) continue;
       let sprite = this.crateSprites.get(c.instanceId);
       if (!sprite) {
         sprite = this.add.sprite(c.x, c.y, 'loot', c.opened ? 'loot/caixa/vazia/f00' : 'loot/caixa/fechada/f00').setOrigin(LOOT_ORIGIN.x, LOOT_ORIGIN.y);
         this.crateSprites.set(c.instanceId, sprite);
       }
-      sprite.setPosition(c.x, c.y).setDepth(c.y - 1);
+      sprite.setVisible(true).setPosition(c.x, c.y).setDepth(c.y - 1).setAlpha(c.unlocked ? 1 : 0.45);
       // Vazia é pose terminal: depois de abrir, não reinicia.
       if (c.opened && !sprite.anims.isPlaying) sprite.setFrame('loot/caixa/vazia/f00');
     }
@@ -511,6 +590,10 @@ export class ArenaScene extends Phaser.Scene {
 
   private renderOverlay(s: GameSnapshot): void {
     if (!this.overlay || !this.banner) return;
+    if (s.run) {
+      this.renderRunOverlay(s);
+      return;
+    }
     const p = s.player;
     const weapons = s.slots
       .map((w, slot) => {
@@ -542,5 +625,31 @@ export class ArenaScene extends Phaser.Scene {
     } else {
       this.banner.setVisible(false);
     }
+  }
+
+  /** Texto mínimo do ciclo (Etapa 3) enquanto a UI DOM da T20 não existe. */
+  private renderRunOverlay(s: GameSnapshot): void {
+    const overlay = this.overlay;
+    const banner = this.banner;
+    const r = s.run;
+    if (!overlay || !banner || !r) return;
+    const p = s.player;
+    const room = r.rooms.find((k) => k.roomId === r.activeRoomId);
+    const w = s.slots.map((k, i) => (k ? `${k.active ? '>' : ' '}[${i + 1}] ${WEAPON_SHORT_NAMES[k.id]} ${k.magazine}/${k.reserve}` : ` [${i + 1}] —`)).join('  ');
+    const enc = room ? `  ONDA ${room.encounter.waveIndex}/${room.encounter.totalWaves} ${room.encounter.phase}` : '';
+    const boss = r.boss && !r.boss.defeated ? `\nB001 ${Math.ceil(r.boss.health)}/${r.boss.maxHealth} fase ${r.boss.phase} ${r.boss.state}` : '';
+    const t = s.interaction.target;
+    const hint = t ? `\nE: ${t.kind === 'door' ? 'porta' : t.kind === 'return' ? 'retornar' : t.kind === 'terminal' ? 'restaurar energia' : t.kind === 'container' ? 'abrir recipiente' : t.kind === 'crate' ? 'abrir caixa' : 'pegar arma'}` : '';
+    overlay.setText(
+      `${r.flowState} · andar ${r.floor} · ${r.activeRoomId}${enc}  MOEDAS ${r.coins}  PONTOS ${r.score.total} (${r.score.label})\nVIDA ${Math.ceil(p.health)}/${p.maxHealth}  FRASCOS ${p.flasks}/${p.maxFlasks}  DASH ${p.dashCharges}/${p.dashMaxCharges}\n${w}${boss}${hint}`,
+    );
+    let text = '';
+    if (s.phase === 'paused') text = 'PAUSA';
+    else if (r.confirmation) text = `${r.confirmation.kind === 'enter-arena' ? 'Entrar na arena?' : r.confirmation.kind === 'return' ? 'Retornar à cabine?' : 'Sair da cabine?'}${r.confirmation.warning ? `\n${r.confirmation.warning}` : ''}\nEnter confirma · Backspace cancela`;
+    else if (r.flowState === 'MORTE' && r.death) text = `P07 CAIU — andar ${r.death.floor}${r.death.bossPresent ? ' (B001)' : ''}\n${r.death.cause ? `${r.death.cause.attackName} (${r.death.cause.enemyName})` : ''}\nseed ${r.death.rootSeed} · ${r.death.score} pontos neste dispositivo\nEnter: nova tentativa`;
+    else if (r.flowState === 'FIM_FATIA') text = `${r.sliceEnd?.message ?? ''}\n${r.score.total} pontos neste dispositivo`;
+    else if (r.flowState === 'SAQUE' && r.lootUnlockTick !== null && s.tick < r.lootUnlockTick) text = 'B001 DERROTADO';
+    else if (r.flowState === 'CABINE' && r.visit) text = `O Ascensorista\n${r.visit.hintText}\nEnter: sair pela porta do elevador`;
+    banner.setText(text).setVisible(text !== '');
   }
 }

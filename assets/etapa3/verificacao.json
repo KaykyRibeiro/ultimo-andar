@@ -1,0 +1,146 @@
+{
+  "command": "node tools/art/verificar-etapa3.mjs",
+  "status": "passed",
+  "checks": {
+    "stage3Frames": 756,
+    "stage3Animations": 138,
+    "deterministicRegeneration": true,
+    "nonemptyFrames": true,
+    "noClippedDrawingPixels": true,
+    "uniqueAtlasCells": true,
+    "maxAtlasSide4096": true,
+    "validPivots": true,
+    "validAnchors": true,
+    "eightDirectionsEveryCharacterState": true,
+    "distinctBossAnticipations": true,
+    "distinctStuckAndRecovery": true,
+    "warningDuration1000Ms": true,
+    "clearDoorWidth48": true,
+    "preservedLegacyFiles": 27
+  },
+  "decodedRgbaBytes": 33222656,
+  "phaser": {
+    "phaser": "3.90.0",
+    "renderer": "CANVAS",
+    "atlases": 16,
+    "frames": 1621,
+    "animations": 312
+  },
+  "browserErrors": [],
+  "files": [
+    {
+      "file": "am01.png",
+      "bytes": 15335,
+      "sha256": "397e12a54d9b14e02e11b40a2681458617d3d48ec9fd31f9f11f1d1300f7b073"
+    },
+    {
+      "file": "am01.json",
+      "bytes": 14521,
+      "sha256": "9dcc01380ea1ea93dd58a22604346500b276268150e4075a1409e96e2c4bb045"
+    },
+    {
+      "file": "e002.png",
+      "bytes": 106909,
+      "sha256": "c53130a0b2f91dd2347dfc585d2d3d3d8bfb4f71aa95da402510173a43bee560"
+    },
+    {
+      "file": "e002.json",
+      "bytes": 186958,
+      "sha256": "2581cff204d644cf8fbdd7bc5656b40b43e557b121b3e78219c6f4c5ece8f50d"
+    },
+    {
+      "file": "b001.png",
+      "bytes": 819370,
+      "sha256": "e7685c9055d1693f9321c26347cfe8a71810e3d54782981a362b0afa13bc46a7"
+    },
+    {
+      "file": "b001.json",
+      "bytes": 390890,
+      "sha256": "5ec862a8355a8682faed63668f2b19a87e12328460bbaddc06281856a0bfe9e1"
+    },
+    {
+      "file": "b001-objetos.png",
+      "bytes": 17005,
+      "sha256": "f6f2c2f92118238b881382995ad2a5b67895419557c9e7be985144cea27a5d7d"
+    },
+    {
+      "file": "b001-objetos.json",
+      "bytes": 9747,
+      "sha256": "8cd7762baa862e4ba7f2fca965825c428085a7c9d01953d3a13ded053efa9f1c"
+    },
+    {
+      "file": "ciclo-objetos.png",
+      "bytes": 6006,
+      "sha256": "5ea130ce1e01c378f5846a3e4998283b386abae5e62be3e80b8ab71658491507"
+    },
+    {
+      "file": "ciclo-objetos.json",
+      "bytes": 8839,
+      "sha256": "852b338aa0f97aea4a2412144e60db9e08920d89e3dcfee3ee12e08bc2588620"
+    },
+    {
+      "file": "loja.png",
+      "bytes": 1632,
+      "sha256": "116fb69f821cd00385bd455e640d48462e944d1cce5c36c4ad6880f7f618b193"
+    },
+    {
+      "file": "loja.json",
+      "bytes": 2237,
+      "sha256": "1760b00d1a2d99de81aa4ec5d6b295866f63c88024fded9af323c5a6df7d084b"
+    },
+    {
+      "file": "cabine.png",
+      "bytes": 16019,
+      "sha256": "da3d5e1844aa5beb1bee2e36284a10007a9fc47edb3c9b72732840fa2a32b798"
+    },
+    {
+      "file": "cabine.json",
+      "bytes": 2255,
+      "sha256": "5be47d88050286ed2a80c9363ca9c00224f18377d48bc1a81c4ed8c0dd184e09"
+    },
+    {
+      "file": "manifesto.json",
+      "bytes": 53172,
+      "sha256": "15a9762224b440f24d4ea30381889b5f4eee6987eb820a249e6fb276b528866a"
+    },
+    {
+      "file": "contato.png",
+      "bytes": 74586,
+      "sha256": "755c849834e0fccb04607696b61a6cd5065a1e0426fad469c29c732e729d1658"
+    },
+    {
+      "file": "contato-b001.png",
+      "bytes": 45958,
+      "sha256": "875ba9c2ef53f146989441ec88c7c694d1246410a6d60f306b90657c4a491e6c"
+    }
+  ],
+  "legacyHashes": {
+    "etapa1/contato.png": "1530e62c9d1752cf786eb138140c721ab2a8d241ae316e6415bd0739d733738b",
+    "etapa1/e001.json": "a7dbb896e0316e74e302998d6612f0e27c32858e7afa0cf79d3a4d31b39df82d",
+    "etapa1/e001.png": "2141582bded166502d8efcdec0866aa9f1a8c8deebc3855ad3c52ef9617bfc8b",
+    "etapa1/manifesto.json": "89317a857dc01a963c398f5f860c0eda0435674f0da83829588499b6dd249391",
+    "etapa1/objetos.json": "76e5b8ffadf5b8633000288510c0ef723bb247527565339f32d5ea423b9ab7d6",
+    "etapa1/objetos.png": "ec78178e142fe9230721913e3b80e50a8f62c91f723548f3c7d514dd2ebb87c5",
+    "etapa1/p07-pernas.json": "156b0269ffa2fe5a465ce2aa7c38b7c757668b75223b8cb9128d0535aeba73b6",
+    "etapa1/p07-pernas.png": "a9ea90e29a25d5e2626647ef20f460a32a749a7d3c23b9bc6d2f385d0ada0307",
+    "etapa1/p07-tronco.json": "8b5b3bed5f09679e0375a9ab61a6137246ac1bdb6fec096cdc8253130160bb7d",
+    "etapa1/p07-tronco.png": "5955d50266315a1c9869632db7d0691e3b44dfb0c54abcd4493bffc176dda0b8",
+    "etapa1/phaser-verificacao.png": "4ab8c685203524470039db63f8070a9e188bec738e041aad9da78adb8653105f",
+    "etapa1/tiles.json": "6a41277c657469471d29c58e17b841c60a9f222fab1ff32298f59e46032a01a2",
+    "etapa1/tiles.png": "7911b7ebb9cac3fef990d1bd269b3eb407d01d9ebf67e56d9d2ccdb305701f2e",
+    "etapa1/verificacao.json": "b12b6f839b4b0ff4fea70a7de0edbe970a3fb1dc6a1bfe3feceaa9fe2bd204bf",
+    "etapa2/contato.png": "d4c205047c8d285021c7a8c4cb6e67b6547607041e3777fb4dc5fbe71a470145",
+    "etapa2/interacao.json": "2124a8369a86af5110bc6dece224ee29f4dbabad62fcd886fbac4a0eb297bcf0",
+    "etapa2/interacao.png": "58747a097b1275607dea714e3316c699031efbab3cdedf8260724b5cfee7b31a",
+    "etapa2/loot.json": "0268d8fa3a3eec0031a00c7baee932707f10f1071b7ee3b8b3ce55865d308860",
+    "etapa2/loot.png": "06483051b94bc4ee3c73eb5a04f3a209db8acf9d4b214e39e0f9bcc2d831ca2a",
+    "etapa2/manifesto.json": "52902e3fc69f97a8e298deed8baf90c7237ba32b14a00133028cdabdcaa5b9df",
+    "etapa2/medidas-canos.json": "64674ef5305eaf65b20b6f64c928854583648147709a10442ed3796a06954926",
+    "etapa2/p07-tronco-w002.json": "f90d7b239617e3f64b6db5ad166535efb5afc08e1816b30a2cb1e1f554850cf1",
+    "etapa2/p07-tronco-w002.png": "f69408682c5c8789c54e4d7e35f329b2c7dfc2952b0fd294d84dac664cdf56a9",
+    "etapa2/p07-tronco-w003.json": "2f862cbe183735ed40efa1394a14efc2cf64189cd2eba950cabc1ceabe0defac",
+    "etapa2/p07-tronco-w003.png": "74a53292767569077aadfc7b80c10afe65c5c31f13cf45ba83814835b9912c96",
+    "etapa2/phaser-verificacao.png": "517e14aa33af742b65b10365cddd906661759f76b98444561a8b47f416ce5982",
+    "etapa2/verificacao.json": "c686551ab0b0d1b34646f6a9e9a4c33c4fa678f724257124784c5f621fd0f08d"
+  }
+}

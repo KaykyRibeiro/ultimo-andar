@@ -1,0 +1,2171 @@
+{
+  "schema": "ultimo-andar/arte-etapa3/v1",
+  "status": "provisorio",
+  "generator": "tools/art/gerar-etapa3.mjs",
+  "provenance": {
+    "origin": "Primitivas autorais em tools/art; sem recursos externos",
+    "externalAssets": []
+  },
+  "palette": {
+    "contorno": "#141c2b",
+    "sombra": "#0b101b",
+    "branco": "#f5fbef",
+    "amarelo": "#ead07a",
+    "amareloLuz": "#fff0ad",
+    "amareloSombra": "#aa803e",
+    "ciano": "#69e1e8",
+    "cianoSombra": "#337e99",
+    "pele": "#dba879",
+    "peleSombra": "#95694e",
+    "cabelo": "#493b3d",
+    "cabeloLuz": "#77605a",
+    "tecido": "#354557",
+    "tecidoLuz": "#617184",
+    "borracha": "#202b3b",
+    "metal": "#83939e",
+    "metalLuz": "#bdcad0",
+    "rato": "#919aa6",
+    "ratoSombra": "#596775",
+    "orelha": "#be9290",
+    "perigo": "#f59b52",
+    "perigoLuz": "#ffd28a",
+    "chao": "#303e4c",
+    "chaoLuz": "#3c4c5b",
+    "junta": "#222d3c",
+    "parede": "#536573",
+    "paredeLuz": "#758692",
+    "madeira": "#78634e",
+    "madeiraLuz": "#ac9165",
+    "fosso": "#101723",
+    "carpete": "#62515c",
+    "carpeteLuz": "#7d6870",
+    "carpeteSombra": "#463e4c",
+    "lata": "#9ca7ae",
+    "lataSombra": "#52616d",
+    "latão": "#c6ab72",
+    "fase": "#cd7943",
+    "curaSombra": "#578d78"
+  },
+  "directions8": [
+    {
+      "index": 0,
+      "name": "E",
+      "degrees": 0
+    },
+    {
+      "index": 1,
+      "name": "SE",
+      "degrees": 45
+    },
+    {
+      "index": 2,
+      "name": "S",
+      "degrees": 90
+    },
+    {
+      "index": 3,
+      "name": "SW",
+      "degrees": 135
+    },
+    {
+      "index": 4,
+      "name": "W",
+      "degrees": 180
+    },
+    {
+      "index": 5,
+      "name": "NW",
+      "degrees": 225
+    },
+    {
+      "index": 6,
+      "name": "N",
+      "degrees": 270
+    },
+    {
+      "index": 7,
+      "name": "NE",
+      "degrees": 315
+    }
+  ],
+  "compatibility": {
+    "previousManifests": [
+      "../etapa1/manifesto.json",
+      "../etapa2/manifesto.json"
+    ],
+    "legacyHashes": {
+      "etapa1/contato.png": "1530e62c9d1752cf786eb138140c721ab2a8d241ae316e6415bd0739d733738b",
+      "etapa1/e001.json": "a7dbb896e0316e74e302998d6612f0e27c32858e7afa0cf79d3a4d31b39df82d",
+      "etapa1/e001.png": "2141582bded166502d8efcdec0866aa9f1a8c8deebc3855ad3c52ef9617bfc8b",
+      "etapa1/manifesto.json": "89317a857dc01a963c398f5f860c0eda0435674f0da83829588499b6dd249391",
+      "etapa1/objetos.json": "76e5b8ffadf5b8633000288510c0ef723bb247527565339f32d5ea423b9ab7d6",
+      "etapa1/objetos.png": "ec78178e142fe9230721913e3b80e50a8f62c91f723548f3c7d514dd2ebb87c5",
+      "etapa1/p07-pernas.json": "156b0269ffa2fe5a465ce2aa7c38b7c757668b75223b8cb9128d0535aeba73b6",
+      "etapa1/p07-pernas.png": "a9ea90e29a25d5e2626647ef20f460a32a749a7d3c23b9bc6d2f385d0ada0307",
+      "etapa1/p07-tronco.json": "8b5b3bed5f09679e0375a9ab61a6137246ac1bdb6fec096cdc8253130160bb7d",
+      "etapa1/p07-tronco.png": "5955d50266315a1c9869632db7d0691e3b44dfb0c54abcd4493bffc176dda0b8",
+      "etapa1/phaser-verificacao.png": "4ab8c685203524470039db63f8070a9e188bec738e041aad9da78adb8653105f",
+      "etapa1/tiles.json": "6a41277c657469471d29c58e17b841c60a9f222fab1ff32298f59e46032a01a2",
+      "etapa1/tiles.png": "7911b7ebb9cac3fef990d1bd269b3eb407d01d9ebf67e56d9d2ccdb305701f2e",
+      "etapa1/verificacao.json": "b12b6f839b4b0ff4fea70a7de0edbe970a3fb1dc6a1bfe3feceaa9fe2bd204bf",
+      "etapa2/contato.png": "d4c205047c8d285021c7a8c4cb6e67b6547607041e3777fb4dc5fbe71a470145",
+      "etapa2/interacao.json": "2124a8369a86af5110bc6dece224ee29f4dbabad62fcd886fbac4a0eb297bcf0",
+      "etapa2/interacao.png": "58747a097b1275607dea714e3316c699031efbab3cdedf8260724b5cfee7b31a",
+      "etapa2/loot.json": "0268d8fa3a3eec0031a00c7baee932707f10f1071b7ee3b8b3ce55865d308860",
+      "etapa2/loot.png": "06483051b94bc4ee3c73eb5a04f3a209db8acf9d4b214e39e0f9bcc2d831ca2a",
+      "etapa2/manifesto.json": "52902e3fc69f97a8e298deed8baf90c7237ba32b14a00133028cdabdcaa5b9df",
+      "etapa2/medidas-canos.json": "64674ef5305eaf65b20b6f64c928854583648147709a10442ed3796a06954926",
+      "etapa2/p07-tronco-w002.json": "f90d7b239617e3f64b6db5ad166535efb5afc08e1816b30a2cb1e1f554850cf1",
+      "etapa2/p07-tronco-w002.png": "f69408682c5c8789c54e4d7e35f329b2c7dfc2952b0fd294d84dac664cdf56a9",
+      "etapa2/p07-tronco-w003.json": "2f862cbe183735ed40efa1394a14efc2cf64189cd2eba950cabc1ceabe0defac",
+      "etapa2/p07-tronco-w003.png": "74a53292767569077aadfc7b80c10afe65c5c31f13cf45ba83814835b9912c96",
+      "etapa2/phaser-verificacao.png": "517e14aa33af742b65b10365cddd906661759f76b98444561a8b47f416ce5982",
+      "etapa2/verificacao.json": "c686551ab0b0d1b34646f6a9e9a4c33c4fa678f724257124784c5f621fd0f08d"
+    }
+  },
+  "entities": {
+    "e002": {
+      "frame": {
+        "w": 48,
+        "h": 48
+      },
+      "pivot": {
+        "x": 24,
+        "y": 38
+      },
+      "colliderReference": {
+        "radius": 8,
+        "authority": "T15"
+      },
+      "shadowIsCollider": false
+    },
+    "b001": {
+      "frame": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot": {
+        "x": 64,
+        "y": 106
+      },
+      "colliderReference": {
+        "radius": 24,
+        "authority": "T15"
+      }
+    }
+  },
+  "atlases": [
+    {
+      "key": "am01",
+      "image": "am01.png",
+      "data": "am01.json",
+      "frames": 27,
+      "frameSize": {
+        "w": 32,
+        "h": 32
+      },
+      "size": {
+        "w": 288,
+        "h": 96
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "decodedRgbaBytes": 110592
+    },
+    {
+      "key": "e002",
+      "image": "e002.png",
+      "data": "e002.json",
+      "frames": 240,
+      "frameSize": {
+        "w": 48,
+        "h": 48
+      },
+      "size": {
+        "w": 384,
+        "h": 1440
+      },
+      "pivot": {
+        "x": 24,
+        "y": 38
+      },
+      "decodedRgbaBytes": 2211840
+    },
+    {
+      "key": "b001",
+      "image": "b001.png",
+      "data": "b001.json",
+      "frames": 448,
+      "frameSize": {
+        "w": 128,
+        "h": 128
+      },
+      "size": {
+        "w": 2048,
+        "h": 3584
+      },
+      "pivot": {
+        "x": 64,
+        "y": 106
+      },
+      "decodedRgbaBytes": 29360128
+    },
+    {
+      "key": "b001-objetos",
+      "image": "b001-objetos.png",
+      "data": "b001-objetos.json",
+      "frames": 17,
+      "frameSize": {
+        "w": 64,
+        "h": 64
+      },
+      "size": {
+        "w": 512,
+        "h": 192
+      },
+      "pivot": {
+        "x": 32,
+        "y": 58
+      },
+      "decodedRgbaBytes": 393216
+    },
+    {
+      "key": "ciclo-objetos",
+      "image": "ciclo-objetos.png",
+      "data": "ciclo-objetos.json",
+      "frames": 16,
+      "frameSize": {
+        "w": 48,
+        "h": 48
+      },
+      "size": {
+        "w": 384,
+        "h": 96
+      },
+      "pivot": {
+        "x": 24,
+        "y": 40
+      },
+      "decodedRgbaBytes": 147456
+    },
+    {
+      "key": "loja",
+      "image": "loja.png",
+      "data": "loja.json",
+      "frames": 4,
+      "frameSize": {
+        "w": 32,
+        "h": 32
+      },
+      "size": {
+        "w": 128,
+        "h": 32
+      },
+      "pivot": {
+        "x": 16,
+        "y": 16
+      },
+      "decodedRgbaBytes": 16384
+    },
+    {
+      "key": "cabine",
+      "image": "cabine.png",
+      "data": "cabine.json",
+      "frames": 4,
+      "frameSize": {
+        "w": 320,
+        "h": 192
+      },
+      "size": {
+        "w": 640,
+        "h": 384
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "decodedRgbaBytes": 983040
+    }
+  ],
+  "animations": [
+    {
+      "key": "am01/fios/aviso",
+      "atlas": "am01",
+      "frames": [
+        "am01/fios/aviso/f00",
+        "am01/fios/aviso/f01",
+        "am01/fios/aviso/f02",
+        "am01/fios/aviso/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "am01/fios/ativo",
+      "atlas": "am01",
+      "frames": [
+        "am01/fios/ativo/f00",
+        "am01/fios/ativo/f01",
+        "am01/fios/ativo/f02",
+        "am01/fios/ativo/f03"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d00",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d00/f00",
+        "e002/idle/d00/f01",
+        "e002/idle/d00/f02",
+        "e002/idle/d00/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d01",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d01/f00",
+        "e002/idle/d01/f01",
+        "e002/idle/d01/f02",
+        "e002/idle/d01/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d02",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d02/f00",
+        "e002/idle/d02/f01",
+        "e002/idle/d02/f02",
+        "e002/idle/d02/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d03",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d03/f00",
+        "e002/idle/d03/f01",
+        "e002/idle/d03/f02",
+        "e002/idle/d03/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d04",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d04/f00",
+        "e002/idle/d04/f01",
+        "e002/idle/d04/f02",
+        "e002/idle/d04/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d05",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d05/f00",
+        "e002/idle/d05/f01",
+        "e002/idle/d05/f02",
+        "e002/idle/d05/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d06",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d06/f00",
+        "e002/idle/d06/f01",
+        "e002/idle/d06/f02",
+        "e002/idle/d06/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/idle/d07",
+      "atlas": "e002",
+      "frames": [
+        "e002/idle/d07/f00",
+        "e002/idle/d07/f01",
+        "e002/idle/d07/f02",
+        "e002/idle/d07/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d00",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d00/f00",
+        "e002/voo/d00/f01",
+        "e002/voo/d00/f02",
+        "e002/voo/d00/f03",
+        "e002/voo/d00/f04",
+        "e002/voo/d00/f05",
+        "e002/voo/d00/f06",
+        "e002/voo/d00/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d01",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d01/f00",
+        "e002/voo/d01/f01",
+        "e002/voo/d01/f02",
+        "e002/voo/d01/f03",
+        "e002/voo/d01/f04",
+        "e002/voo/d01/f05",
+        "e002/voo/d01/f06",
+        "e002/voo/d01/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d02",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d02/f00",
+        "e002/voo/d02/f01",
+        "e002/voo/d02/f02",
+        "e002/voo/d02/f03",
+        "e002/voo/d02/f04",
+        "e002/voo/d02/f05",
+        "e002/voo/d02/f06",
+        "e002/voo/d02/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d03",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d03/f00",
+        "e002/voo/d03/f01",
+        "e002/voo/d03/f02",
+        "e002/voo/d03/f03",
+        "e002/voo/d03/f04",
+        "e002/voo/d03/f05",
+        "e002/voo/d03/f06",
+        "e002/voo/d03/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d04",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d04/f00",
+        "e002/voo/d04/f01",
+        "e002/voo/d04/f02",
+        "e002/voo/d04/f03",
+        "e002/voo/d04/f04",
+        "e002/voo/d04/f05",
+        "e002/voo/d04/f06",
+        "e002/voo/d04/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d05",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d05/f00",
+        "e002/voo/d05/f01",
+        "e002/voo/d05/f02",
+        "e002/voo/d05/f03",
+        "e002/voo/d05/f04",
+        "e002/voo/d05/f05",
+        "e002/voo/d05/f06",
+        "e002/voo/d05/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d06",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d06/f00",
+        "e002/voo/d06/f01",
+        "e002/voo/d06/f02",
+        "e002/voo/d06/f03",
+        "e002/voo/d06/f04",
+        "e002/voo/d06/f05",
+        "e002/voo/d06/f06",
+        "e002/voo/d06/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/voo/d07",
+      "atlas": "e002",
+      "frames": [
+        "e002/voo/d07/f00",
+        "e002/voo/d07/f01",
+        "e002/voo/d07/f02",
+        "e002/voo/d07/f03",
+        "e002/voo/d07/f04",
+        "e002/voo/d07/f05",
+        "e002/voo/d07/f06",
+        "e002/voo/d07/f07"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "e002/preparacao/d00",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d00/f00",
+        "e002/preparacao/d00/f01",
+        "e002/preparacao/d00/f02",
+        "e002/preparacao/d00/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d01",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d01/f00",
+        "e002/preparacao/d01/f01",
+        "e002/preparacao/d01/f02",
+        "e002/preparacao/d01/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d02",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d02/f00",
+        "e002/preparacao/d02/f01",
+        "e002/preparacao/d02/f02",
+        "e002/preparacao/d02/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d03",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d03/f00",
+        "e002/preparacao/d03/f01",
+        "e002/preparacao/d03/f02",
+        "e002/preparacao/d03/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d04",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d04/f00",
+        "e002/preparacao/d04/f01",
+        "e002/preparacao/d04/f02",
+        "e002/preparacao/d04/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d05",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d05/f00",
+        "e002/preparacao/d05/f01",
+        "e002/preparacao/d05/f02",
+        "e002/preparacao/d05/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d06",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d06/f00",
+        "e002/preparacao/d06/f01",
+        "e002/preparacao/d06/f02",
+        "e002/preparacao/d06/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/preparacao/d07",
+      "atlas": "e002",
+      "frames": [
+        "e002/preparacao/d07/f00",
+        "e002/preparacao/d07/f01",
+        "e002/preparacao/d07/f02",
+        "e002/preparacao/d07/f03"
+      ],
+      "frameRate": 6.153846153846153,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d00",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d00/f00",
+        "e002/ataque/d00/f01",
+        "e002/ataque/d00/f02",
+        "e002/ataque/d00/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d01",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d01/f00",
+        "e002/ataque/d01/f01",
+        "e002/ataque/d01/f02",
+        "e002/ataque/d01/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d02",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d02/f00",
+        "e002/ataque/d02/f01",
+        "e002/ataque/d02/f02",
+        "e002/ataque/d02/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d03",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d03/f00",
+        "e002/ataque/d03/f01",
+        "e002/ataque/d03/f02",
+        "e002/ataque/d03/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d04",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d04/f00",
+        "e002/ataque/d04/f01",
+        "e002/ataque/d04/f02",
+        "e002/ataque/d04/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d05",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d05/f00",
+        "e002/ataque/d05/f01",
+        "e002/ataque/d05/f02",
+        "e002/ataque/d05/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d06",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d06/f00",
+        "e002/ataque/d06/f01",
+        "e002/ataque/d06/f02",
+        "e002/ataque/d06/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/ataque/d07",
+      "atlas": "e002",
+      "frames": [
+        "e002/ataque/d07/f00",
+        "e002/ataque/d07/f01",
+        "e002/ataque/d07/f02",
+        "e002/ataque/d07/f03"
+      ],
+      "frameRate": 16,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d00",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d00/f00",
+        "e002/recuperacao/d00/f01",
+        "e002/recuperacao/d00/f02",
+        "e002/recuperacao/d00/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d01",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d01/f00",
+        "e002/recuperacao/d01/f01",
+        "e002/recuperacao/d01/f02",
+        "e002/recuperacao/d01/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d02",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d02/f00",
+        "e002/recuperacao/d02/f01",
+        "e002/recuperacao/d02/f02",
+        "e002/recuperacao/d02/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d03",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d03/f00",
+        "e002/recuperacao/d03/f01",
+        "e002/recuperacao/d03/f02",
+        "e002/recuperacao/d03/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d04",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d04/f00",
+        "e002/recuperacao/d04/f01",
+        "e002/recuperacao/d04/f02",
+        "e002/recuperacao/d04/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d05",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d05/f00",
+        "e002/recuperacao/d05/f01",
+        "e002/recuperacao/d05/f02",
+        "e002/recuperacao/d05/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d06",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d06/f00",
+        "e002/recuperacao/d06/f01",
+        "e002/recuperacao/d06/f02",
+        "e002/recuperacao/d06/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/recuperacao/d07",
+      "atlas": "e002",
+      "frames": [
+        "e002/recuperacao/d07/f00",
+        "e002/recuperacao/d07/f01",
+        "e002/recuperacao/d07/f02",
+        "e002/recuperacao/d07/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d00",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d00/f00",
+        "e002/morte/d00/f01",
+        "e002/morte/d00/f02",
+        "e002/morte/d00/f03",
+        "e002/morte/d00/f04",
+        "e002/morte/d00/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d01",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d01/f00",
+        "e002/morte/d01/f01",
+        "e002/morte/d01/f02",
+        "e002/morte/d01/f03",
+        "e002/morte/d01/f04",
+        "e002/morte/d01/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d02",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d02/f00",
+        "e002/morte/d02/f01",
+        "e002/morte/d02/f02",
+        "e002/morte/d02/f03",
+        "e002/morte/d02/f04",
+        "e002/morte/d02/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d03",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d03/f00",
+        "e002/morte/d03/f01",
+        "e002/morte/d03/f02",
+        "e002/morte/d03/f03",
+        "e002/morte/d03/f04",
+        "e002/morte/d03/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d04",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d04/f00",
+        "e002/morte/d04/f01",
+        "e002/morte/d04/f02",
+        "e002/morte/d04/f03",
+        "e002/morte/d04/f04",
+        "e002/morte/d04/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d05",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d05/f00",
+        "e002/morte/d05/f01",
+        "e002/morte/d05/f02",
+        "e002/morte/d05/f03",
+        "e002/morte/d05/f04",
+        "e002/morte/d05/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d06",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d06/f00",
+        "e002/morte/d06/f01",
+        "e002/morte/d06/f02",
+        "e002/morte/d06/f03",
+        "e002/morte/d06/f04",
+        "e002/morte/d06/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "e002/morte/d07",
+      "atlas": "e002",
+      "frames": [
+        "e002/morte/d07/f00",
+        "e002/morte/d07/f01",
+        "e002/morte/d07/f02",
+        "e002/morte/d07/f03",
+        "e002/morte/d07/f04",
+        "e002/morte/d07/f05"
+      ],
+      "frameRate": 8,
+      "repeat": 0
+    },
+    {
+      "key": "b001/idle/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d00/f00",
+        "b001/idle/d00/f01",
+        "b001/idle/d00/f02",
+        "b001/idle/d00/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d01/f00",
+        "b001/idle/d01/f01",
+        "b001/idle/d01/f02",
+        "b001/idle/d01/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d02/f00",
+        "b001/idle/d02/f01",
+        "b001/idle/d02/f02",
+        "b001/idle/d02/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d03/f00",
+        "b001/idle/d03/f01",
+        "b001/idle/d03/f02",
+        "b001/idle/d03/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d04/f00",
+        "b001/idle/d04/f01",
+        "b001/idle/d04/f02",
+        "b001/idle/d04/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d05/f00",
+        "b001/idle/d05/f01",
+        "b001/idle/d05/f02",
+        "b001/idle/d05/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d06/f00",
+        "b001/idle/d06/f01",
+        "b001/idle/d06/f02",
+        "b001/idle/d06/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/idle/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/idle/d07/f00",
+        "b001/idle/d07/f01",
+        "b001/idle/d07/f02",
+        "b001/idle/d07/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d00/f00",
+        "b001/locomocao/d00/f01",
+        "b001/locomocao/d00/f02",
+        "b001/locomocao/d00/f03",
+        "b001/locomocao/d00/f04",
+        "b001/locomocao/d00/f05",
+        "b001/locomocao/d00/f06",
+        "b001/locomocao/d00/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d01/f00",
+        "b001/locomocao/d01/f01",
+        "b001/locomocao/d01/f02",
+        "b001/locomocao/d01/f03",
+        "b001/locomocao/d01/f04",
+        "b001/locomocao/d01/f05",
+        "b001/locomocao/d01/f06",
+        "b001/locomocao/d01/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d02/f00",
+        "b001/locomocao/d02/f01",
+        "b001/locomocao/d02/f02",
+        "b001/locomocao/d02/f03",
+        "b001/locomocao/d02/f04",
+        "b001/locomocao/d02/f05",
+        "b001/locomocao/d02/f06",
+        "b001/locomocao/d02/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d03/f00",
+        "b001/locomocao/d03/f01",
+        "b001/locomocao/d03/f02",
+        "b001/locomocao/d03/f03",
+        "b001/locomocao/d03/f04",
+        "b001/locomocao/d03/f05",
+        "b001/locomocao/d03/f06",
+        "b001/locomocao/d03/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d04/f00",
+        "b001/locomocao/d04/f01",
+        "b001/locomocao/d04/f02",
+        "b001/locomocao/d04/f03",
+        "b001/locomocao/d04/f04",
+        "b001/locomocao/d04/f05",
+        "b001/locomocao/d04/f06",
+        "b001/locomocao/d04/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d05/f00",
+        "b001/locomocao/d05/f01",
+        "b001/locomocao/d05/f02",
+        "b001/locomocao/d05/f03",
+        "b001/locomocao/d05/f04",
+        "b001/locomocao/d05/f05",
+        "b001/locomocao/d05/f06",
+        "b001/locomocao/d05/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d06/f00",
+        "b001/locomocao/d06/f01",
+        "b001/locomocao/d06/f02",
+        "b001/locomocao/d06/f03",
+        "b001/locomocao/d06/f04",
+        "b001/locomocao/d06/f05",
+        "b001/locomocao/d06/f06",
+        "b001/locomocao/d06/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/locomocao/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/locomocao/d07/f00",
+        "b001/locomocao/d07/f01",
+        "b001/locomocao/d07/f02",
+        "b001/locomocao/d07/f03",
+        "b001/locomocao/d07/f04",
+        "b001/locomocao/d07/f05",
+        "b001/locomocao/d07/f06",
+        "b001/locomocao/d07/f07"
+      ],
+      "frameRate": 10,
+      "repeat": -1
+    },
+    {
+      "key": "b001/antecipacao-a/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d00/f00",
+        "b001/antecipacao-a/d00/f01",
+        "b001/antecipacao-a/d00/f02",
+        "b001/antecipacao-a/d00/f03",
+        "b001/antecipacao-a/d00/f04",
+        "b001/antecipacao-a/d00/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d01/f00",
+        "b001/antecipacao-a/d01/f01",
+        "b001/antecipacao-a/d01/f02",
+        "b001/antecipacao-a/d01/f03",
+        "b001/antecipacao-a/d01/f04",
+        "b001/antecipacao-a/d01/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d02/f00",
+        "b001/antecipacao-a/d02/f01",
+        "b001/antecipacao-a/d02/f02",
+        "b001/antecipacao-a/d02/f03",
+        "b001/antecipacao-a/d02/f04",
+        "b001/antecipacao-a/d02/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d03/f00",
+        "b001/antecipacao-a/d03/f01",
+        "b001/antecipacao-a/d03/f02",
+        "b001/antecipacao-a/d03/f03",
+        "b001/antecipacao-a/d03/f04",
+        "b001/antecipacao-a/d03/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d04/f00",
+        "b001/antecipacao-a/d04/f01",
+        "b001/antecipacao-a/d04/f02",
+        "b001/antecipacao-a/d04/f03",
+        "b001/antecipacao-a/d04/f04",
+        "b001/antecipacao-a/d04/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d05/f00",
+        "b001/antecipacao-a/d05/f01",
+        "b001/antecipacao-a/d05/f02",
+        "b001/antecipacao-a/d05/f03",
+        "b001/antecipacao-a/d05/f04",
+        "b001/antecipacao-a/d05/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d06/f00",
+        "b001/antecipacao-a/d06/f01",
+        "b001/antecipacao-a/d06/f02",
+        "b001/antecipacao-a/d06/f03",
+        "b001/antecipacao-a/d06/f04",
+        "b001/antecipacao-a/d06/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-a/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-a/d07/f00",
+        "b001/antecipacao-a/d07/f01",
+        "b001/antecipacao-a/d07/f02",
+        "b001/antecipacao-a/d07/f03",
+        "b001/antecipacao-a/d07/f04",
+        "b001/antecipacao-a/d07/f05"
+      ],
+      "frameRate": 6.666666666666666,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d00/f00",
+        "b001/antecipacao-b/d00/f01",
+        "b001/antecipacao-b/d00/f02",
+        "b001/antecipacao-b/d00/f03",
+        "b001/antecipacao-b/d00/f04",
+        "b001/antecipacao-b/d00/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d01/f00",
+        "b001/antecipacao-b/d01/f01",
+        "b001/antecipacao-b/d01/f02",
+        "b001/antecipacao-b/d01/f03",
+        "b001/antecipacao-b/d01/f04",
+        "b001/antecipacao-b/d01/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d02/f00",
+        "b001/antecipacao-b/d02/f01",
+        "b001/antecipacao-b/d02/f02",
+        "b001/antecipacao-b/d02/f03",
+        "b001/antecipacao-b/d02/f04",
+        "b001/antecipacao-b/d02/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d03/f00",
+        "b001/antecipacao-b/d03/f01",
+        "b001/antecipacao-b/d03/f02",
+        "b001/antecipacao-b/d03/f03",
+        "b001/antecipacao-b/d03/f04",
+        "b001/antecipacao-b/d03/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d04/f00",
+        "b001/antecipacao-b/d04/f01",
+        "b001/antecipacao-b/d04/f02",
+        "b001/antecipacao-b/d04/f03",
+        "b001/antecipacao-b/d04/f04",
+        "b001/antecipacao-b/d04/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d05/f00",
+        "b001/antecipacao-b/d05/f01",
+        "b001/antecipacao-b/d05/f02",
+        "b001/antecipacao-b/d05/f03",
+        "b001/antecipacao-b/d05/f04",
+        "b001/antecipacao-b/d05/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d06/f00",
+        "b001/antecipacao-b/d06/f01",
+        "b001/antecipacao-b/d06/f02",
+        "b001/antecipacao-b/d06/f03",
+        "b001/antecipacao-b/d06/f04",
+        "b001/antecipacao-b/d06/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/antecipacao-b/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/antecipacao-b/d07/f00",
+        "b001/antecipacao-b/d07/f01",
+        "b001/antecipacao-b/d07/f02",
+        "b001/antecipacao-b/d07/f03",
+        "b001/antecipacao-b/d07/f04",
+        "b001/antecipacao-b/d07/f05"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d00/f00",
+        "b001/execucao-a/d00/f01",
+        "b001/execucao-a/d00/f02",
+        "b001/execucao-a/d00/f03",
+        "b001/execucao-a/d00/f04",
+        "b001/execucao-a/d00/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d01/f00",
+        "b001/execucao-a/d01/f01",
+        "b001/execucao-a/d01/f02",
+        "b001/execucao-a/d01/f03",
+        "b001/execucao-a/d01/f04",
+        "b001/execucao-a/d01/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d02/f00",
+        "b001/execucao-a/d02/f01",
+        "b001/execucao-a/d02/f02",
+        "b001/execucao-a/d02/f03",
+        "b001/execucao-a/d02/f04",
+        "b001/execucao-a/d02/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d03/f00",
+        "b001/execucao-a/d03/f01",
+        "b001/execucao-a/d03/f02",
+        "b001/execucao-a/d03/f03",
+        "b001/execucao-a/d03/f04",
+        "b001/execucao-a/d03/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d04/f00",
+        "b001/execucao-a/d04/f01",
+        "b001/execucao-a/d04/f02",
+        "b001/execucao-a/d04/f03",
+        "b001/execucao-a/d04/f04",
+        "b001/execucao-a/d04/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d05/f00",
+        "b001/execucao-a/d05/f01",
+        "b001/execucao-a/d05/f02",
+        "b001/execucao-a/d05/f03",
+        "b001/execucao-a/d05/f04",
+        "b001/execucao-a/d05/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d06/f00",
+        "b001/execucao-a/d06/f01",
+        "b001/execucao-a/d06/f02",
+        "b001/execucao-a/d06/f03",
+        "b001/execucao-a/d06/f04",
+        "b001/execucao-a/d06/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-a/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-a/d07/f00",
+        "b001/execucao-a/d07/f01",
+        "b001/execucao-a/d07/f02",
+        "b001/execucao-a/d07/f03",
+        "b001/execucao-a/d07/f04",
+        "b001/execucao-a/d07/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d00/f00",
+        "b001/execucao-b/d00/f01",
+        "b001/execucao-b/d00/f02",
+        "b001/execucao-b/d00/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d01/f00",
+        "b001/execucao-b/d01/f01",
+        "b001/execucao-b/d01/f02",
+        "b001/execucao-b/d01/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d02/f00",
+        "b001/execucao-b/d02/f01",
+        "b001/execucao-b/d02/f02",
+        "b001/execucao-b/d02/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d03/f00",
+        "b001/execucao-b/d03/f01",
+        "b001/execucao-b/d03/f02",
+        "b001/execucao-b/d03/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d04/f00",
+        "b001/execucao-b/d04/f01",
+        "b001/execucao-b/d04/f02",
+        "b001/execucao-b/d04/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d05/f00",
+        "b001/execucao-b/d05/f01",
+        "b001/execucao-b/d05/f02",
+        "b001/execucao-b/d05/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d06/f00",
+        "b001/execucao-b/d06/f01",
+        "b001/execucao-b/d06/f02",
+        "b001/execucao-b/d06/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/execucao-b/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/execucao-b/d07/f00",
+        "b001/execucao-b/d07/f01",
+        "b001/execucao-b/d07/f02",
+        "b001/execucao-b/d07/f03"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "b001/braco-preso/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d00/f00",
+        "b001/braco-preso/d00/f01",
+        "b001/braco-preso/d00/f02",
+        "b001/braco-preso/d00/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d01/f00",
+        "b001/braco-preso/d01/f01",
+        "b001/braco-preso/d01/f02",
+        "b001/braco-preso/d01/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d02/f00",
+        "b001/braco-preso/d02/f01",
+        "b001/braco-preso/d02/f02",
+        "b001/braco-preso/d02/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d03/f00",
+        "b001/braco-preso/d03/f01",
+        "b001/braco-preso/d03/f02",
+        "b001/braco-preso/d03/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d04/f00",
+        "b001/braco-preso/d04/f01",
+        "b001/braco-preso/d04/f02",
+        "b001/braco-preso/d04/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d05/f00",
+        "b001/braco-preso/d05/f01",
+        "b001/braco-preso/d05/f02",
+        "b001/braco-preso/d05/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d06/f00",
+        "b001/braco-preso/d06/f01",
+        "b001/braco-preso/d06/f02",
+        "b001/braco-preso/d06/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/braco-preso/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/braco-preso/d07/f00",
+        "b001/braco-preso/d07/f01",
+        "b001/braco-preso/d07/f02",
+        "b001/braco-preso/d07/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "b001/recuperacao/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d00/f00",
+        "b001/recuperacao/d00/f01",
+        "b001/recuperacao/d00/f02",
+        "b001/recuperacao/d00/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d01/f00",
+        "b001/recuperacao/d01/f01",
+        "b001/recuperacao/d01/f02",
+        "b001/recuperacao/d01/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d02/f00",
+        "b001/recuperacao/d02/f01",
+        "b001/recuperacao/d02/f02",
+        "b001/recuperacao/d02/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d03/f00",
+        "b001/recuperacao/d03/f01",
+        "b001/recuperacao/d03/f02",
+        "b001/recuperacao/d03/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d04/f00",
+        "b001/recuperacao/d04/f01",
+        "b001/recuperacao/d04/f02",
+        "b001/recuperacao/d04/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d05/f00",
+        "b001/recuperacao/d05/f01",
+        "b001/recuperacao/d05/f02",
+        "b001/recuperacao/d05/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d06/f00",
+        "b001/recuperacao/d06/f01",
+        "b001/recuperacao/d06/f02",
+        "b001/recuperacao/d06/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/recuperacao/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/recuperacao/d07/f00",
+        "b001/recuperacao/d07/f01",
+        "b001/recuperacao/d07/f02",
+        "b001/recuperacao/d07/f03"
+      ],
+      "frameRate": 3.3333333333333335,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d00/f00",
+        "b001/transicao/d00/f01",
+        "b001/transicao/d00/f02",
+        "b001/transicao/d00/f03",
+        "b001/transicao/d00/f04",
+        "b001/transicao/d00/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d01/f00",
+        "b001/transicao/d01/f01",
+        "b001/transicao/d01/f02",
+        "b001/transicao/d01/f03",
+        "b001/transicao/d01/f04",
+        "b001/transicao/d01/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d02/f00",
+        "b001/transicao/d02/f01",
+        "b001/transicao/d02/f02",
+        "b001/transicao/d02/f03",
+        "b001/transicao/d02/f04",
+        "b001/transicao/d02/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d03/f00",
+        "b001/transicao/d03/f01",
+        "b001/transicao/d03/f02",
+        "b001/transicao/d03/f03",
+        "b001/transicao/d03/f04",
+        "b001/transicao/d03/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d04/f00",
+        "b001/transicao/d04/f01",
+        "b001/transicao/d04/f02",
+        "b001/transicao/d04/f03",
+        "b001/transicao/d04/f04",
+        "b001/transicao/d04/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d05/f00",
+        "b001/transicao/d05/f01",
+        "b001/transicao/d05/f02",
+        "b001/transicao/d05/f03",
+        "b001/transicao/d05/f04",
+        "b001/transicao/d05/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d06/f00",
+        "b001/transicao/d06/f01",
+        "b001/transicao/d06/f02",
+        "b001/transicao/d06/f03",
+        "b001/transicao/d06/f04",
+        "b001/transicao/d06/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/transicao/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/transicao/d07/f00",
+        "b001/transicao/d07/f01",
+        "b001/transicao/d07/f02",
+        "b001/transicao/d07/f03",
+        "b001/transicao/d07/f04",
+        "b001/transicao/d07/f05"
+      ],
+      "frameRate": 5,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d00",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d00/f00",
+        "b001/morte/d00/f01",
+        "b001/morte/d00/f02",
+        "b001/morte/d00/f03",
+        "b001/morte/d00/f04",
+        "b001/morte/d00/f05",
+        "b001/morte/d00/f06",
+        "b001/morte/d00/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d01",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d01/f00",
+        "b001/morte/d01/f01",
+        "b001/morte/d01/f02",
+        "b001/morte/d01/f03",
+        "b001/morte/d01/f04",
+        "b001/morte/d01/f05",
+        "b001/morte/d01/f06",
+        "b001/morte/d01/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d02",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d02/f00",
+        "b001/morte/d02/f01",
+        "b001/morte/d02/f02",
+        "b001/morte/d02/f03",
+        "b001/morte/d02/f04",
+        "b001/morte/d02/f05",
+        "b001/morte/d02/f06",
+        "b001/morte/d02/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d03",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d03/f00",
+        "b001/morte/d03/f01",
+        "b001/morte/d03/f02",
+        "b001/morte/d03/f03",
+        "b001/morte/d03/f04",
+        "b001/morte/d03/f05",
+        "b001/morte/d03/f06",
+        "b001/morte/d03/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d04",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d04/f00",
+        "b001/morte/d04/f01",
+        "b001/morte/d04/f02",
+        "b001/morte/d04/f03",
+        "b001/morte/d04/f04",
+        "b001/morte/d04/f05",
+        "b001/morte/d04/f06",
+        "b001/morte/d04/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d05",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d05/f00",
+        "b001/morte/d05/f01",
+        "b001/morte/d05/f02",
+        "b001/morte/d05/f03",
+        "b001/morte/d05/f04",
+        "b001/morte/d05/f05",
+        "b001/morte/d05/f06",
+        "b001/morte/d05/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d06",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d06/f00",
+        "b001/morte/d06/f01",
+        "b001/morte/d06/f02",
+        "b001/morte/d06/f03",
+        "b001/morte/d06/f04",
+        "b001/morte/d06/f05",
+        "b001/morte/d06/f06",
+        "b001/morte/d06/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001/morte/d07",
+      "atlas": "b001",
+      "frames": [
+        "b001/morte/d07/f00",
+        "b001/morte/d07/f01",
+        "b001/morte/d07/f02",
+        "b001/morte/d07/f03",
+        "b001/morte/d07/f04",
+        "b001/morte/d07/f05",
+        "b001/morte/d07/f06",
+        "b001/morte/d07/f07"
+      ],
+      "frameRate": 10,
+      "repeat": 0
+    },
+    {
+      "key": "b001-objetos/chave-verdadeira",
+      "atlas": "b001-objetos",
+      "frames": [
+        "b001-objetos/chave-verdadeira/f00",
+        "b001-objetos/chave-verdadeira/f01",
+        "b001-objetos/chave-verdadeira/f02",
+        "b001-objetos/chave-verdadeira/f03"
+      ],
+      "frameRate": 12,
+      "repeat": -1
+    },
+    {
+      "key": "b001-objetos/porta-falsa/aviso",
+      "atlas": "b001-objetos",
+      "frames": [
+        "b001-objetos/porta-falsa/aviso/f00",
+        "b001-objetos/porta-falsa/aviso/f01",
+        "b001-objetos/porta-falsa/aviso/f02",
+        "b001-objetos/porta-falsa/aviso/f03"
+      ],
+      "frameRate": 4,
+      "repeat": 0
+    },
+    {
+      "key": "b001-objetos/porta-falsa/trancada",
+      "atlas": "b001-objetos",
+      "frames": [
+        "b001-objetos/porta-falsa/trancada/f00",
+        "b001-objetos/porta-falsa/trancada/f01",
+        "b001-objetos/porta-falsa/trancada/f02",
+        "b001-objetos/porta-falsa/trancada/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "b001-objetos/porta-falsa/sumindo",
+      "atlas": "b001-objetos",
+      "frames": [
+        "b001-objetos/porta-falsa/sumindo/f00",
+        "b001-objetos/porta-falsa/sumindo/f01",
+        "b001-objetos/porta-falsa/sumindo/f02",
+        "b001-objetos/porta-falsa/sumindo/f03"
+      ],
+      "frameRate": 6,
+      "repeat": 0
+    },
+    {
+      "key": "ciclo-objetos/moeda/idle",
+      "atlas": "ciclo-objetos",
+      "frames": [
+        "ciclo-objetos/moeda/idle/f00",
+        "ciclo-objetos/moeda/idle/f01",
+        "ciclo-objetos/moeda/idle/f02",
+        "ciclo-objetos/moeda/idle/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "ciclo-objetos/moeda/expirando",
+      "atlas": "ciclo-objetos",
+      "frames": [
+        "ciclo-objetos/moeda/expirando/f00",
+        "ciclo-objetos/moeda/expirando/f01",
+        "ciclo-objetos/moeda/expirando/f02",
+        "ciclo-objetos/moeda/expirando/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "ciclo-objetos/recipiente-arma/abrindo",
+      "atlas": "ciclo-objetos",
+      "frames": [
+        "ciclo-objetos/recipiente-arma/abrindo/f00",
+        "ciclo-objetos/recipiente-arma/abrindo/f01",
+        "ciclo-objetos/recipiente-arma/abrindo/f02",
+        "ciclo-objetos/recipiente-arma/abrindo/f03",
+        "ciclo-objetos/recipiente-arma/abrindo/f04",
+        "ciclo-objetos/recipiente-arma/abrindo/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "cabine/interior",
+      "atlas": "cabine",
+      "frames": [
+        "cabine/interior/f00",
+        "cabine/interior/f01",
+        "cabine/interior/f02",
+        "cabine/interior/f03"
+      ],
+      "frameRate": 2,
+      "repeat": -1
+    }
+  ],
+  "doors": {
+    "parts": [
+      "esquerda",
+      "direita"
+    ],
+    "tileSize": 32,
+    "pairWidth": 64,
+    "clearWidth": 48,
+    "states": [
+      "aberta",
+      "fechada",
+      "trancada"
+    ]
+  },
+  "timingReferences": {
+    "wiresWarningMs": 1000,
+    "e002PreparationMs": 650,
+    "e002LandedMs": 1000,
+    "b001PreparationAMs": 900,
+    "b001PreparationBMs": 1000,
+    "b001ArmStuckMs": 1000,
+    "b001RecoveryMs": 1200,
+    "b001PhaseTransitionMs": 1200
+  },
+  "visualRules": {
+    "danger": "laranja com contorno escuro e forma direcional; geometria real vem da simulacao",
+    "phaseable": "borda pontilhada clara",
+    "money": "hexagono dourado",
+    "enemyProjectile": "chave laranja, jamais nucleo ciano aliado"
+  },
+  "reduceFlash": {
+    "wires": "aviso/f03 estatico, sem remover borda e raio",
+    "bossPhase": "transicao/dNN/f03 estatico",
+    "coinExpiry": "expirando/f00 estatico com ampulheta"
+  },
+  "notes": [
+    "Quadros e pivos aprovados pelo gerente para T16; colisores definidos por T15",
+    "Tempos sao referencias da concepcao; a simulacao decide transicoes e dano",
+    "Antecipacoes de B001 possuem arco A e seta/linha B; devem acompanhar telegráficos da area real",
+    "Chave verdadeira desenhada para E e rotacionavel continuamente; para rotacionar ao redor do centro usar origin 0.5,0.5",
+    "Portas falsas apenas restringem cobertura; o sprite nao autoriza dano por contato",
+    "Cabine e cenario 320x192 com O Ascensorista atras da grade e bancada de comercio; sem bau ou aprimoramento funcional"
+  ]
+}

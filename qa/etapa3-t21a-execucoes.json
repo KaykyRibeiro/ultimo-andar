@@ -1,0 +1,144 @@
+{
+  "task": "T21a",
+  "capturedAt": "2026-10-24T22:05:26.518Z",
+  "hashes": {
+    "tests/e2e/cycle-commerce-t21.spec.ts": "74368ab57de34c3056e89c7fd196e8d67658c806e4b0173647ba54fc21fc1bb1",
+    "tests/e2e/cycle-persistence-t21.spec.ts": "06b5de51fdc6f526dfbe6b48d71e53804d4e82df4585bd2dcc00ad2540b2b5d6",
+    "tests/e2e/cycle-helpers.ts": "4b942d1aaaa5a2ddfd2b58899db6b0886adb31b850e503f21c43253e5f065d44",
+    "dist/assets/index-5ncCByPO.js": "640bf0fe02931d06cfd07b3c0cbcc9771f3dca3f4c5e716bae203efed57930a9"
+  },
+  "server": "http://localhost:4173",
+  "notes": [
+    "Servidor de preview j? existente; sem rebuild nesta tarefa.",
+    "Artefatos Playwright separados em qa/test-results-t21a por orienta??o do gerente."
+  ],
+  "initialTypecheck": {
+    "exitCode": 1,
+    "foreignSpec": "tests/e2e/etapa3-t21b.spec.ts",
+    "errorCount": 9
+  },
+  "runs": [
+    {
+      "round": 1,
+      "file": "qa/etapa3-t21a-rodada1.json",
+      "stats": {
+        "startTime": "2026-10-24T22:03:29.266Z",
+        "duration": 38106.761999999995,
+        "expected": 27,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failed": [],
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "file": "qa/etapa3-t21a-rodada2.json",
+      "stats": {
+        "startTime": "2026-10-24T22:04:49.248Z",
+        "duration": 93066.71,
+        "expected": 26,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "failed": [
+        {
+          "title": "U51/U52/U54: Enter imediato cancela venda; última arma pode ser vendida; aviso não bloqueia porta",
+          "status": "unexpected",
+          "errors": [
+            {
+              "location": {
+                "file": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\cycle-commerce-t21.spec.ts",
+                "column": 61,
+                "line": 232
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-hud=\"sell-confirm\"]')\nExpected: \u001b[32m\"true\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-hud=\"sell-confirm\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-hud=\"sell-confirm\"]')\u001b[22m\n\u001b[2m    12 × locator resolved to <button type=\"button\" class=\"menu-item\" data-hud=\"sell-confirm\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  230 |     await cabinTab(page, 'sell'); await page.locator('[data-hud=\"sell-row\"]:visible').click();\n  231 |     await expect(page.locator('[data-hud=\"sell-cancel\"]')).toBeFocused();\n> 232 |     await expect(page.locator('[data-hud=\"sell-confirm\"]')).toHaveAttribute('aria-disabled', 'true');\n      |                                                             ^\n  233 |     await page.keyboard.press('Enter'); await expect(page.locator('[data-hud=\"confirm-dialog\"]')).not.toBeVisible();\n  234 |     expect((await state(page)).weapons).toHaveLength(1);\n  235 |     await page.locator('[data-hud=\"sell-row\"]:visible').click();\n    at D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\cycle-commerce-t21.spec.ts:232:61"
+            }
+          ]
+        }
+      ],
+      "exitCode": 1
+    },
+    {
+      "round": 3,
+      "file": "qa/etapa3-t21a-rodada3.json",
+      "stats": {
+        "startTime": "2026-10-24T22:06:46.847Z",
+        "duration": 35448.306,
+        "expected": 26,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "failed": [
+        {
+          "title": "U51/U52/U54: Enter imediato cancela venda; última arma pode ser vendida; aviso não bloqueia porta",
+          "status": "unexpected",
+          "errors": [
+            {
+              "location": {
+                "file": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\cycle-helpers.ts",
+                "column": 54,
+                "line": 40
+              },
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-hud=\"sell-confirm\"]')\nExpected: not \u001b[32m\"true\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mtrue\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveAttribute\" locator('[data-hud=\"sell-confirm\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-hud=\"sell-confirm\"]')\u001b[22m\n\u001b[2m    13 × locator resolved to <button type=\"button\" aria-disabled=\"true\" data-hud=\"sell-confirm\" class=\"menu-item locking\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"true\"\u001b[22m\n\n\n   at cycle-helpers.ts:40\n\n  38 | export async function readyClick(page: Page, hud: string) {\n  39 |   const b = page.locator(`[data-hud=\"${hud}\"]`);\n> 40 |   await expect(b).toBeVisible(); await expect(b).not.toHaveAttribute('aria-disabled', 'true'); await b.click();\n     |                                                      ^\n  41 | }\n  42 |\n  43 | export async function cabinTab(page: Page, tab: 'prepare' | 'buy' | 'sell') {\n    at readyClick (D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\cycle-helpers.ts:40:54)\n    at D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\cycle-commerce-t21.spec.ts:241:5"
+            }
+          ]
+        }
+      ],
+      "exitCode": 1
+    },
+    {
+      "round": 4,
+      "file": "qa/etapa3-t21a-rodada4.json",
+      "stats": {
+        "startTime": "2026-10-24T22:07:32.460Z",
+        "duration": 41284.630000000005,
+        "expected": 27,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failed": [],
+      "exitCode": 0
+    },
+    {
+      "round": 5,
+      "file": "qa/etapa3-t21a-rodada5.json",
+      "stats": {
+        "startTime": "2026-10-24T22:08:20.401Z",
+        "duration": 67973.561,
+        "expected": 27,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "failed": [],
+      "exitCode": 0
+    }
+  ],
+  "captureStage": "Ap?s refor?ar replay/refresh/SAQUE/unsaved, antes dos ajustes da trava com rel?gio controlado",
+  "finalCapturedAt": "2026-10-24T22:11:08.977Z",
+  "finalHashes": {
+    "tests/e2e/cycle-commerce-t21.spec.ts": "2389072895ca3b8ea61205d32fdbee5a1040490218695262a55944aa90b7971c",
+    "tests/e2e/cycle-persistence-t21.spec.ts": "06b5de51fdc6f526dfbe6b48d71e53804d4e82df4585bd2dcc00ad2540b2b5d6",
+    "tests/e2e/cycle-helpers.ts": "4b942d1aaaa5a2ddfd2b58899db6b0886adb31b850e503f21c43253e5f065d44",
+    "dist/assets/index-5ncCByPO.js": "640bf0fe02931d06cfd07b3c0cbcc9771f3dca3f4c5e716bae203efed57930a9"
+  },
+  "buildAndSharedHelperUnchanged": true,
+  "finalConsecutiveRounds": [
+    4,
+    5
+  ],
+  "harnessAdjustmentAttempts": 2,
+  "measuredPlaywrightSeconds": 275.879969,
+  "finalVerdict": "aprovado no recorte T21a",
+  "finalTypecheck": {
+    "exitCode": 1,
+    "foreignSpec": "tests/e2e/etapa3-t21b.spec.ts",
+    "errorCount": 9,
+    "sameAsInitial": true
+  }
+}

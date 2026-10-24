@@ -1,8 +1,9 @@
-// Normaliza src/data/etapa1.json (base) e src/data/etapa2.json (sobrevivência) em tipos explícitos.
+// Normaliza src/data/etapa1.json (base), src/data/etapa2.json (sobrevivência) e src/data/etapa3.json (ciclo) em tipos explícitos.
 // Nenhuma constante de balanceamento vive no código: todo número abaixo vem dos JSONs
 // (design/etapa1/spec-combate.md e design/etapa2/spec-sobrevivencia.md, "Composição e escopo").
 import raw from '../data/etapa1.json';
 import raw2 from '../data/etapa2.json';
+import raw3 from '../data/etapa3.json';
 import canos from '../../assets/etapa2/medidas-canos.json';
 import type { Vec2, WeaponAreaKind, WeaponDamageMeaning, WeaponId } from '../shared/contract';
 
@@ -13,7 +14,11 @@ export type SolidTag =
   | 'void'
   | 'phaseable'
   | 'enemy_body'
-  | 'player_body';
+  | 'player_body'
+  /** Etapa 3: coluna baixa, estrutural para corpo, dash, tiro e visão (spec-ciclo.md). */
+  | 'column'
+  /** Etapa 3: porta falsa de B001; bloqueia só tiro aliado e visão. */
+  | 'false_door';
 
 export type WeaponKind = 'single' | 'pierce' | 'fan';
 
@@ -128,9 +133,12 @@ export interface SurvivalConfig {
   shotOrigin: ShotOriginConfig | null;
 }
 
+/** Dados da Etapa 3 (etapa3.json sem a proveniência). Coordenadas de geração/boss/recursos em tiles de 32. */
+export type RunData = Omit<typeof raw3, 'provenance'>;
+
 export interface GameConfig {
-  /** 1 = fixture de regressão da Etapa 1 (laboratório de três armas, origem antiga do tiro); 2 = sobrevivência. */
-  stage: 1 | 2;
+  /** 1 = fixture de regressão da Etapa 1 (laboratório de três armas, origem antiga do tiro); 2 = sobrevivência; 3 = ciclo. */
+  stage: 1 | 2 | 3;
   seed: number;
   stepHz: number;
   display: { logicalWidth: number; logicalHeight: number };
@@ -205,6 +213,8 @@ export interface GameConfig {
     lifetimeActiveCombatSeconds: number;
   };
   survival: SurvivalConfig;
+  /** Somente stage 3: fluxo, mapa procedural, E002, B001, moedas e pontuação. */
+  run: RunData | null;
   arena: {
     tileSize: number;
     widthTiles: number;
@@ -258,8 +268,12 @@ function isWeaponId(value: string): value is WeaponId {
   return (WEAPON_IDS as readonly string[]).includes(value);
 }
 
-function tags(list: readonly string[]): ReadonlySet<SolidTag> {
-  return new Set(list as SolidTag[]);
+/** Coluna conta onde a parede estrutural conta; porta falsa (Etapa 3) só em tiro aliado e visão. */
+function tags(list: readonly string[], falseDoor = false): ReadonlySet<SolidTag> {
+  const out = new Set(list as SolidTag[]);
+  if (out.has('structural_wall')) out.add('column');
+  if (falseDoor) out.add('false_door');
+  return out;
 }
 
 function weapon(id: WeaponId, w: RawWeapon): WeaponDef {
@@ -302,13 +316,18 @@ export interface LoadConfigOptions {
    * Padrão 1, para compatibilidade com quem já chamava loadConfig() (testes do WEB e da Etapa 1).
    * O jogo (startGame) usa 2.
    */
-  stage?: 1 | 2;
+  stage?: 1 | 2 | 3;
   /** Somente Etapa 2: loadout de laboratório (três armas). Padrão: inventory.labLoadout do JSON (false). */
   labLoadout?: boolean;
 }
 
-/** Classe de E001 (CONC inimigos/fraco/e001.md, citado na proveniência de etapa1.json). */
-const ENEMY_CLASS: Readonly<Record<string, string>> = { E001: 'fraco' };
+/** Classe de E001 (CONC inimigos/fraco/e001.md, citado na proveniência de etapa1.json) e E002 (etapa3.json). */
+export const ENEMY_CLASS: Readonly<Record<string, string>> = { E001: 'fraco', E002: 'fraco' };
+
+function runData(): RunData {
+  const { provenance: _p, ...rest } = raw3;
+  return rest;
+}
 
 export function loadConfig(options: LoadConfigOptions = {}): GameConfig {
   const src = raw;
@@ -371,13 +390,14 @@ export function loadConfig(options: LoadConfigOptions = {}): GameConfig {
       movementSolidTags: tags(c.collision.movementSolidTags),
       dashHardBlockTags: tags(c.collision.dashHardBlockTags),
       dashPassThroughTags: tags(c.collision.dashPassThroughTags),
-      projectileBlockTags: tags(c.collision.projectileBlockTags),
-      sightBlockTags: tags(c.collision.sightBlockTags),
+      projectileBlockTags: tags(c.collision.projectileBlockTags, stage === 3),
+      sightBlockTags: tags(c.collision.sightBlockTags, stage === 3),
       pickupBlockTags: tags(c.collision.pickupBlockTags),
       clearanceEpsilon: c.collision.clearanceEpsilon,
     },
     weapons,
     survival: survival(raw2, stage, options.labLoadout, initialWeapons, p.initialActiveWeapon, weapons, a.tileSize, ENEMY_CLASS[e.id] ?? ''),
+    run: stage === 3 ? runData() : null,
     enemy: {
       id: e.id,
       name: e.name,
@@ -472,7 +492,7 @@ function shotOrigin(s: RawSurvivalConfig['shotOrigin'], data: RawMuzzleData, sec
 
 function survival(
   s: RawSurvivalConfig,
-  stage: 1 | 2,
+  stage: 1 | 2 | 3,
   labOption: boolean | undefined,
   stage1Weapons: WeaponId[],
   stage1Active: WeaponId,
@@ -489,6 +509,8 @@ function survival(
     reserve: e.reserve,
   });
   const labLoadout = stage === 1 ? true : (labOption ?? inv.labLoadout);
+  // Etapa 3: o mapa procedural fornece caixas e armas; o laboratório da Etapa 2 não entra.
+  const fixtures = stage === 2;
   const loadout =
     stage === 1
       ? // Fixture da Etapa 1: as armas de player.initialWeapons com a munição inicial da ficha.
@@ -541,7 +563,7 @@ function survival(
       warningSeconds: s.hearts.groundVisualWarningSeconds,
     },
     groundWeapons:
-      stage === 1
+      !fixtures
         ? []
         : s.arena.groundWeapons.map((g) => ({
             pickupId: g.pickupId,
@@ -551,7 +573,7 @@ function survival(
             reserve: g.reserve,
             position: world(g.position),
           })),
-    crates: stage === 1 ? [] : s.arena.supplyCrates.filter((c) => !c.opened).map((c) => ({ instanceId: c.instanceId, position: world(c.position) })),
+    crates: !fixtures ? [] : s.arena.supplyCrates.filter((c) => !c.opened).map((c) => ({ instanceId: c.instanceId, position: world(c.position) })),
     shotOrigin: stage === 1 ? null : shotOrigin(s.shotOrigin, canos as unknown as RawMuzzleData, raw.aim.sectorCount),
   };
 }

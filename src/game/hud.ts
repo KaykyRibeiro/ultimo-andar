@@ -8,6 +8,8 @@ import {
   type GroundWeaponView,
   type HudArenaPhase,
   type HudInteraction,
+  type HudCabin,
+  type HudRun,
   type HudWeapon,
   type InteractionBlockedReason,
   type HudSettings,
@@ -131,8 +133,9 @@ function interactionView(s: GameSnapshot, cfg: GameConfig, ground: Map<string, G
   const it = s.interaction;
   const freeSlot = s.slots.findIndex((w) => w === null);
   let target: HudInteraction['target'] = null;
-  if (it.target) {
-    const t = it.target;
+  // Alvos novos da Etapa 3 (recipiente, terminal, porta, retorno) ficam em HudRun.interactionTarget.
+  if (it.target && (it.target.kind === 'weapon' || it.target.kind === 'crate')) {
+    const t = { ...it.target, kind: it.target.kind };
     const g = t.kind === 'weapon' ? ground.get(t.id) : undefined;
     const screen = worldToScreen(t);
     target = {
@@ -160,6 +163,144 @@ function interactionView(s: GameSnapshot, cfg: GameConfig, ground: Map<string, G
     hold: { active: it.holdActive, progress: it.holdProgress },
     comparison:
       c && current && incoming ? { pickupId: c.pickupId, slot: c.slot, current: hudWeapon(cfg, current, c.slot), incoming: hudWeapon(cfg, incoming, -1) } : null,
+  };
+}
+
+/** Etapa 3: o bloco arena do HUD v1 reflete o encontro finito da sala ativa (sem ondas: PRE_WAVE 0/0). */
+function runArena(s: GameSnapshot): HudSnapshot['arena'] {
+  const r = s.run;
+  const room = r?.rooms.find((k) => k.roomId === r.activeRoomId);
+  if (!room || room.encounter.totalWaves === 0) return { phase: 'PRE_WAVE', waveIndex: 0, waveCount: 0, remaining: 0 };
+  const e = room.encounter;
+  const phase: HudArenaPhase = e.phase === 'active' ? 'WAVE' : e.phase === 'between-waves' ? 'BETWEEN_WAVES' : e.phase === 'cleared' ? 'LOOT' : 'PRE_WAVE';
+  return {
+    phase,
+    waveIndex: phase === 'PRE_WAVE' ? Math.min(e.totalWaves, e.waveIndex + 1) : e.waveIndex,
+    waveCount: e.totalWaves,
+    remaining: e.alive + e.spawnWarnings + e.pendingEmissions,
+  };
+}
+
+/** Balcão da cabine no formato da UI (design/ui/etapa3-ciclo.md §15.1 CabinView). */
+function hudCabin(s: GameSnapshot, cfg: GameConfig): HudCabin | null {
+  const r = s.run;
+  const v = r?.visit;
+  if (!r || !v || !cfg.run) return null;
+  const sv = cfg.survival;
+  const offerWeapon = (o: (typeof v.offers)[number]): HudWeapon => {
+    const def = cfg.weapons[o.definitionId];
+    const meta = sv.weaponMeta[o.definitionId];
+    return hudWeapon(
+      cfg,
+      {
+        id: o.definitionId,
+        name: def.name,
+        instanceId: o.instanceId,
+        family: meta.family,
+        element: def.element,
+        rarity: meta.rarity,
+        upgradeLevel: meta.upgradeLevel,
+        affixes: [...meta.affixes],
+        magazine: def.magazineCapacity,
+        magazineCapacity: def.magazineCapacity,
+        reserve: cfg.run?.loot.acquisition.purchasedReserve ?? 0,
+        reserveCapacity: def.reserveCapacity,
+      },
+      -1,
+    );
+  };
+  const active = s.slots[s.player.activeWeaponSlot];
+  const free = s.slots.findIndex((w) => w === null);
+  const services = Object.fromEntries(
+    (Object.keys(v.services) as Array<keyof typeof v.services>).map((k) => {
+      const x = v.services[k];
+      const target = k === 'ammo' && active ? { target: { slot: active.slot, reserve: active.reserve, reserveCapacity: active.reserveCapacity } } : {};
+      return [k, { price: x.price, remaining: x.remaining, blockedReason: x.blockedReason, ...target }];
+    }),
+  ) as HudCabin['services'];
+  return {
+    visitId: v.visitId,
+    preparingFloor: v.preparingFloor,
+    preview: v.readOnly,
+    revision: r.revision,
+    coins: r.coins,
+    hint: { hintId: v.hintId, text: v.hintText, firstEncounterSymbol: v.firstEncounterSymbol, shown: v.hintShown },
+    closingNotice: v.sliceEndMessage,
+    freeSlot: free === -1 ? null : free,
+    offers: v.offers.map((o) => ({ offerId: o.offerId, weapon: offerWeapon(o), price: o.price, available: o.blockedReason === null, blockedReason: o.blockedReason })),
+    services,
+    sellQuotes: v.sellQuotes.map((q) => ({ slot: q.slot, instanceId: q.instanceId, value: q.value, origin: q.origin, pricePaid: q.pricePaid, blockedReason: q.blockedReason })),
+    floorWeapons: s.groundWeapons.filter((g) => g.roomId === 'CABINE').map((g) => ({ pickupId: g.pickupId, weapon: hudWeapon(cfg, g, -1) })),
+    departureWarnings: v.departureWarnings.map((w) => ({ ...w })),
+  };
+}
+
+/** Texto curto do objetivo da sala ativa (proposta; a UI da T17/T20 pode substituir). */
+const OBJECTIVE_TEXT: Readonly<Record<string, string>> = {
+  'reach-exit': 'Alcance a saída',
+  'finite-waves': 'Sobreviva às ondas',
+  'restore-energy-after-waves': 'Sobreviva e restaure a energia (E no terminal)',
+  'defeat-B001': 'Derrote o Zelador das Chaves',
+};
+
+function hudRun(s: GameSnapshot, ctx: HudContext): HudRun | undefined {
+  const r = s.run;
+  if (!r || !ctx.cfg.run) return undefined;
+  const room = r.rooms.find((k) => k.roomId === r.activeRoomId);
+  const t = s.interaction.target;
+  const special = t && t.kind !== 'weapon' && t.kind !== 'crate' ? { kind: t.kind, id: t.id, screen: worldToScreen(t) } : null;
+  const run = ctx.cfg.run;
+  const enc = room?.encounter;
+  let objectivePhase: HudRun['objectivePhase'] = null;
+  if (room?.objectiveComplete) objectivePhase = 'complete';
+  else if (enc?.phase === 'entry-delay') objectivePhase = 'sealed';
+  else if (enc?.phase === 'active') objectivePhase = 'wave';
+  else if (enc?.phase === 'between-waves') objectivePhase = 'between-waves';
+  else if (enc?.phase === 'cleared' && room?.objective === 'restore-energy-after-waves') objectivePhase = 'terminal';
+  const exit = room?.objective === 'reach-exit' ? r.doors[0] : undefined;
+  const room0 = r.activeRoomId;
+  const b = r.boss;
+  return {
+    flowState: r.flowState,
+    floor: r.floor,
+    environmentId: run.stage.environmentId,
+    environmentName: run.environment.name,
+    roomId: r.activeRoomId,
+    objective: room ? (OBJECTIVE_TEXT[room.objective] ?? room.objective) : r.flowState === 'CABINE' ? 'Prepare-se no balcão' : '',
+    objectiveKind: room?.objective ?? null,
+    objectivePhase,
+    objectiveComplete: room?.objectiveComplete ?? false,
+    exitSide: exit ? exit.port : null,
+    coins: r.coins,
+    boss:
+      b && !b.defeated
+        ? {
+            name: run.boss.name,
+            affinity: run.boss.affinity,
+            health: b.health,
+            maxHealth: b.maxHealth,
+            phase: b.phase,
+            state: b.state,
+            phaseThresholdFraction: run.boss.phaseThresholdFraction,
+            armorOpen: b.armor === run.boss.armorDuringRecovery,
+            supplyThresholds: run.boss.supplies.map((sp) => ({ id: sp.id, fraction: sp.unlockHealthFraction, unlocked: s.crates.find((c) => c.instanceId === sp.id)?.unlocked ?? false })),
+          }
+        : null,
+    leftBehind:
+      r.flowState === 'SAQUE'
+        ? {
+            capsules: s.capsules.filter((c) => c.roomId === room0).length,
+            coins: r.coinPickups.filter((c) => c.roomId === room0).reduce((n, c) => n + c.value, 0),
+            weapons: s.groundWeapons.filter((g) => g.roomId === room0).map((g) => ({ name: g.name, rarity: g.rarity })),
+          }
+        : null,
+    confirmation: r.confirmation ? { ...r.confirmation } : null,
+    lootLockedSeconds: r.flowState === 'SAQUE' && r.lootUnlockTick !== null ? Math.max(0, r.lootUnlockTick - s.tick) / ctx.cfg.stepHz : 0,
+    interactionTarget: special,
+    score: { total: r.score.total, label: r.score.label, multiplierTenths: r.score.multiplierTenths },
+    death: r.death ? { ...r.death } : null,
+    visit: r.visit ? { ...r.visit } : null,
+    cabin: r.flowState === 'CABINE' && r.visit ? hudCabin(s, ctx.cfg) : null,
   };
 }
 
@@ -195,6 +336,12 @@ export function buildHudSnapshot(s: GameSnapshot, ctx: HudContext): HudSnapshot 
 
   const wave = s.wave;
   const arenaPhase = ARENA_PHASE[wave.phase];
+  const arena = s.run ? runArena(s) : {
+    phase: arenaPhase,
+    waveIndex: arenaPhase === 'PRE_WAVE' ? Math.min(wave.totalWaves, wave.currentWave + 1) : wave.currentWave,
+    waveCount: wave.totalWaves,
+    remaining: wave.aliveEnemies + wave.spawnWarnings + wave.pendingEmissions,
+  };
   return {
     contractVersion: CONTRACT_VERSION,
     tick: s.tick,
@@ -232,12 +379,7 @@ export function buildHudSnapshot(s: GameSnapshot, ctx: HudContext): HudSnapshot 
       angleDegrees: p.aimAngleDeg,
       inDeadZone: dx * dx + dy * dy <= dz * dz,
     },
-    arena: {
-      phase: arenaPhase,
-      waveIndex: arenaPhase === 'PRE_WAVE' ? Math.min(wave.totalWaves, wave.currentWave + 1) : wave.currentWave,
-      waveCount: wave.totalWaves,
-      remaining: wave.aliveEnemies + wave.spawnWarnings + wave.pendingEmissions,
-    },
+    arena,
     threats,
     capsules: s.capsules.map((c) => ({ id: c.id, screen: worldToScreen(c), remainingSeconds: c.remainingSeconds })),
     bindings: { ...DEFAULT_BINDINGS },
@@ -256,5 +398,11 @@ export function buildHudSnapshot(s: GameSnapshot, ctx: HudContext): HudSnapshot 
     crates: s.crates.map((c) => ({ id: c.instanceId, screen: worldToScreen(c), opened: c.opened })),
     hearts: s.hearts.map((h) => ({ id: h.id, screen: worldToScreen(h), remainingSeconds: h.remainingSeconds })),
     interaction: interactionView(s, ctx.cfg, new Map(s.groundWeapons.map((g) => [g.instanceId, g]))),
+    ...runField(hudRun(s, ctx)),
   };
+}
+
+/** exactOptionalPropertyTypes: o campo só existe no stage 3. */
+function runField(run: HudRun | undefined): { run?: HudRun } {
+  return run ? { run } : {};
 }

@@ -27,7 +27,14 @@ export interface WeaponInstance {
   /** Início da contagem de reloadSeconds (fim da cadência pendente, se havia). */
   reloadStartAt: number;
   reloadEndsAt: number;
+  /** Etapa 3 (venda): origem e preço efetivamente pago; repegar no chão conserva. */
+  acquisitionOrigin: AcquisitionOrigin;
+  priceActuallyPaid: number | null;
+  paidUpgradeCost: number;
 }
+
+/** initial: loadout; found: mapa/recipiente/recompensa; purchased: loja; qa: fixture de teste. */
+export type AcquisitionOrigin = 'initial' | 'found' | 'purchased' | 'qa';
 
 export interface CreateWeaponInput {
   instanceId: string;
@@ -39,6 +46,8 @@ export interface CreateWeaponInput {
   nextActivationAt: number;
   /** Fixture QA: afixos opacos a preservar. Padrão: os da definição (vazios). */
   affixes?: readonly unknown[];
+  acquisitionOrigin?: AcquisitionOrigin;
+  priceActuallyPaid?: number | null;
 }
 
 /** Munição fora de [0, capacidade] ou não inteira invalida a instância (não é normalizada para cheia). */
@@ -71,6 +80,9 @@ export function createWeaponInstance(input: CreateWeaponInput): WeaponInstance |
     reload: 'none',
     reloadStartAt: 0,
     reloadEndsAt: 0,
+    acquisitionOrigin: input.acquisitionOrigin ?? 'initial',
+    priceActuallyPaid: input.priceActuallyPaid ?? null,
+    paidUpgradeCost: 0,
   };
 }
 

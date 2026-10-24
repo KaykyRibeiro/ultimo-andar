@@ -5,10 +5,27 @@ import { angleOf, dist, nearestDirection, normalize, TIME_EPS } from './math';
 
 export type EnemyConfig = GameConfig['enemy'];
 
+export type EnemyKind = 'E001' | 'E002';
+/** wave: ondas da arena fixa (Etapas 1–2); encounter: sala da Etapa 3; boss: reforço de B001; qa: teste. */
+export type EnemyOrigin = 'wave' | 'encounter' | 'boss' | 'qa';
+
 export interface Enemy {
   /** ID de instância único na tentativa (nunca reaproveitado, mesmo com o slot do pool). */
   id: number;
   active: boolean;
+  kind: EnemyKind;
+  /** Colisor nos pés e armadura da definição (E001: etapa1.json; E002: etapa3.json). */
+  radius: number;
+  armor: number;
+  origin: EnemyOrigin;
+  /** Etapa 3: emissão finita que gerou a instância (null fora de sala/reforço). */
+  emissionId: string | null;
+  /** Etapa 3: sala dona (vazio nas Etapas 1–2). */
+  roomId: string;
+  /** E002: alvo fixado no telegráfico; alcance varrido (parado só por sólidos) e pouso livre de corpos. */
+  commitTarget: Vec2;
+  diveReach: Vec2;
+  diveEnd: Vec2;
   state: EnemyStateName;
   stateElapsed: number;
   x: number;
@@ -36,6 +53,15 @@ export function createEnemySlot(): Enemy {
   return {
     id: 0,
     active: false,
+    kind: 'E001',
+    radius: 0,
+    armor: 0,
+    origin: 'qa',
+    emissionId: null,
+    roomId: '',
+    commitTarget: { x: 0, y: 0 },
+    diveReach: { x: 0, y: 0 },
+    diveEnd: { x: 0, y: 0 },
     state: 'DEAD',
     stateElapsed: 0,
     x: 0,
