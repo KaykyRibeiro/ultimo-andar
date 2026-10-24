@@ -1,8 +1,8 @@
 node_modules/
 dist/
 coverage/
-qa/playwright-report/
-qa/test-results/
+qa/playwright-report*/
+qa/test-results*/
 playwright/.cache/
 *.tsbuildinfo
 .env

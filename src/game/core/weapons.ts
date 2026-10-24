@@ -1,15 +1,27 @@
-// Instância de arma: carregador, reserva, cadência e recarga interrompível.
+// Instância de arma: identidade (Etapa 2), carregador, reserva, cadência e recarga interrompível.
+// Um único registro autoritativo por instanceId na tentativa; mover a arma (espaço ↔ chão) só muda location.
 // Relógios são instantes absolutos do tempo de simulação: uma ação iniciada no instante t com duração D
 // conclui no primeiro passo em que agora >= t + D, sem arredondar a duração e sem depender da ordem do passo.
-import type { ReloadPhase } from '../../shared/contract';
-import type { WeaponDef } from '../config';
+import type { ReloadPhase, Vec2 } from '../../shared/contract';
+import type { WeaponDef, WeaponMeta } from '../config';
 import { TIME_EPS } from './math';
 
+export type WeaponLocation = { kind: 'slot'; slotIndex: number } | { kind: 'ground'; position: Vec2 };
+
 export interface WeaponInstance {
-  def: WeaponDef;
+  /** Imutável e nunca reutilizado na tentativa. */
+  readonly instanceId: string;
+  readonly def: WeaponDef;
+  readonly family: string;
+  readonly element: string;
+  readonly rarity: string;
+  readonly upgradeLevel: number;
+  /** Preservados por referência na transferência; nenhum efeito é aplicado nesta etapa. */
+  readonly affixes: readonly unknown[];
+  location: WeaponLocation;
   magazine: number;
   reserve: number;
-  /** Instante em que a cadência libera nova ativação; corre também com a arma inativa ou em dash. */
+  /** nextActivationAt: instante em que a cadência libera nova ativação; corre também inativa, no chão ou em dash. */
   readyAt: number;
   reload: ReloadPhase;
   /** Início da contagem de reloadSeconds (fim da cadência pendente, se havia). */
@@ -17,12 +29,45 @@ export interface WeaponInstance {
   reloadEndsAt: number;
 }
 
-export function createWeapon(def: WeaponDef): WeaponInstance {
+export interface CreateWeaponInput {
+  instanceId: string;
+  def: WeaponDef;
+  meta: WeaponMeta;
+  magazine: number;
+  reserve: number;
+  location: WeaponLocation;
+  nextActivationAt: number;
+  /** Fixture QA: afixos opacos a preservar. Padrão: os da definição (vazios). */
+  affixes?: readonly unknown[];
+}
+
+/** Munição fora de [0, capacidade] ou não inteira invalida a instância (não é normalizada para cheia). */
+export function validAmmo(def: WeaponDef, magazine: number, reserve: number): boolean {
+  return (
+    Number.isInteger(magazine) &&
+    Number.isInteger(reserve) &&
+    magazine >= 0 &&
+    reserve >= 0 &&
+    magazine <= def.magazineCapacity &&
+    reserve <= def.reserveCapacity
+  );
+}
+
+/** Cria o registro uma única vez; campos imutáveis vêm da definição. Retorna null se a munição é inválida. */
+export function createWeaponInstance(input: CreateWeaponInput): WeaponInstance | null {
+  if (!input.instanceId || !validAmmo(input.def, input.magazine, input.reserve)) return null;
   return {
-    def,
-    magazine: def.initialMagazine,
-    reserve: def.initialReserve,
-    readyAt: -Infinity,
+    instanceId: input.instanceId,
+    def: input.def,
+    family: input.meta.family,
+    element: input.def.element,
+    rarity: input.meta.rarity,
+    upgradeLevel: input.meta.upgradeLevel,
+    affixes: input.affixes ?? input.meta.affixes,
+    location: input.location,
+    magazine: input.magazine,
+    reserve: input.reserve,
+    readyAt: input.nextActivationAt,
     reload: 'none',
     reloadStartAt: 0,
     reloadEndsAt: 0,

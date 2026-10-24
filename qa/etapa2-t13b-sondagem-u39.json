@@ -1,0 +1,40 @@
+{
+  "capsule": 1,
+  "heart": 1,
+  "before": {
+    "tick": 1500,
+    "capsuleAge": 24.983333333333334,
+    "heartAge": 14.983333333333333,
+    "capsuleRemaining": 5.016666666666667,
+    "heartRemaining": 5.016666666666667,
+    "capsuleDots": null,
+    "heartDots": null
+  },
+  "exact": {
+    "tick": 1501,
+    "capsuleAge": 25,
+    "heartAge": 15,
+    "capsuleRemaining": 5,
+    "heartRemaining": 5,
+    "capsuleDots": "5",
+    "heartDots": "5"
+  },
+  "paused": {
+    "tick": 1501,
+    "capsuleAge": 25,
+    "heartAge": 15,
+    "capsuleRemaining": 5,
+    "heartRemaining": 5,
+    "capsuleDots": "5",
+    "heartDots": "5"
+  },
+  "four": {
+    "tick": 1561,
+    "capsuleAge": 26,
+    "heartAge": 16,
+    "capsuleRemaining": 4,
+    "heartRemaining": 4,
+    "capsuleDots": "4",
+    "heartDots": "4"
+  }
+}

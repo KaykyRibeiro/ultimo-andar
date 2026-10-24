@@ -1,7 +1,8 @@
 // Menus DOM: pausa (com Controles, Configurações e confirmação de reinício) e tela de morte (etapa1-hud.md §6–7).
 // Foco sempre visível e preso ao painel; o véu captura todo evento de ponteiro para nada chegar ao jogo.
-import type { HudSettings, HudSnapshot } from '../shared/contract';
+import type { HudSettings, HudSnapshot, HudWeapon } from '../shared/contract';
 import { el, setText } from './dom';
+import { elementView, familyLabel, slotCount, slotWeapon } from './inventory';
 import { cycleIndex, deathSummary, stepVolume, type PlayerDiedEvent } from './model';
 
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled])';
@@ -165,13 +166,21 @@ export interface PauseMenuCallbacks {
   setSetting<K extends keyof HudSettings>(key: K, value: HudSettings[K]): void;
 }
 
-const CONTROL_ROWS: Array<[string, (b: HudSnapshot['bindings'], names: string[]) => string]> = [
+/** Nome completo, classe e elemento de cada espaço (etapa2-inventario.md §4.3); vazio = "—". */
+function weaponLine(key: string, w: HudWeapon | null): string {
+  if (!w) return `${key} —`;
+  const el = elementView(w.element);
+  return `${key} ${w.name} (${familyLabel(w.family)} · ${el.icon} ${el.label})`;
+}
+
+const CONTROL_ROWS: Array<[string, (b: HudSnapshot['bindings'], slots: Array<HudWeapon | null>) => string]> = [
   ['Mover', (b) => b.move],
   ['Mirar', (b) => b.aim],
   ['Disparar (manter)', (b) => b.fire],
   ['Recarregar', (b) => b.reload],
-  ['Armas', (b, n) => `${b.weapon1} ${n[0] ?? ''} · ${b.weapon2} ${n[1] ?? ''} · ${b.weapon3} ${n[2] ?? ''}`],
-  ['Percorrer armas', (b) => b.cycleWeapon],
+  ['Armas', (b, w) => [b.weapon1, b.weapon2, b.weapon3].map((k, i) => weaponLine(k, w[i] ?? null)).join(' · ')],
+  ['Percorrer armas', (b) => `${b.cycleWeapon} (pula espaços vazios)`],
+  ['Interagir', (b) => `${b.interact ?? 'E'} — recolher arma, abrir caixa, comparar; segure 0,5 s para trocar`],
   ['Dash', (b) => (b.dash === '␣' ? 'Espaço' : b.dash)],
   ['Cura', (b) => b.heal],
   ['Pausa / voltar', (b) => b.pause],
@@ -247,12 +256,12 @@ export class PauseMenu {
         this.toggles.reduceFlashes,
         o.button('Voltar', () => this.back(), { 'data-hud': 'settings-back' }),
       ]),
-      el('p', { class: 'menu-foot' }, ['Volume é um marcador: ainda não há áudio. Aplicação imediata.']),
+      el('p', { class: 'menu-foot' }, ['Volume é um marcador: ainda não há áudio. Aplicação imediata; fica salvo neste navegador.']),
     ]);
 
     o.addView('confirm', [
       el('h2', { class: 'menu-title' }, ['REINICIAR']),
-      el('p', { class: 'menu-text' }, ['Reiniciar o laboratório? O progresso da tentativa será perdido.']),
+      el('p', { class: 'menu-text' }, ['Reiniciar a arena? O progresso da tentativa será perdido.']),
       el('div', { class: 'menu-list menu-row' }, [
         o.button('Cancelar', () => this.back(), { 'data-hud': 'confirm-cancel' }),
         o.button('Reiniciar', () => cb.restart(), { 'data-hud': 'confirm-restart' }),
@@ -264,15 +273,16 @@ export class PauseMenu {
     return this.overlay.isOpen;
   }
 
-  show(snap: HudSnapshot, seed: number, scale: number): void {
+  show(snap: HudSnapshot, seed: number, scale: number, lab = false): void {
     this.settings = { ...snap.settings };
     this.renderSettings();
-    setText(this.seedText, `Laboratório · seed ${seed}`);
+    setText(this.seedText, `${lab ? 'Laboratório' : 'Arena'} · seed ${seed}`);
+    const slots = Array.from({ length: slotCount(snap) }, (_, i) => slotWeapon(snap, i));
     this.smallWarning.classList.toggle('hidden', scale >= 2);
     this.controlsTable.replaceChildren(
       ...CONTROL_ROWS.flatMap(([action, value]) => [
         el('dt', {}, [action]),
-        el('dd', {}, [value(snap.bindings, snap.weapons.map((w) => w.name))]),
+        el('dd', {}, [value(snap.bindings, slots)]),
       ]),
     );
     this.overlay.show('root');
@@ -348,7 +358,7 @@ export class DeathScreen {
       ]),
       row('Armas', this.fields.weapons),
       el('div', { class: 'menu-list menu-center' }, [this.retry]),
-      el('p', { class: 'menu-foot' }, ['Morte válida só nesta sessão de laboratório.']),
+      el('p', { class: 'menu-foot' }, ['Morte válida só nesta sessão.']),
     ]);
   }
 
@@ -357,7 +367,8 @@ export class DeathScreen {
   }
 
   show(e: PlayerDiedEvent, snap: HudSnapshot): void {
-    const summary = deathSummary(e, snap.weapons, snap.arena.waveCount);
+    const slots = Array.from({ length: slotCount(snap) }, (_, i) => slotWeapon(snap, i));
+    const summary = deathSummary(e, slots, snap.arena.waveCount);
     for (const key of Object.keys(this.fields) as Array<keyof typeof summary>) setText(this.fields[key], summary[key]);
     this.setLocked(true);
     this.overlay.show('root');

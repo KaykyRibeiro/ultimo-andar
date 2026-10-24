@@ -26,6 +26,16 @@ Duração do Orca mede o tempo de parede do Dispatch (inclui espera por pergunta
 | T05 | GAMEPLAY_ENGINEER | claude-opus-5-5 | — | — | — | — | — | — | — | — | — |
 | T06 | WEB_BACKEND_DEVELOPER | claude-opus-5-5 | — | — | — | — | — | — | — | — | — |
 | T07 | QA_TESTER | gpt-6.1-sol (xhigh) | — | — | — | — | — | — | — | — | — |
+| T14 | INFRA_COST_ENGINEER | claude-opus-5-5 | ctx_0d8b19e4ff99 | indisponível (ver `dispatched_at`); trabalho a partir de 2026-10-24 06:00:15 | indisponível (preencher com `completed_at`) | ≥ 3 min (medido até 06:03:11, antes do `worker_done`) | 1 | 0 | indisponível | indisponível | `workers: 4` fixado no Playwright |
+
+## Tempo da suíte e2e
+
+Medido com `npm run test:e2e` sem flags (inclui `npm run build` + `vite preview` do `webServer`); tempo de parede do comando.
+
+| Data (UTC) | Tarefa | Workers | Testes | Resultado | Playwright | Parede |
+|---|---|---|---|---|---|---|
+| 2026-10-24 | T14 execução 1 | 4 | 82 | 82 passed | 1,3 min | 79 s |
+| 2026-10-24 | T14 execução 2 | 4 | 82 | 82 passed | 1,3 min | 77 s |
 
 ## Custos separados
 

@@ -1,0 +1,1069 @@
+{
+  "schema": "ultimo-andar/arte-etapa2/v1",
+  "status": "provisorio",
+  "generator": "tools/art/gerar-etapa2.mjs",
+  "provenance": {
+    "origin": "Primitivas autorais de tools/art; nenhuma imagem, fonte ou API externa",
+    "externalAssets": []
+  },
+  "palette": {
+    "contorno": "#141c2b",
+    "sombra": "#0b101b",
+    "branco": "#f5fbef",
+    "amarelo": "#ead07a",
+    "amareloLuz": "#fff0ad",
+    "amareloSombra": "#aa803e",
+    "ciano": "#69e1e8",
+    "cianoSombra": "#337e99",
+    "pele": "#dba879",
+    "peleSombra": "#95694e",
+    "cabelo": "#493b3d",
+    "cabeloLuz": "#77605a",
+    "tecido": "#354557",
+    "tecidoLuz": "#617184",
+    "borracha": "#202b3b",
+    "metal": "#83939e",
+    "metalLuz": "#bdcad0",
+    "rato": "#919aa6",
+    "ratoSombra": "#596775",
+    "orelha": "#be9290",
+    "perigo": "#f59b52",
+    "perigoLuz": "#ffd28a",
+    "chao": "#303e4c",
+    "chaoLuz": "#3c4c5b",
+    "junta": "#222d3c",
+    "parede": "#536573",
+    "paredeLuz": "#758692",
+    "madeira": "#78634e",
+    "madeiraLuz": "#ac9165",
+    "fosso": "#101723",
+    "cura": "#a8d7b5",
+    "curaSombra": "#578d78"
+  },
+  "compatibility": {
+    "stage1": "../etapa1/manifesto.json",
+    "stage1Hashes": {
+      "contato.png": "1530e62c9d1752cf786eb138140c721ab2a8d241ae316e6415bd0739d733738b",
+      "e001.json": "a7dbb896e0316e74e302998d6612f0e27c32858e7afa0cf79d3a4d31b39df82d",
+      "e001.png": "2141582bded166502d8efcdec0866aa9f1a8c8deebc3855ad3c52ef9617bfc8b",
+      "manifesto.json": "89317a857dc01a963c398f5f860c0eda0435674f0da83829588499b6dd249391",
+      "objetos.json": "76e5b8ffadf5b8633000288510c0ef723bb247527565339f32d5ea423b9ab7d6",
+      "objetos.png": "ec78178e142fe9230721913e3b80e50a8f62c91f723548f3c7d514dd2ebb87c5",
+      "p07-pernas.json": "156b0269ffa2fe5a465ce2aa7c38b7c757668b75223b8cb9128d0535aeba73b6",
+      "p07-pernas.png": "a9ea90e29a25d5e2626647ef20f460a32a749a7d3c23b9bc6d2f385d0ada0307",
+      "p07-tronco.json": "8b5b3bed5f09679e0375a9ab61a6137246ac1bdb6fec096cdc8253130160bb7d",
+      "p07-tronco.png": "5955d50266315a1c9869632db7d0691e3b44dfb0c54abcd4493bffc176dda0b8",
+      "phaser-verificacao.png": "4ab8c685203524470039db63f8070a9e188bec738e041aad9da78adb8653105f",
+      "tiles.json": "6a41277c657469471d29c58e17b841c60a9f222fab1ff32298f59e46032a01a2",
+      "tiles.png": "7911b7ebb9cac3fef990d1bd269b3eb407d01d9ebf67e56d9d2ccdb305701f2e",
+      "verificacao.json": "b12b6f839b4b0ff4fea70a7de0edbe970a3fb1dc6a1bfe3feceaa9fe2bd204bf"
+    },
+    "frameNames": "p07-tronco/<estado>/dNN/fNN",
+    "p07Pivot": {
+      "x": 24,
+      "y": 58
+    }
+  },
+  "atlases": [
+    {
+      "key": "p07-tronco-w002",
+      "image": "p07-tronco-w002.png",
+      "data": "p07-tronco-w002.json",
+      "frames": 160,
+      "frameSize": {
+        "w": 48,
+        "h": 64
+      },
+      "pivot": {
+        "x": 24,
+        "y": 58
+      }
+    },
+    {
+      "key": "p07-tronco-w003",
+      "image": "p07-tronco-w003.png",
+      "data": "p07-tronco-w003.json",
+      "frames": 160,
+      "frameSize": {
+        "w": 48,
+        "h": 64
+      },
+      "pivot": {
+        "x": 24,
+        "y": 58
+      }
+    },
+    {
+      "key": "loot",
+      "image": "loot.png",
+      "data": "loot.json",
+      "frames": 28,
+      "frameSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 20,
+        "y": 32
+      }
+    },
+    {
+      "key": "interacao",
+      "image": "interacao.png",
+      "data": "interacao.json",
+      "frames": 19,
+      "frameSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 16,
+        "y": 16
+      }
+    }
+  ],
+  "animations": [
+    {
+      "key": "p07-tronco-w002/idle/d00",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d00/f00",
+        "p07-tronco/idle/d00/f01",
+        "p07-tronco/idle/d00/f02",
+        "p07-tronco/idle/d00/f03",
+        "p07-tronco/idle/d00/f04",
+        "p07-tronco/idle/d00/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d01",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d01/f00",
+        "p07-tronco/idle/d01/f01",
+        "p07-tronco/idle/d01/f02",
+        "p07-tronco/idle/d01/f03",
+        "p07-tronco/idle/d01/f04",
+        "p07-tronco/idle/d01/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d02",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d02/f00",
+        "p07-tronco/idle/d02/f01",
+        "p07-tronco/idle/d02/f02",
+        "p07-tronco/idle/d02/f03",
+        "p07-tronco/idle/d02/f04",
+        "p07-tronco/idle/d02/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d03",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d03/f00",
+        "p07-tronco/idle/d03/f01",
+        "p07-tronco/idle/d03/f02",
+        "p07-tronco/idle/d03/f03",
+        "p07-tronco/idle/d03/f04",
+        "p07-tronco/idle/d03/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d04",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d04/f00",
+        "p07-tronco/idle/d04/f01",
+        "p07-tronco/idle/d04/f02",
+        "p07-tronco/idle/d04/f03",
+        "p07-tronco/idle/d04/f04",
+        "p07-tronco/idle/d04/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d05",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d05/f00",
+        "p07-tronco/idle/d05/f01",
+        "p07-tronco/idle/d05/f02",
+        "p07-tronco/idle/d05/f03",
+        "p07-tronco/idle/d05/f04",
+        "p07-tronco/idle/d05/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d06",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d06/f00",
+        "p07-tronco/idle/d06/f01",
+        "p07-tronco/idle/d06/f02",
+        "p07-tronco/idle/d06/f03",
+        "p07-tronco/idle/d06/f04",
+        "p07-tronco/idle/d06/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d07",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d07/f00",
+        "p07-tronco/idle/d07/f01",
+        "p07-tronco/idle/d07/f02",
+        "p07-tronco/idle/d07/f03",
+        "p07-tronco/idle/d07/f04",
+        "p07-tronco/idle/d07/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d08",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d08/f00",
+        "p07-tronco/idle/d08/f01",
+        "p07-tronco/idle/d08/f02",
+        "p07-tronco/idle/d08/f03",
+        "p07-tronco/idle/d08/f04",
+        "p07-tronco/idle/d08/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d09",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d09/f00",
+        "p07-tronco/idle/d09/f01",
+        "p07-tronco/idle/d09/f02",
+        "p07-tronco/idle/d09/f03",
+        "p07-tronco/idle/d09/f04",
+        "p07-tronco/idle/d09/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d10",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d10/f00",
+        "p07-tronco/idle/d10/f01",
+        "p07-tronco/idle/d10/f02",
+        "p07-tronco/idle/d10/f03",
+        "p07-tronco/idle/d10/f04",
+        "p07-tronco/idle/d10/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d11",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d11/f00",
+        "p07-tronco/idle/d11/f01",
+        "p07-tronco/idle/d11/f02",
+        "p07-tronco/idle/d11/f03",
+        "p07-tronco/idle/d11/f04",
+        "p07-tronco/idle/d11/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d12",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d12/f00",
+        "p07-tronco/idle/d12/f01",
+        "p07-tronco/idle/d12/f02",
+        "p07-tronco/idle/d12/f03",
+        "p07-tronco/idle/d12/f04",
+        "p07-tronco/idle/d12/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d13",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d13/f00",
+        "p07-tronco/idle/d13/f01",
+        "p07-tronco/idle/d13/f02",
+        "p07-tronco/idle/d13/f03",
+        "p07-tronco/idle/d13/f04",
+        "p07-tronco/idle/d13/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d14",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d14/f00",
+        "p07-tronco/idle/d14/f01",
+        "p07-tronco/idle/d14/f02",
+        "p07-tronco/idle/d14/f03",
+        "p07-tronco/idle/d14/f04",
+        "p07-tronco/idle/d14/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/idle/d15",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/idle/d15/f00",
+        "p07-tronco/idle/d15/f01",
+        "p07-tronco/idle/d15/f02",
+        "p07-tronco/idle/d15/f03",
+        "p07-tronco/idle/d15/f04",
+        "p07-tronco/idle/d15/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d00",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d00/f00",
+        "p07-tronco/disparo/d00/f01",
+        "p07-tronco/disparo/d00/f02",
+        "p07-tronco/disparo/d00/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d01",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d01/f00",
+        "p07-tronco/disparo/d01/f01",
+        "p07-tronco/disparo/d01/f02",
+        "p07-tronco/disparo/d01/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d02",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d02/f00",
+        "p07-tronco/disparo/d02/f01",
+        "p07-tronco/disparo/d02/f02",
+        "p07-tronco/disparo/d02/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d03",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d03/f00",
+        "p07-tronco/disparo/d03/f01",
+        "p07-tronco/disparo/d03/f02",
+        "p07-tronco/disparo/d03/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d04",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d04/f00",
+        "p07-tronco/disparo/d04/f01",
+        "p07-tronco/disparo/d04/f02",
+        "p07-tronco/disparo/d04/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d05",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d05/f00",
+        "p07-tronco/disparo/d05/f01",
+        "p07-tronco/disparo/d05/f02",
+        "p07-tronco/disparo/d05/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d06",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d06/f00",
+        "p07-tronco/disparo/d06/f01",
+        "p07-tronco/disparo/d06/f02",
+        "p07-tronco/disparo/d06/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d07",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d07/f00",
+        "p07-tronco/disparo/d07/f01",
+        "p07-tronco/disparo/d07/f02",
+        "p07-tronco/disparo/d07/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d08",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d08/f00",
+        "p07-tronco/disparo/d08/f01",
+        "p07-tronco/disparo/d08/f02",
+        "p07-tronco/disparo/d08/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d09",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d09/f00",
+        "p07-tronco/disparo/d09/f01",
+        "p07-tronco/disparo/d09/f02",
+        "p07-tronco/disparo/d09/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d10",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d10/f00",
+        "p07-tronco/disparo/d10/f01",
+        "p07-tronco/disparo/d10/f02",
+        "p07-tronco/disparo/d10/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d11",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d11/f00",
+        "p07-tronco/disparo/d11/f01",
+        "p07-tronco/disparo/d11/f02",
+        "p07-tronco/disparo/d11/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d12",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d12/f00",
+        "p07-tronco/disparo/d12/f01",
+        "p07-tronco/disparo/d12/f02",
+        "p07-tronco/disparo/d12/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d13",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d13/f00",
+        "p07-tronco/disparo/d13/f01",
+        "p07-tronco/disparo/d13/f02",
+        "p07-tronco/disparo/d13/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d14",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d14/f00",
+        "p07-tronco/disparo/d14/f01",
+        "p07-tronco/disparo/d14/f02",
+        "p07-tronco/disparo/d14/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w002/disparo/d15",
+      "atlas": "p07-tronco-w002",
+      "frames": [
+        "p07-tronco/disparo/d15/f00",
+        "p07-tronco/disparo/d15/f01",
+        "p07-tronco/disparo/d15/f02",
+        "p07-tronco/disparo/d15/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/idle/d00",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d00/f00",
+        "p07-tronco/idle/d00/f01",
+        "p07-tronco/idle/d00/f02",
+        "p07-tronco/idle/d00/f03",
+        "p07-tronco/idle/d00/f04",
+        "p07-tronco/idle/d00/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d01",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d01/f00",
+        "p07-tronco/idle/d01/f01",
+        "p07-tronco/idle/d01/f02",
+        "p07-tronco/idle/d01/f03",
+        "p07-tronco/idle/d01/f04",
+        "p07-tronco/idle/d01/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d02",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d02/f00",
+        "p07-tronco/idle/d02/f01",
+        "p07-tronco/idle/d02/f02",
+        "p07-tronco/idle/d02/f03",
+        "p07-tronco/idle/d02/f04",
+        "p07-tronco/idle/d02/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d03",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d03/f00",
+        "p07-tronco/idle/d03/f01",
+        "p07-tronco/idle/d03/f02",
+        "p07-tronco/idle/d03/f03",
+        "p07-tronco/idle/d03/f04",
+        "p07-tronco/idle/d03/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d04",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d04/f00",
+        "p07-tronco/idle/d04/f01",
+        "p07-tronco/idle/d04/f02",
+        "p07-tronco/idle/d04/f03",
+        "p07-tronco/idle/d04/f04",
+        "p07-tronco/idle/d04/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d05",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d05/f00",
+        "p07-tronco/idle/d05/f01",
+        "p07-tronco/idle/d05/f02",
+        "p07-tronco/idle/d05/f03",
+        "p07-tronco/idle/d05/f04",
+        "p07-tronco/idle/d05/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d06",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d06/f00",
+        "p07-tronco/idle/d06/f01",
+        "p07-tronco/idle/d06/f02",
+        "p07-tronco/idle/d06/f03",
+        "p07-tronco/idle/d06/f04",
+        "p07-tronco/idle/d06/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d07",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d07/f00",
+        "p07-tronco/idle/d07/f01",
+        "p07-tronco/idle/d07/f02",
+        "p07-tronco/idle/d07/f03",
+        "p07-tronco/idle/d07/f04",
+        "p07-tronco/idle/d07/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d08",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d08/f00",
+        "p07-tronco/idle/d08/f01",
+        "p07-tronco/idle/d08/f02",
+        "p07-tronco/idle/d08/f03",
+        "p07-tronco/idle/d08/f04",
+        "p07-tronco/idle/d08/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d09",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d09/f00",
+        "p07-tronco/idle/d09/f01",
+        "p07-tronco/idle/d09/f02",
+        "p07-tronco/idle/d09/f03",
+        "p07-tronco/idle/d09/f04",
+        "p07-tronco/idle/d09/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d10",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d10/f00",
+        "p07-tronco/idle/d10/f01",
+        "p07-tronco/idle/d10/f02",
+        "p07-tronco/idle/d10/f03",
+        "p07-tronco/idle/d10/f04",
+        "p07-tronco/idle/d10/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d11",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d11/f00",
+        "p07-tronco/idle/d11/f01",
+        "p07-tronco/idle/d11/f02",
+        "p07-tronco/idle/d11/f03",
+        "p07-tronco/idle/d11/f04",
+        "p07-tronco/idle/d11/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d12",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d12/f00",
+        "p07-tronco/idle/d12/f01",
+        "p07-tronco/idle/d12/f02",
+        "p07-tronco/idle/d12/f03",
+        "p07-tronco/idle/d12/f04",
+        "p07-tronco/idle/d12/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d13",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d13/f00",
+        "p07-tronco/idle/d13/f01",
+        "p07-tronco/idle/d13/f02",
+        "p07-tronco/idle/d13/f03",
+        "p07-tronco/idle/d13/f04",
+        "p07-tronco/idle/d13/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d14",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d14/f00",
+        "p07-tronco/idle/d14/f01",
+        "p07-tronco/idle/d14/f02",
+        "p07-tronco/idle/d14/f03",
+        "p07-tronco/idle/d14/f04",
+        "p07-tronco/idle/d14/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/idle/d15",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/idle/d15/f00",
+        "p07-tronco/idle/d15/f01",
+        "p07-tronco/idle/d15/f02",
+        "p07-tronco/idle/d15/f03",
+        "p07-tronco/idle/d15/f04",
+        "p07-tronco/idle/d15/f05"
+      ],
+      "frameRate": 8,
+      "repeat": -1
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d00",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d00/f00",
+        "p07-tronco/disparo/d00/f01",
+        "p07-tronco/disparo/d00/f02",
+        "p07-tronco/disparo/d00/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d01",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d01/f00",
+        "p07-tronco/disparo/d01/f01",
+        "p07-tronco/disparo/d01/f02",
+        "p07-tronco/disparo/d01/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d02",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d02/f00",
+        "p07-tronco/disparo/d02/f01",
+        "p07-tronco/disparo/d02/f02",
+        "p07-tronco/disparo/d02/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d03",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d03/f00",
+        "p07-tronco/disparo/d03/f01",
+        "p07-tronco/disparo/d03/f02",
+        "p07-tronco/disparo/d03/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d04",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d04/f00",
+        "p07-tronco/disparo/d04/f01",
+        "p07-tronco/disparo/d04/f02",
+        "p07-tronco/disparo/d04/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d05",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d05/f00",
+        "p07-tronco/disparo/d05/f01",
+        "p07-tronco/disparo/d05/f02",
+        "p07-tronco/disparo/d05/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d06",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d06/f00",
+        "p07-tronco/disparo/d06/f01",
+        "p07-tronco/disparo/d06/f02",
+        "p07-tronco/disparo/d06/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d07",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d07/f00",
+        "p07-tronco/disparo/d07/f01",
+        "p07-tronco/disparo/d07/f02",
+        "p07-tronco/disparo/d07/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d08",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d08/f00",
+        "p07-tronco/disparo/d08/f01",
+        "p07-tronco/disparo/d08/f02",
+        "p07-tronco/disparo/d08/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d09",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d09/f00",
+        "p07-tronco/disparo/d09/f01",
+        "p07-tronco/disparo/d09/f02",
+        "p07-tronco/disparo/d09/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d10",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d10/f00",
+        "p07-tronco/disparo/d10/f01",
+        "p07-tronco/disparo/d10/f02",
+        "p07-tronco/disparo/d10/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d11",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d11/f00",
+        "p07-tronco/disparo/d11/f01",
+        "p07-tronco/disparo/d11/f02",
+        "p07-tronco/disparo/d11/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d12",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d12/f00",
+        "p07-tronco/disparo/d12/f01",
+        "p07-tronco/disparo/d12/f02",
+        "p07-tronco/disparo/d12/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d13",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d13/f00",
+        "p07-tronco/disparo/d13/f01",
+        "p07-tronco/disparo/d13/f02",
+        "p07-tronco/disparo/d13/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d14",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d14/f00",
+        "p07-tronco/disparo/d14/f01",
+        "p07-tronco/disparo/d14/f02",
+        "p07-tronco/disparo/d14/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "p07-tronco-w003/disparo/d15",
+      "atlas": "p07-tronco-w003",
+      "frames": [
+        "p07-tronco/disparo/d15/f00",
+        "p07-tronco/disparo/d15/f01",
+        "p07-tronco/disparo/d15/f02",
+        "p07-tronco/disparo/d15/f03"
+      ],
+      "frameRate": 24,
+      "repeat": 0
+    },
+    {
+      "key": "loot/arma/w001/idle",
+      "atlas": "loot",
+      "frames": [
+        "loot/arma/w001/idle/f00",
+        "loot/arma/w001/idle/f01",
+        "loot/arma/w001/idle/f02",
+        "loot/arma/w001/idle/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "loot/arma/w002/idle",
+      "atlas": "loot",
+      "frames": [
+        "loot/arma/w002/idle/f00",
+        "loot/arma/w002/idle/f01",
+        "loot/arma/w002/idle/f02",
+        "loot/arma/w002/idle/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "loot/arma/w003/idle",
+      "atlas": "loot",
+      "frames": [
+        "loot/arma/w003/idle/f00",
+        "loot/arma/w003/idle/f01",
+        "loot/arma/w003/idle/f02",
+        "loot/arma/w003/idle/f03"
+      ],
+      "frameRate": 6,
+      "repeat": -1
+    },
+    {
+      "key": "loot/caixa/abrindo",
+      "atlas": "loot",
+      "frames": [
+        "loot/caixa/abrindo/f00",
+        "loot/caixa/abrindo/f01",
+        "loot/caixa/abrindo/f02",
+        "loot/caixa/abrindo/f03",
+        "loot/caixa/abrindo/f04",
+        "loot/caixa/abrindo/f05"
+      ],
+      "frameRate": 12,
+      "repeat": 0
+    },
+    {
+      "key": "loot/coracao/idle",
+      "atlas": "loot",
+      "frames": [
+        "loot/coracao/idle/f00",
+        "loot/coracao/idle/f01",
+        "loot/coracao/idle/f02",
+        "loot/coracao/idle/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    },
+    {
+      "key": "loot/coracao/expirando",
+      "atlas": "loot",
+      "frames": [
+        "loot/coracao/expirando/f00",
+        "loot/coracao/expirando/f01",
+        "loot/coracao/expirando/f02",
+        "loot/coracao/expirando/f03"
+      ],
+      "frameRate": 4,
+      "repeat": -1
+    }
+  ],
+  "weaponTorso": {
+    "w001": "p07-tronco",
+    "w002": "p07-tronco-w002",
+    "w003": "p07-tronco-w003"
+  },
+  "measurementFile": "medidas-canos.json",
+  "logicalShoulder": {
+    "frame": {
+      "x": 24,
+      "y": 33
+    },
+    "fromFeet": {
+      "x": 0,
+      "y": -25
+    },
+    "status": "proposta-arte-para-D-014"
+  },
+  "interaction": {
+    "holdDurationMs": 500,
+    "progressSteps": 15,
+    "progressFrames": 16,
+    "frameMapping": "floor(clamp(elapsedMs / 500, 0, 1) * 15)",
+    "authority": "tempo e confirmacao pertencem a logica, nao ao atlas"
+  },
+  "expiry": {
+    "heartLifetimeMs": 20000,
+    "blinkFrameRate": 4,
+    "blinkStart": "definido pela logica/UI; nao inferir dos quadros",
+    "reduceFlash": "usar expirando/f00 estatico para manter ampulheta e silhueta sem piscar"
+  },
+  "notes": [
+    "Novas chaves de textura e animacao; nomes de quadro do tronco preservados",
+    "Armas no chao nao animam nem alteram municao",
+    "Caixa vazia e pose terminal, nao reiniciar abrindo ao terminar",
+    "Pontos por quadro em frames[nome].customData.anchors; no Phaser, frame.customData.customData.anchors"
+  ]
+}

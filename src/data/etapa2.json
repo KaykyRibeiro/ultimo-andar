@@ -1,0 +1,616 @@
+{
+  "stage": {
+    "id": 2,
+    "status": "proposta-etapa2",
+    "baseConfigPath": "src/data/etapa1.json",
+    "baseSpecPath": "design/etapa1/spec-combate.md",
+    "specPath": "design/etapa2/spec-sobrevivencia.md",
+    "conflictsPath": "design/etapa2/contradicoes.md"
+  },
+  "weaponInstance": {
+    "requiredFields": [
+      "instanceId",
+      "definitionId",
+      "family",
+      "element",
+      "rarity",
+      "upgradeLevel",
+      "affixes",
+      "magazine",
+      "reserve",
+      "nextActivationAt",
+      "location"
+    ],
+    "idScope": "attempt",
+    "idReuse": false,
+    "defaultRarity": "comum",
+    "defaultUpgradeLevel": 0,
+    "defaultNextActivationAt": 0,
+    "defaultAffixes": [],
+    "allowedRarities": [
+      "comum"
+    ],
+    "upgradeMinimum": 0,
+    "upgradeMaximum": 10,
+    "locationKinds": [
+      "slot",
+      "ground"
+    ],
+    "groundExpirySeconds": null,
+    "ammoStateAuthority": "instance",
+    "preserveOnTransfer": [
+      "instanceId",
+      "definitionId",
+      "family",
+      "element",
+      "rarity",
+      "upgradeLevel",
+      "affixes",
+      "magazine",
+      "reserve",
+      "nextActivationAt"
+    ]
+  },
+  "weaponDefinitions": {
+    "W001": {
+      "basePointer": "/weapons/W001",
+      "family": "pistola",
+      "rarity": "comum",
+      "upgradeLevel": 0,
+      "affixes": []
+    },
+    "W002": {
+      "basePointer": "/weapons/W002",
+      "family": "revolver",
+      "rarity": "comum",
+      "upgradeLevel": 0,
+      "affixes": []
+    },
+    "W003": {
+      "basePointer": "/weapons/W003",
+      "family": "escopeta",
+      "rarity": "comum",
+      "upgradeLevel": 0,
+      "affixes": []
+    }
+  },
+  "inventory": {
+    "slotCount": 3,
+    "labLoadout": false,
+    "initialActiveSlot": 0,
+    "emptySlotChoice": "lowest-index",
+    "autoEquipOnPickup": true,
+    "normalLoadout": [
+      {
+        "instanceId": "start-w001",
+        "definitionId": "W001",
+        "slotIndex": 0,
+        "magazine": 12,
+        "reserve": 48
+      }
+    ],
+    "laboratoryLoadout": [
+      {
+        "instanceId": "lab-w001",
+        "definitionId": "W001",
+        "slotIndex": 0,
+        "magazine": 12,
+        "reserve": 48
+      },
+      {
+        "instanceId": "lab-w002",
+        "definitionId": "W002",
+        "slotIndex": 1,
+        "magazine": 6,
+        "reserve": 18
+      },
+      {
+        "instanceId": "lab-w003",
+        "definitionId": "W003",
+        "slotIndex": 2,
+        "magazine": 6,
+        "reserve": 13
+      }
+    ],
+    "dropMode": "replacement-only",
+    "replacementSlot": "active-at-comparison-open",
+    "dropPosition": "incoming-weapon-position",
+    "replacementAtomic": true,
+    "reloadProgressOnTransfer": "cancel",
+    "selectEmptySlot": "no-op",
+    "sameDefinitionInstancesAllowed": true
+  },
+  "interaction": {
+    "key": "E",
+    "radius": 32,
+    "radiusInclusive": true,
+    "requiresUnblockedSegment": true,
+    "candidates": [
+      "ground-weapon",
+      "closed-supply-crate"
+    ],
+    "ranking": [
+      "distance-ascending",
+      "weapon-before-crate-on-distance-tie",
+      "stable-id"
+    ],
+    "freeSlotAction": "pickup-on-press",
+    "fullSlotsAction": "compare-and-hold",
+    "confirmHoldSeconds": 0.5,
+    "holdClock": "unpaused-simulation",
+    "oneTransactionPerPress": true,
+    "keyRepeatIgnored": true,
+    "requireReleaseAfterBlockedPress": true,
+    "targetLock": true,
+    "slotLock": true,
+    "releaseResetsProgress": true,
+    "releaseKeepsComparison": true,
+    "cancelComparisonOn": [
+      "target-invalid",
+      "out-of-range",
+      "line-of-sight-lost",
+      "active-slot-change",
+      "dash-start",
+      "heal-start",
+      "pause",
+      "death",
+      "escape"
+    ],
+    "duringDash": "reject-no-queue",
+    "duringHealing": "reject-no-queue",
+    "duringReload": "allow-cancel-only-on-weapon-commit",
+    "duringDeath": "reject",
+    "duringPause": "reject",
+    "duringLoot": "allow",
+    "firingDuringComparison": true,
+    "damageCancelsHold": false,
+    "crateOpen": "press-once",
+    "standaloneDropKey": null
+  },
+  "comparison": {
+    "pausesSimulation": false,
+    "accessibilityAutoPause": false,
+    "fields": [
+      "name",
+      "family",
+      "element",
+      "rarity",
+      "upgradeLevel",
+      "affixes",
+      "damagePerActivation",
+      "intervalSeconds",
+      "ammoCost",
+      "magazine",
+      "magazineCapacity",
+      "reserve",
+      "reserveCapacity",
+      "range",
+      "area",
+      "effects",
+      "synergyTradeoff"
+    ],
+    "showSingleDps": false,
+    "liveAmmoValues": true,
+    "holdProgressRange": [
+      0,
+      1
+    ],
+    "areaSources": {
+      "W001": "single-target",
+      "W002": "pierce-two-distinct-targets",
+      "W003": "six-pellets-fifty-degree-fan"
+    },
+    "damageMeaning": {
+      "W001": "one-impact",
+      "W002": "first-target-plus-sixty-percent-second",
+      "W003": "sum-of-six-pellets"
+    }
+  },
+  "supplies": {
+    "crateCount": 3,
+    "capsulesPerCrate": 6,
+    "useLimit": 1,
+    "solid": false,
+    "scatterRadius": 24,
+    "scatterAnglesDegrees": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300
+    ],
+    "scatterMode": "instant-placement",
+    "collectionEligible": "next-simulation-step",
+    "invalidPositionPolicy": "nearest-reachable-floor-point",
+    "capsuleIds": "crate-instance-id-and-index",
+    "reopenPolicy": "no-op"
+  },
+  "capsules": {
+    "perEligibleDeath": 1,
+    "charges": 1,
+    "pickupRadius": 20,
+    "lifetimeActiveCombatSeconds": 30,
+    "destination": "active-weapon-reserve",
+    "fullReservePolicy": "stay-on-ground",
+    "deadPlayerPickup": false,
+    "expiryBeforePickupOnTie": true,
+    "pauseExpiryStates": [
+      "PAUSED",
+      "LOOT",
+      "DEAD"
+    ],
+    "eligibleAgeClock": "active-combat-only",
+    "eligibleDeathId": "enemy-instance-id",
+    "pool": {
+      "initialCapacity": 32,
+      "growthFactor": 2,
+      "hardLimit": null,
+      "fullPolicy": "grow",
+      "evictOldest": false,
+      "renderPolicy": "grow-with-records"
+    },
+    "groundVisualWarningSeconds": 5
+  },
+  "hearts": {
+    "health": 10,
+    "weakEnemyDropChance": 0.04,
+    "pickupRadius": 20,
+    "lifetimeActiveCombatSeconds": 20,
+    "requiresMissingHealth": true,
+    "fullHealthPolicy": "stay-on-ground",
+    "overheal": false,
+    "consumeOnPickup": true,
+    "dropRollsPerEligibleDeath": 1,
+    "rngStream": "loot-heart",
+    "independentOfCapsule": true,
+    "enemyClass": "fraco",
+    "expiryBeforePickupOnTie": true,
+    "pauseExpiryStates": [
+      "PAUSED",
+      "LOOT",
+      "DEAD"
+    ],
+    "poolPolicy": "grow-no-eviction",
+    "groundVisualWarningSeconds": 5
+  },
+  "healing": {
+    "basePointer": "/player/healing",
+    "initialFlasks": 2,
+    "maximumFlasks": 3,
+    "healthPerFlask": 35,
+    "useSeconds": 0.65,
+    "movementMultiplier": 0.6,
+    "heartDoesNotRefillFlasks": true,
+    "heartMayCancelFullHealthFlaskCompletion": true
+  },
+  "lifecycle": {
+    "lootState": "LOOT",
+    "sourceStateName": "SAQUE",
+    "lootEntryRequiresPlayerAlive": true,
+    "lootInteractionDelaySeconds": 0,
+    "comparisonCountsAsPause": false,
+    "deathWinsOverUncommittedPickup": true,
+    "pauseCancelsHeldInteraction": true,
+    "pickupOrder": [
+      "expire",
+      "heart",
+      "capsule",
+      "manual-interaction"
+    ],
+    "sameKindPickupOrder": "stable-id",
+    "restartScope": "whole-attempt",
+    "resetCratesOnModeToggle": false,
+    "liveLoadoutToggle": false
+  },
+  "arena": {
+    "baseGeometryPointer": "/arena",
+    "coordinates": "tiles",
+    "groundWeapons": [
+      {
+        "pickupId": "ground-w002",
+        "instanceId": "arena-w002",
+        "definitionId": "W002",
+        "magazine": 2,
+        "reserve": 5,
+        "position": {
+          "x": 4.5,
+          "y": 5.5
+        }
+      },
+      {
+        "pickupId": "ground-w003",
+        "instanceId": "arena-w003",
+        "definitionId": "W003",
+        "magazine": 1,
+        "reserve": 4,
+        "position": {
+          "x": 7.5,
+          "y": 5.5
+        }
+      }
+    ],
+    "supplyCrates": [
+      {
+        "instanceId": "supply-01",
+        "position": {
+          "x": 2.5,
+          "y": 2.5
+        },
+        "opened": false
+      },
+      {
+        "instanceId": "supply-02",
+        "position": {
+          "x": 17.5,
+          "y": 5.5
+        },
+        "opened": false
+      },
+      {
+        "instanceId": "supply-03",
+        "position": {
+          "x": 12.5,
+          "y": 8.5
+        },
+        "opened": false
+      }
+    ],
+    "reuseBaseWaves": true,
+    "randomWeaponDrops": false
+  },
+  "shotOrigin": {
+    "proposal": "D-014",
+    "artStatus": "medido-t09",
+    "measurementsPath": "design/arte/medidas-d014.md",
+    "coordinateSpace": "world-render-and-collision-identical",
+    "shoulderOffsetFromFeet": {
+      "x": 0,
+      "y": -25
+    },
+    "muzzleSource": "atlas-current-weapon-disparo-f00-bocaArma",
+    "rotateAtlasOffset": false,
+    "aimReference": "logical-shoulder",
+    "deadZoneBasePointer": "/aim/deadZoneRadius",
+    "projectileDirection": "muzzle-to-cursor-when-forward-within-pose",
+    "closeCursorPolicy": "preserve-shoulder-aim",
+    "coverageSweep": "feet-to-muzzle-with-projectile-radius",
+    "separateVisualProjectileOffset": false,
+    "missingAnchorPolicy": "reject-shot-and-report-asset-error",
+    "debitAmmoAfterCoverageValidation": true,
+    "anchorsDataPath": "assets/etapa2/medidas-canos.json",
+    "footPivot": {
+      "x": 24,
+      "y": 58
+    },
+    "emissionPose": {
+      "state": "disparo",
+      "frameIndex": 0
+    }
+  },
+  "provenance": {
+    "policy": "longest-json-pointer-prefix",
+    "defaultStatus": "proposta-etapa2",
+    "defaultSource": "design/etapa2/spec-sobrevivencia.md",
+    "sources": {
+      "T08": {
+        "file": "equipe/tarefas/etapa2.md",
+        "section": "T08; T11; contexto comum",
+        "status": "tarefa-do-gerente"
+      },
+      "LOOT": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/04_inventario_municao_e_loot.md",
+        "section": "Três armas e troca; Munição; Caixas de suprimento finitas; Elegibilidade e exploração; Loot adicional proposto; Cura",
+        "status": "concepcao-v0.1"
+      },
+      "CAT": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/14_catalogo_de_armas_e_afixos.md",
+        "section": "Raridade por progressão; zero afixos em comum",
+        "status": "concepcao-v0.1"
+      },
+      "UX": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/09_ui_ux_e_acessibilidade.md",
+        "section": "Interação e comparação",
+        "status": "concepcao-v0.1"
+      },
+      "FLOW": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/01_fluxo_e_estados.md",
+        "section": "Saque e retorno; Morte; Pausa e suspensão",
+        "status": "concepcao-v0.1"
+      },
+      "P07": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/personagem/01_passageira_07.md",
+        "section": "Atributos iniciais propostos; Dano e morte",
+        "status": "concepcao-v0.1"
+      },
+      "W001": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w001.md",
+        "section": "Família; Parâmetros-base; Aquisição; Inventário e munição",
+        "status": "concepcao-v0.1"
+      },
+      "W002": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w002.md",
+        "section": "Família; Parâmetros-base; Aquisição; Inventário e munição",
+        "status": "concepcao-v0.1"
+      },
+      "W003": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w003.md",
+        "section": "Família; Parâmetros-base; Aquisição; Inventário e munição",
+        "status": "concepcao-v0.1"
+      },
+      "BASE": {
+        "file": "src/data/etapa1.json",
+        "section": "player; aim; combat; weapons; arena",
+        "status": "base-etapa1"
+      },
+      "BASESPEC": {
+        "file": "design/etapa1/spec-combate.md",
+        "section": "Cápsulas; Arena e ondas; regras de cura",
+        "status": "base-etapa1"
+      },
+      "QA": {
+        "file": "qa/etapa1-relatorio.md",
+        "section": "O-01; O-02",
+        "status": "observacao-qa"
+      },
+      "ARTE_D014": {
+        "file": "design/arte/medidas-d014.md",
+        "section": "Referência; tabelas por arma/rumo; Leitura para a decisão",
+        "status": "proposta-arte-t09"
+      },
+      "ANCHORS": {
+        "file": "assets/etapa2/medidas-canos.json",
+        "section": "logicalShoulder; footPivot; byWeapon.*.poses.disparo[0]",
+        "status": "proposta-arte-t09"
+      },
+      "DECISOES": {
+        "file": "equipe/decisoes.md",
+        "section": "D-009 a D-014",
+        "status": "decisao-do-gerente"
+      }
+    },
+    "assignments": [
+      {
+        "source": "T08",
+        "paths": [
+          "/stage/id",
+          "/capsules/pool/evictOldest",
+          "/arena/randomWeaponDrops"
+        ]
+      },
+      {
+        "source": "LOOT",
+        "paths": [
+          "/weaponInstance/requiredFields/0",
+          "/weaponInstance/requiredFields/2",
+          "/weaponInstance/requiredFields/3",
+          "/weaponInstance/requiredFields/4",
+          "/weaponInstance/requiredFields/5",
+          "/weaponInstance/requiredFields/6",
+          "/weaponInstance/requiredFields/7",
+          "/weaponInstance/requiredFields/8",
+          "/interaction/confirmHoldSeconds",
+          "/comparison/pausesSimulation",
+          "/supplies/crateCount",
+          "/supplies/capsulesPerCrate",
+          "/supplies/useLimit",
+          "/capsules/perEligibleDeath",
+          "/capsules/charges",
+          "/capsules/lifetimeActiveCombatSeconds",
+          "/capsules/destination",
+          "/capsules/fullReservePolicy",
+          "/hearts/health",
+          "/hearts/weakEnemyDropChance",
+          "/hearts/lifetimeActiveCombatSeconds",
+          "/hearts/requiresMissingHealth",
+          "/hearts/dropRollsPerEligibleDeath",
+          "/hearts/independentOfCapsule",
+          "/hearts/enemyClass",
+          "/healing/useSeconds",
+          "/healing/movementMultiplier"
+        ]
+      },
+      {
+        "source": "CAT",
+        "paths": [
+          "/weaponInstance/defaultAffixes",
+          "/weaponDefinitions/W001/affixes",
+          "/weaponDefinitions/W002/affixes",
+          "/weaponDefinitions/W003/affixes"
+        ]
+      },
+      {
+        "source": "P07",
+        "paths": [
+          "/inventory/slotCount",
+          "/inventory/normalLoadout/0/definitionId",
+          "/inventory/normalLoadout/0/reserve",
+          "/capsules/pickupRadius",
+          "/hearts/pickupRadius",
+          "/healing/initialFlasks",
+          "/healing/maximumFlasks",
+          "/healing/healthPerFlask"
+        ]
+      },
+      {
+        "source": "W001",
+        "paths": [
+          "/weaponDefinitions/W001/family",
+          "/weaponInstance/upgradeMinimum",
+          "/weaponInstance/upgradeMaximum",
+          "/inventory/normalLoadout/0/magazine"
+        ]
+      },
+      {
+        "source": "W002",
+        "paths": [
+          "/weaponDefinitions/W002/family"
+        ]
+      },
+      {
+        "source": "W003",
+        "paths": [
+          "/weaponDefinitions/W003/family"
+        ]
+      },
+      {
+        "source": "BASE",
+        "paths": [
+          "/inventory/laboratoryLoadout/0/magazine",
+          "/inventory/laboratoryLoadout/0/reserve",
+          "/inventory/laboratoryLoadout/1/magazine",
+          "/inventory/laboratoryLoadout/1/reserve",
+          "/inventory/laboratoryLoadout/2/magazine",
+          "/inventory/laboratoryLoadout/2/reserve"
+        ]
+      },
+      {
+        "source": "BASESPEC",
+        "paths": [
+          "/capsules/expiryBeforePickupOnTie",
+          "/arena/reuseBaseWaves"
+        ]
+      },
+      {
+        "source": "FLOW",
+        "paths": [
+          "/lifecycle/sourceStateName",
+          "/lifecycle/lootEntryRequiresPlayerAlive",
+          "/lifecycle/deathWinsOverUncommittedPickup",
+          "/inventory/replacementAtomic"
+        ]
+      },
+      {
+        "source": "ANCHORS",
+        "paths": [
+          "/shotOrigin/shoulderOffsetFromFeet",
+          "/shotOrigin/footPivot",
+          "/shotOrigin/emissionPose/state"
+        ]
+      },
+      {
+        "source": "UX",
+        "paths": [
+          "/comparison/fields/0",
+          "/comparison/fields/1",
+          "/comparison/fields/2",
+          "/comparison/fields/6",
+          "/comparison/fields/7",
+          "/comparison/fields/8",
+          "/comparison/fields/11",
+          "/comparison/fields/14",
+          "/comparison/fields/15",
+          "/comparison/fields/16",
+          "/comparison/showSingleDps"
+        ]
+      },
+      {
+        "source": "LOOT",
+        "paths": [
+          "/interaction/key",
+          "/inventory/dropPosition"
+        ]
+      }
+    ]
+  }
+}

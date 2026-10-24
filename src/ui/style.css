@@ -467,3 +467,227 @@
 .death-label { color: var(--text-2); flex: none; }
 .death-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2) calc(var(--u) * 8); }
 .overlay.locked .menu-item { opacity: 0.5; cursor: default; }
+
+/* ============================================================ Etapa 2 (design/ui/etapa2-inventario.md) */
+:root {
+  --heal: #a8d7b5;
+  --rarity-common: #bdcad0;
+  --interact: #69e1e8;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Texto de rejeição sai de dentro do painel: as frases da Etapa 2 (vida cheia, arma largada) não cabem ao lado do dash. */
+.reject-text {
+  left: calc(var(--u) * -1);
+  top: calc(var(--u) * 29);
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  background: var(--panel);
+}
+
+/* --- 4.2 coração na barra de vida: listras diagonais + "+n" */
+.bar-heal {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: none;
+  background: repeating-linear-gradient(135deg, var(--heal) 0 calc(var(--u) * 2), var(--panel-solid) calc(var(--u) * 2) calc(var(--u) * 3));
+}
+.bar-heal.on { display: block; }
+.health-plus {
+  position: absolute;
+  left: calc(var(--u) * 160);
+  top: calc(var(--u) * 2);
+  color: var(--heal);
+  font-weight: bold;
+  visibility: hidden;
+}
+.health-plus.on { visibility: visible; }
+
+/* --- 4.1 cartões: raridade (moldura + texto), espaço vazio, travado, NOVA */
+.card-rarity { margin-left: calc(var(--u) * 3); color: var(--text-2); font-size: calc(var(--u) * 7); }
+.card.new .card-rarity { color: var(--ally); font-weight: bold; }
+.card[data-rarity='comum'] { border-color: var(--rarity-common); }
+.card[data-rarity='comum']::after {
+  /* marca inferior única da moldura comum (forma, não só cor) */
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * -3);
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 2);
+  margin-left: calc(var(--u) * -3);
+  background: var(--rarity-common);
+}
+.card.active[data-rarity='comum'] { border-color: var(--text); }
+.card.empty-slot {
+  background: transparent;
+  border: calc(var(--u) * 1) dashed var(--panel-border);
+  opacity: 0.6;
+}
+.card.empty-slot .card-mag { color: var(--text-2); font-weight: normal; }
+.card.empty-slot.slot-rejected { border: calc(var(--u) * 2) solid var(--text-2); opacity: 0.9; }
+.card-lock {
+  display: none;
+  position: absolute;
+  left: calc(var(--u) * 4);
+  top: calc(var(--u) * -10);
+  font-style: normal;
+  color: var(--interact);
+}
+.card.locked, .card.locked[data-rarity] { border: calc(var(--u) * 2) solid var(--interact); }
+.card.empty-slot .sep { display: none; }
+.card.locked .card-lock { display: block; }
+
+/* --- rótulos sobre o mundo (§5): sempre dentro de pílula com fundo painel 85% */
+.survival, .tag-host, .marker-host { position: absolute; inset: 0; pointer-events: none; }
+.world-label, .ground-tag, .notice-pill, .key-only, .hold-ring, .expiry-marker, .compare-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.world-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  background: var(--panel);
+  border: calc(var(--u) * 1) solid var(--interact);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gl-line { overflow: hidden; text-overflow: ellipsis; line-height: calc(var(--u) * 9); }
+.gl-name { color: var(--text); }
+.gl-sub { color: var(--text-2); }
+.gl-cmd { display: flex; align-items: center; gap: calc(var(--u) * 3); color: var(--text); }
+.world-label.muted .gl-cmd { color: var(--text-2); }
+
+.key-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--u) * 10);
+  height: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 7);
+  font-weight: bold;
+  color: var(--interact);
+  border: calc(var(--u) * 1) solid var(--interact);
+  border-radius: calc(var(--u) * 2);
+}
+/* Pressionada: preenchida (forma diferente, não só cor). Indisponível: tracejada. */
+.key-cap.pressed { background: var(--interact); color: var(--panel-solid); }
+.key-cap.blocked { border-style: dashed; color: var(--text-2); border-color: var(--text-2); }
+.key-only { display: flex; align-items: center; justify-content: center; background: var(--panel); }
+.key-only.pressed .key-cap { background: var(--interact); color: var(--panel-solid); }
+
+.ground-tag {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  padding: 0 calc(var(--u) * 2);
+  background: var(--panel);
+  color: var(--text);
+  opacity: 0.6;
+  white-space: nowrap;
+}
+.rarity-mark {
+  flex: none;
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 5);
+  background: var(--rarity-common);
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 100%, 0 100%, 0 25%);
+}
+
+/* --- anel do E (§7): 16 quadros discretos, sem rotação suave */
+.hold-ring { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.hold-svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.hold-track { fill: none; stroke: var(--track); stroke-width: 2; }
+.hold-arc { fill: none; stroke: var(--interact); stroke-width: 2; }
+.hold-check {
+  display: none;
+  position: absolute;
+  right: calc(var(--u) * -4);
+  top: calc(var(--u) * -4);
+  color: var(--ally);
+  font-weight: bold;
+}
+.hold-ring.done .hold-check { display: block; }
+
+/* --- painel de comparação (§6): ao vivo, sem foco, sem clique */
+.compare-panel {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 1) calc(var(--u) * 4);
+  background: var(--panel-solid);
+  border: calc(var(--u) * 1) solid var(--interact);
+  color: var(--text);
+  white-space: nowrap;
+}
+.cp-title {
+  display: flex;
+  justify-content: space-between;
+  height: calc(var(--u) * 12);
+  align-items: center;
+  font-weight: bold;
+}
+.cp-live { color: var(--ally); font-weight: normal; }
+.cp-row { display: flex; height: calc(var(--u) * 9); align-items: center; }
+.cp-head { color: var(--text-2); }
+.cp-label { flex: none; width: calc(var(--u) * 64); color: var(--text-2); }
+.cp-col { overflow: hidden; text-overflow: ellipsis; padding-right: calc(var(--u) * 2); }
+.cp-current { flex: none; width: calc(var(--u) * 104); }
+.cp-incoming { flex: none; width: calc(var(--u) * 112); }
+.cp-row.wide .cp-current { width: calc(var(--u) * 216); }
+.cp-row.wide .cp-incoming { display: none; }
+.cp-row[data-delta='up'] .cp-incoming { color: var(--ally); }
+.cp-row[data-delta='down'] .cp-incoming { color: var(--alert); }
+.cp-current.warn { color: var(--alert); }
+.cp-foot {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: center;
+  height: calc(var(--u) * 16);
+  margin-top: auto;
+  overflow: hidden;
+}
+.cp-bar { flex: none; color: var(--interact); letter-spacing: calc(var(--u) * -1); }
+.cp-foot-text { overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+.compare-panel[data-state='holding'] .cp-foot-text,
+.compare-panel[data-state='confirmed'] .cp-foot-text { color: var(--text); }
+
+/* --- avisos curtos (+6 cápsulas, vida cheia, motivo de cancelamento) */
+.notice-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.notice-pill[data-kind='heart-full'] { color: var(--heal); }
+.notice-pill[data-kind='cancel'] { color: var(--alert); }
+
+/* --- marcador de expiração (§10.2): ampulheta + pontos, sem piscar */
+.expiry-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 13);
+  color: var(--alert);
+  text-shadow: 0 0 calc(var(--u) * 1) var(--panel-solid), 0 0 calc(var(--u) * 1) var(--panel-solid);
+}
+.exp-glass { font-size: calc(var(--u) * 8); line-height: calc(var(--u) * 9); }
+.exp-dots { font-size: calc(var(--u) * 4); line-height: calc(var(--u) * 4); letter-spacing: calc(var(--u) * -0.5); }
+
+.hud:not([data-mode='COMBAT']) .survival { display: none; }

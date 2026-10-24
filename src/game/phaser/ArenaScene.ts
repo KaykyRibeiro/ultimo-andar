@@ -11,7 +11,24 @@ import objetosJson from '../../../assets/etapa1/objetos.json?url';
 import tilesPng from '../../../assets/etapa1/tiles.png?url';
 import tilesJson from '../../../assets/etapa1/tiles.json?url';
 import manifestoJson from '../../../assets/etapa1/manifesto.json?url';
-import { WORLD_TO_SCREEN_OFFSET, type EnemyStateName, type GameEvent, type GameSnapshot, type QaAction } from '../../shared/contract';
+import troncoW002Png from '../../../assets/etapa2/p07-tronco-w002.png?url';
+import troncoW002Json from '../../../assets/etapa2/p07-tronco-w002.json?url';
+import troncoW003Png from '../../../assets/etapa2/p07-tronco-w003.png?url';
+import troncoW003Json from '../../../assets/etapa2/p07-tronco-w003.json?url';
+import lootPng from '../../../assets/etapa2/loot.png?url';
+import lootJson from '../../../assets/etapa2/loot.json?url';
+import interacaoPng from '../../../assets/etapa2/interacao.png?url';
+import interacaoJson from '../../../assets/etapa2/interacao.json?url';
+import manifesto2Json from '../../../assets/etapa2/manifesto.json?url';
+import {
+  PICKUP_EXPIRY_WARNING_SECONDS,
+  WORLD_TO_SCREEN_OFFSET,
+  type EnemyStateName,
+  type GameEvent,
+  type GameSnapshot,
+  type QaAction,
+  type WeaponId,
+} from '../../shared/contract';
 import type { GameController } from '../controller';
 import { WEAPON_SHORT_NAMES } from '../hud';
 import { KEY_ACTIONS, KeyEdgeFilter } from '../keyEdges';
@@ -41,6 +58,13 @@ const COLORS = {
 /** Origem dos sprites pelos pivôs do atlas (design/arte/guia-v0.md). */
 const P07_ORIGIN = { x: 0.5, y: 0.90625 };
 const E001_ORIGIN = { x: 0.5, y: 0.71875 };
+/** Atlas loot: 40 × 40, pivô (20, 32). */
+const LOOT_ORIGIN = { x: 0.5, y: 0.8 };
+
+/** Tronco por arma ativa (assets/etapa2/manifesto.json, weaponTorso); nomes de quadro preservados. */
+const TORSO_ATLAS: Record<WeaponId, string> = { W001: 'p07-tronco', W002: 'p07-tronco-w002', W003: 'p07-tronco-w003' };
+/** Anel de progresso: 16 quadros, índice = floor(progresso × 15) (guia T09). */
+const HOLD_RING_STEPS = 15;
 
 const ENEMY_ANIM: Partial<Record<EnemyStateName, string>> = {
   IDLE: 'idle',
@@ -62,6 +86,22 @@ interface MoveKeys {
   A: Phaser.Input.Keyboard.Key;
   S: Phaser.Input.Keyboard.Key;
   D: Phaser.Input.Keyboard.Key;
+  E: Phaser.Input.Keyboard.Key;
+}
+
+/** Pool de sprites que cresce com os registros (nenhum pickup fica invisível por teto fixo). */
+class GrowingPool<T extends Phaser.GameObjects.Components.Visible> {
+  readonly items: T[] = [];
+  constructor(private readonly make: () => T) {}
+
+  get(i: number): T {
+    while (this.items.length <= i) this.items.push(this.make().setVisible(false) as T);
+    return this.items[i] as T;
+  }
+
+  hideFrom(i: number): void {
+    for (; i < this.items.length; i++) this.items[i]?.setVisible(false);
+  }
 }
 
 export class ArenaScene extends Phaser.Scene {
@@ -71,7 +111,12 @@ export class ArenaScene extends Phaser.Scene {
   private torso!: Phaser.GameObjects.Sprite;
   private enemySprites: Phaser.GameObjects.Sprite[] = [];
   private projectileSprites: Phaser.GameObjects.Image[] = [];
-  private capsuleSprites: Phaser.GameObjects.Image[] = [];
+  private capsuleSprites!: GrowingPool<Phaser.GameObjects.Image>;
+  private heartSprites!: GrowingPool<Phaser.GameObjects.Sprite>;
+  private groundWeaponSprites!: GrowingPool<Phaser.GameObjects.Image>;
+  private crateSprites = new Map<string, Phaser.GameObjects.Sprite>();
+  private interactKey!: Phaser.GameObjects.Image;
+  private holdRing!: Phaser.GameObjects.Image;
   private deathFx: Array<{ sprite: Phaser.GameObjects.Sprite; until: number }> = [];
   private fx!: Phaser.GameObjects.Graphics;
   private overlay: Phaser.GameObjects.Text | null = null;
@@ -99,11 +144,17 @@ export class ArenaScene extends Phaser.Scene {
     this.load.atlas('objetos', objetosPng, objetosJson);
     this.load.atlas('tiles', tilesPng, tilesJson);
     this.load.json('manifesto', manifestoJson);
+    this.load.atlas('p07-tronco-w002', troncoW002Png, troncoW002Json);
+    this.load.atlas('p07-tronco-w003', troncoW003Png, troncoW003Json);
+    this.load.atlas('loot', lootPng, lootJson);
+    this.load.atlas('interacao', interacaoPng, interacaoJson);
+    this.load.json('manifesto-etapa2', manifesto2Json);
   }
 
   create(): void {
     const manifest = this.cache.json.get('manifesto') as { animations: ManifestAnimation[] };
-    for (const anim of manifest.animations) {
+    const manifest2 = this.cache.json.get('manifesto-etapa2') as { animations: ManifestAnimation[] };
+    for (const anim of [...manifest.animations, ...manifest2.animations]) {
       if (this.anims.exists(anim.key)) continue;
       this.anims.create({
         key: anim.key,
@@ -128,9 +179,13 @@ export class ArenaScene extends Phaser.Scene {
     for (let i = 0; i < 96; i++) {
       this.projectileSprites.push(this.add.image(0, 0, 'objetos', 'objetos/projetil-aliado').setVisible(false));
     }
-    for (let i = 0; i < 32; i++) {
-      this.capsuleSprites.push(this.add.image(0, 0, 'objetos', 'objetos/capsula-municao').setVisible(false));
-    }
+    this.capsuleSprites = new GrowingPool(() => this.add.image(0, 0, 'objetos', 'objetos/capsula-municao'));
+    this.heartSprites = new GrowingPool(() => this.add.sprite(0, 0, 'loot', 'loot/coracao/idle/f00').setOrigin(LOOT_ORIGIN.x, LOOT_ORIGIN.y));
+    this.groundWeaponSprites = new GrowingPool(() => this.add.image(0, 0, 'loot', 'loot/arma/w001/idle/f00').setOrigin(LOOT_ORIGIN.x, LOOT_ORIGIN.y));
+    // Pré-aloca para o pool inicial do contrato (32) e cresce junto com os registros.
+    this.capsuleSprites.get(sim.capsuleCapacity - 1);
+    this.interactKey = this.add.image(0, 0, 'interacao', 'interacao/tecla-e/normal').setDepth(19_000).setVisible(false);
+    this.holdRing = this.add.image(0, 0, 'interacao', 'interacao/progresso/f00').setDepth(19_001).setVisible(false);
     for (let i = 0; i < 8; i++) {
       this.deathFx.push({ sprite: this.add.sprite(0, 0, 'e001', 'e001/morte/d00/f00').setOrigin(E001_ORIGIN.x, E001_ORIGIN.y).setVisible(false), until: 0 });
     }
@@ -175,7 +230,7 @@ export class ArenaScene extends Phaser.Scene {
   private setupInput(): void {
     const kb = this.input.keyboard;
     if (!kb) throw new Error('Teclado indisponível no Phaser');
-    this.keys = kb.addKeys('W,A,S,D') as MoveKeys;
+    this.keys = kb.addKeys('W,A,S,D,E') as MoveKeys;
     // Só para impedir rolagem/atalhos da página enquanto o jogo tem a entrada.
     kb.addCapture('R,Q,SPACE,ONE,TWO,THREE');
     // Bordas por evento: um toque curto (descer e subir no mesmo quadro) não se perde.
@@ -198,6 +253,7 @@ export class ArenaScene extends Phaser.Scene {
       ['A', k.A.isDown],
       ['S', k.S.isDown],
       ['D', k.D.isDown],
+      ['E', k.E.isDown],
     ];
     for (const [name, down] of held) if (down) this.suppressed.add(name);
   }
@@ -217,7 +273,8 @@ export class ArenaScene extends Phaser.Scene {
     const ctrl = this.ctrl;
     const sim = ctrl.sim;
     if (ev.code === 'Escape') {
-      if (this.opts.escapeTogglesPause && ctrl.inputEnabled && sim.player.alive) sim.setPaused(!sim.paused);
+      // Esc pausa e cancela comparação/hold de E sem confirmar troca.
+      if (this.opts.escapeTogglesPause && ctrl.inputEnabled && sim.player.alive) sim.setPaused(!sim.paused, 'escape');
       return;
     }
     if (ev.code === 'Enter') {
@@ -257,6 +314,7 @@ export class ArenaScene extends Phaser.Scene {
       aimWorld: { x: world.x, y: world.y },
       pointerScreen: { x: pointer.x, y: pointer.y },
       fire: !sim.paused && this.isHeld('fire', pointer.leftButtonDown()),
+      interact: !sim.paused && this.isHeld('E', k.E.isDown),
       actions,
     });
     this.render(sim.snapshot());
@@ -288,8 +346,13 @@ export class ArenaScene extends Phaser.Scene {
       case 'resumed':
         this.beginSuppression();
         break;
+      case 'crateOpened':
+        this.crateSprites.get(e.crateId)?.play('loot/caixa/abrindo');
+        break;
       case 'restarted':
         this.shotPoseUntil = 0;
+        for (const c of this.crateSprites.values()) c.destroy();
+        this.crateSprites.clear();
         this.enemyFlashUntil.clear();
         for (const d of this.deathFx) {
           d.until = 0;
@@ -320,7 +383,10 @@ export class ArenaScene extends Phaser.Scene {
     this.torso.setPosition(p.x, p.y).setDepth(p.y + 0.01);
     this.playKeepingFrame(this.legs, `p07-pernas/${p.moving && !p.dashing ? 'locomocao' : 'parado'}/d${pad2(p.legsDirection)}`);
     const shooting = now < this.shotPoseUntil && !settings.reduceFlashes;
-    const torsoKey = `p07-tronco/${shooting ? 'disparo' : 'idle'}/d${pad2(p.aimSector)}`;
+    const active = s.slots[p.activeWeaponSlot];
+    const torsoAtlas = TORSO_ATLAS[active?.id ?? 'W001'];
+    // disparo/f00 é o quadro da emissão (D-019); o recuo seguinte não arrasta o projétil.
+    const torsoKey = `${torsoAtlas}/${shooting ? 'disparo' : 'idle'}/d${pad2(p.aimSector)}`;
     if (shooting && this.torso.anims.currentAnim?.key !== torsoKey) this.torso.play(torsoKey);
     else this.playKeepingFrame(this.torso, torsoKey);
     let alpha = 1;
@@ -374,36 +440,98 @@ export class ArenaScene extends Phaser.Scene {
     }
     for (; i < this.projectileSprites.length; i++) this.projectileSprites[i]?.setVisible(false);
 
-    // Cápsulas: piscam nos últimos 5 s de vida.
-    i = 0;
-    for (const c of s.capsules) {
-      const img = this.capsuleSprites[i++];
-      if (!img) break;
-      const ending = c.lifetimeSeconds - c.ageSeconds < 5;
-      img
+    // Cápsulas: piscam nos últimos 5 s ativos (o tempo restante congela com a idade).
+    s.capsules.forEach((c, k) => {
+      const ending = c.remainingSeconds <= PICKUP_EXPIRY_WARNING_SECONDS;
+      this.capsuleSprites
+        .get(k)
         .setVisible(true)
         .setPosition(c.x, c.y)
         .setDepth(c.y - 1)
         .setAlpha(ending && !settings.reduceFlashes && blink(200) ? 0.4 : 1);
+    });
+    this.capsuleSprites.hideFrom(s.capsules.length);
+
+    // Corações: ampulheta nos últimos 5 s; reduzir flashes usa o quadro estático.
+    s.hearts.forEach((h, k) => {
+      const ending = h.remainingSeconds <= PICKUP_EXPIRY_WARNING_SECONDS;
+      const sprite = this.heartSprites.get(k).setVisible(true).setPosition(h.x, h.y).setDepth(h.y - 1);
+      if (ending && settings.reduceFlashes) {
+        sprite.anims.stop();
+        sprite.setFrame('loot/coracao/expirando/f00');
+      } else {
+        this.playKeepingFrame(sprite, ending ? 'loot/coracao/expirando' : 'loot/coracao/idle');
+      }
+    });
+    this.heartSprites.hideFrom(s.hearts.length);
+
+    // Armas no chão (estáticas) e caixas; o alvo de E ganha contorno.
+    s.groundWeapons.forEach((g, k) => {
+      this.groundWeaponSprites
+        .get(k)
+        .setVisible(true)
+        .setFrame(`loot/arma/${g.id.toLowerCase()}/idle/f00`)
+        .setPosition(g.x, g.y)
+        .setDepth(g.y - 1);
+    });
+    this.groundWeaponSprites.hideFrom(s.groundWeapons.length);
+    for (const c of s.crates) {
+      let sprite = this.crateSprites.get(c.instanceId);
+      if (!sprite) {
+        sprite = this.add.sprite(c.x, c.y, 'loot', c.opened ? 'loot/caixa/vazia/f00' : 'loot/caixa/fechada/f00').setOrigin(LOOT_ORIGIN.x, LOOT_ORIGIN.y);
+        this.crateSprites.set(c.instanceId, sprite);
+      }
+      sprite.setPosition(c.x, c.y).setDepth(c.y - 1);
+      // Vazia é pose terminal: depois de abrir, não reinicia.
+      if (c.opened && !sprite.anims.isPlaying) sprite.setFrame('loot/caixa/vazia/f00');
     }
-    for (; i < this.capsuleSprites.length; i++) this.capsuleSprites[i]?.setVisible(false);
+    this.renderInteraction(s);
 
     this.renderOverlay(s);
+  }
+
+  /** Contorno do alvo de E; tecla e anel só com o overlay mínimo (o HUD DOM desenha o rótulo e o anel). */
+  private renderInteraction(s: GameSnapshot): void {
+    const t = s.interaction.target;
+    if (!t) {
+      this.interactKey.setVisible(false);
+      this.holdRing.setVisible(false);
+      return;
+    }
+    this.fx.lineStyle(1, COLORS.ally, 0.9).strokeCircle(t.x, t.y - 8, 14);
+    if (!this.opts.fallbackOverlay) return;
+    const held = s.interaction.holdActive;
+    this.interactKey
+      .setVisible(true)
+      .setPosition(t.x, t.y - 34)
+      .setFrame(held ? 'interacao/tecla-e/pressionada' : 'interacao/tecla-e/normal');
+    const frame = Math.floor(Math.max(0, Math.min(1, s.interaction.holdProgress)) * HOLD_RING_STEPS);
+    this.holdRing.setVisible(held).setPosition(t.x, t.y - 34).setFrame(`interacao/progresso/f${pad2(frame)}`);
   }
 
   private renderOverlay(s: GameSnapshot): void {
     if (!this.overlay || !this.banner) return;
     const p = s.player;
-    const weapons = s.weapons
-      .map((w) => {
+    const weapons = s.slots
+      .map((w, slot) => {
+        if (!w) return ` [${slot + 1}] —`;
         const mark = w.active ? '>' : ' ';
         const reload = w.reload === 'reloading' ? ` R${Math.round(w.reloadProgress * 100)}%` : w.reload === 'waiting-cadence' ? ' R…' : '';
-        return `${mark}[${w.slot + 1}] ${WEAPON_SHORT_NAMES[w.id]} ${w.magazine}/${w.reserve}${reload}`;
+        return `${mark}[${slot + 1}] ${WEAPON_SHORT_NAMES[w.id]} ${w.magazine}/${w.reserve}${reload}`;
       })
       .join('  ');
+    const it = s.interaction;
+    let interact = '';
+    if (it.comparison) {
+      const g = s.groundWeapons.find((k) => k.instanceId === it.comparison?.instanceId);
+      interact = g ? `\nSegure E: trocar por ${WEAPON_SHORT_NAMES[g.id]} ${g.magazine}/${g.reserve} (${Math.round(it.holdProgress * 100)}%)` : '';
+    } else if (it.target) {
+      const g = it.target.kind === 'weapon' ? s.groundWeapons.find((k) => k.instanceId === it.target?.id) : null;
+      interact = g ? `\nE: pegar ${WEAPON_SHORT_NAMES[g.id]} ${g.magazine}/${g.reserve}` : '\nE: abrir caixa';
+    }
     const wave = s.wave;
     this.overlay.setText(
-      `VIDA ${Math.ceil(p.health)}/${p.maxHealth}  FRASCOS ${p.flasks}/${p.maxFlasks}${p.healing ? ' (curando)' : ''}  DASH ${p.dashCharges}/${p.dashMaxCharges}  ONDA ${Math.max(1, wave.currentWave)}/${wave.totalWaves} ${wave.phase}\n${weapons}`,
+      `VIDA ${Math.ceil(p.health)}/${p.maxHealth}  FRASCOS ${p.flasks}/${p.maxFlasks}${p.healing ? ' (curando)' : ''}  DASH ${p.dashCharges}/${p.dashMaxCharges}  ONDA ${Math.max(1, wave.currentWave)}/${wave.totalWaves} ${wave.phase}\n${weapons}${interact}`,
     );
     if (s.phase === 'dead') {
       this.banner.setText('P07 CAIU\nEnter para tentar novamente').setVisible(true);

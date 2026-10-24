@@ -1,0 +1,34 @@
+{
+  "id": "quina-mesa",
+  "ground": {
+    "pickupId": "ground-quina-mesa",
+    "x": 170,
+    "y": 90,
+    "id": "W002",
+    "instanceId": "quina-mesa",
+    "family": "revolver",
+    "element": "fisico",
+    "rarity": "comum",
+    "upgradeLevel": 0,
+    "affixes": [],
+    "nextActivationAt": 0,
+    "name": "Revólver do Porteiro",
+    "magazine": 6,
+    "magazineCapacity": 6,
+    "reserve": 18,
+    "reserveCapacity": 72,
+    "cooldownRemaining": 0,
+    "reloadSeconds": 1.5
+  },
+  "blockedPositionValid": true,
+  "freePositionValid": true,
+  "blocked": null,
+  "free": {
+    "kind": "weapon",
+    "id": "quina-mesa",
+    "pickupId": "ground-quina-mesa",
+    "x": 170,
+    "y": 90,
+    "distance": 20.39607805437114
+  }
+}

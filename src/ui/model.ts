@@ -81,8 +81,9 @@ export function hasAnyAmmo(w: HudWeapon): boolean {
 
 /** Estados persistentes de um cartão (§4.3). Transitórios (cancelada, VAZIO, +1) ficam no HUD. */
 export function weaponCardStates(snap: HudSnapshot, slot: number): string[] {
-  const w = snap.weapons[slot];
-  if (!w) return [];
+  // v2: slots[] tem os três espaços (null = vazio); v1 só tinha weapons[].
+  const w = Array.isArray(snap.slots) ? snap.slots[slot] : snap.weapons[slot];
+  if (!w) return w === null ? ['empty-slot'] : [];
   const active = snap.activeSlot === slot;
   const states = [active ? 'active' : 'inactive'];
   if (isLowAmmo(w)) states.push('low');
@@ -170,11 +171,13 @@ export function pillRect(anchor: PillAnchor, feet: Vec2, width: number): Rect {
   return { x: cx - width / 2, y: cy - h / 2, w: width, h };
 }
 
-export function pillAnchorValid(r: Rect, aim: Vec2): boolean {
+/** `obstacles`: retângulos extras a evitar (Etapa 2: rótulo do alvo e painel de comparação, posicionados antes). */
+export function pillAnchorValid(r: Rect, aim: Vec2, obstacles: readonly Rect[] = []): boolean {
   if (r.x < 0 || r.y < 0 || r.x + r.w > LOGICAL_WIDTH || r.y + r.h > LOGICAL_HEIGHT) return false;
   const padded = inflate(r, PILL_MARGIN);
   if (rectsIntersect(padded, aimSafeRect(aim))) return false;
   for (const p of Object.values(PANEL_RECTS)) if (rectsIntersect(padded, p)) return false;
+  for (const o of obstacles) if (rectsIntersect(padded, o)) return false;
   return true;
 }
 
@@ -184,14 +187,15 @@ export function choosePillAnchor(
   width: number,
   aim: Vec2,
   current: PillAnchor | null,
+  obstacles: readonly Rect[] = [],
 ): { anchor: PillAnchor; rect: Rect } | null {
   if (current) {
     const rect = pillRect(current, feet, width);
-    if (pillAnchorValid(rect, aim)) return { anchor: current, rect };
+    if (pillAnchorValid(rect, aim, obstacles)) return { anchor: current, rect };
   }
   for (const anchor of PILL_ANCHORS) {
     const rect = pillRect(anchor, feet, width);
-    if (pillAnchorValid(rect, aim)) return { anchor, rect };
+    if (pillAnchorValid(rect, aim, obstacles)) return { anchor, rect };
   }
   return null;
 }
@@ -289,7 +293,8 @@ export interface DeathSummary {
   weapons: string;
 }
 
-export function deathSummary(e: PlayerDiedEvent, weapons: HudWeapon[], waveCount: number): DeathSummary {
+/** `weapons`: os espaços na ordem (slots[] da v2, com null para vazio, que aparece como `[n] —`). */
+export function deathSummary(e: PlayerDiedEvent, weapons: ReadonlyArray<HudWeapon | null>, waveCount: number): DeathSummary {
   const cause = e.cause
     ? `${e.cause.attackName} — ${e.cause.enemyName} (${Math.round(e.cause.amount)})`
     : 'Desconhecida';
@@ -304,7 +309,7 @@ export function deathSummary(e: PlayerDiedEvent, weapons: HudWeapon[], waveCount
     kills: `${e.kills}/${e.totalEnemies}`,
     time: formatClock(e.activeSeconds),
     seed: String(e.seed),
-    weapons: weapons.map((w) => `${w.shortName} ${w.magazine}/${w.reserve}`).join(' · '),
+    weapons: weapons.map((w, i) => (w ? `${w.shortName} ${w.magazine}/${w.reserve}` : `[${i + 1}] —`)).join(' · '),
   };
 }
 

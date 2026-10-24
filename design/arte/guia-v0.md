@@ -2,6 +2,8 @@
 
 Status: **recursos provisórios da Etapa 1**, para validar composição e integração. Não representam aprovação de arte final. Fonte de requisitos: concepção v0.1, `direcao/01_arte_e_animacao.md`, identidade de P07, aparência de E001 e fichas W001–W003; escopo atribuído em `equipe/tarefas/etapa1.md`.
 
+Complemento da Etapa 2: [guia de sobrevivência](guia-etapa2.md), com W002/W003 empunhadas, recolhíveis, suprimento, cura e interação; [medidas para D-014](medidas-d014.md). Os assets e o contrato da Etapa 1 descritos abaixo permanecem preservados.
+
 ## Direção e leitura
 
 Pixel art industrial fantástica, chão visto de cima, fachadas e corpos em perspectiva superior inclinada. Trabalhar em pixels lógicos, sem suavização, usando escala inteira e `pixelArt: true`. Referência de tela: 640×360. Cada tile ocupa 32×32 unidades; não deduzir colisão pelo retângulo do desenho.

@@ -8,7 +8,8 @@ import { ArenaScene } from './phaser/ArenaScene';
 export type { GameHandle, StartGameOptions } from '../shared/contract';
 
 export function startGame(parent: string | HTMLElement, options: StartGameOptions = {}): GameHandle {
-  const cfg = loadConfig();
+  // Jogo: Etapa 2 (sobrevivência) por padrão; stage 1 / loadout 'lab' são fixtures explícitas.
+  const cfg = loadConfig({ stage: options.stage ?? 2, labLoadout: options.loadout === 'lab' });
   const ctrl = new GameController(cfg, options.seed ?? cfg.seed);
   const scene = new ArenaScene(ctrl, {
     fallbackOverlay: options.fallbackOverlay ?? true,

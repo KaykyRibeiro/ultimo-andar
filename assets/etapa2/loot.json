@@ -1,0 +1,855 @@
+{
+  "frames": {
+    "loot/arma/w001/idle/f00": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w001/idle/f01": {
+      "frame": {
+        "x": 40,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w001/idle/f02": {
+      "frame": {
+        "x": 80,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w001/idle/f03": {
+      "frame": {
+        "x": 120,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w002/idle/f00": {
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w002/idle/f01": {
+      "frame": {
+        "x": 200,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w002/idle/f02": {
+      "frame": {
+        "x": 240,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w002/idle/f03": {
+      "frame": {
+        "x": 0,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w003/idle/f00": {
+      "frame": {
+        "x": 40,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w003/idle/f01": {
+      "frame": {
+        "x": 80,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w003/idle/f02": {
+      "frame": {
+        "x": 120,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/arma/w003/idle/f03": {
+      "frame": {
+        "x": 160,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/fechada/f00": {
+      "frame": {
+        "x": 200,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/abrindo/f00": {
+      "frame": {
+        "x": 240,
+        "y": 40,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/abrindo/f01": {
+      "frame": {
+        "x": 0,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/abrindo/f02": {
+      "frame": {
+        "x": 40,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/abrindo/f03": {
+      "frame": {
+        "x": 80,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/abrindo/f04": {
+      "frame": {
+        "x": 120,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/abrindo/f05": {
+      "frame": {
+        "x": 160,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/caixa/vazia/f00": {
+      "frame": {
+        "x": 200,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/idle/f00": {
+      "frame": {
+        "x": 240,
+        "y": 80,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/idle/f01": {
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/idle/f02": {
+      "frame": {
+        "x": 40,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/idle/f03": {
+      "frame": {
+        "x": 80,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/expirando/f00": {
+      "frame": {
+        "x": 120,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/expirando/f01": {
+      "frame": {
+        "x": 160,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/expirando/f02": {
+      "frame": {
+        "x": 200,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    },
+    "loot/coracao/expirando/f03": {
+      "frame": {
+        "x": 240,
+        "y": 120,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 20,
+          "y": 32
+        }
+      }
+    }
+  },
+  "meta": {
+    "app": "Ultimo Andar / gerador autoral etapa2",
+    "version": "1.0",
+    "image": "loot.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 280,
+      "h": 160
+    },
+    "scale": "1"
+  }
+}

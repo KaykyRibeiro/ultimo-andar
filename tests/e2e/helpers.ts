@@ -5,12 +5,18 @@ declare const window: {
   __ULTIMO_ANDAR__?: UltimoAndarQaHook;
 };
 
-export async function setupGame(page: Page, options: { manualStepping?: boolean; disableWaves?: boolean } = {}) {
+export async function setupGame(page: Page, options: { manualStepping?: boolean; disableWaves?: boolean; stage?: 1 | 2; loadout?: 'normal' | 'lab' } = {}) {
   await page.goto('/?autopause=0');
   await page.waitForFunction(() => !!window.__ULTIMO_ANDAR__);
   // O gancho é instalado antes de a cena Phaser terminar o create(); só depois de passos em tempo real os
   // ouvintes de teclado existem. Sem esta espera, teclas reais se perdiam sob carga paralela (T07).
   await page.waitForFunction(() => window.__ULTIMO_ANDAR__!.getState().tick > 2 && !!(globalThis as any).document.querySelector('canvas'));
+
+  // As specs herdadas verificam a mira nos pés e três armas da Etapa 1.
+  // Etapa 2 precisa ser pedida explicitamente, com seu início normal por padrão.
+  await page.evaluate(({ stage, loadout }) => {
+    window.__ULTIMO_ANDAR__!.commands.restart(707001, { stage, loadout });
+  }, { stage: options.stage ?? 1, loadout: options.loadout ?? (options.stage === 2 ? 'normal' : 'lab') });
 
   if (options.manualStepping) {
     await page.evaluate(() => {

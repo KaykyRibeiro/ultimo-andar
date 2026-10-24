@@ -8,11 +8,12 @@ import type {
   HudSnapshot,
   QaAction,
   QaInput,
+  RestartOptions,
   UltimoAndarQaHook,
   Vec2,
 } from '../shared/contract';
 import { CONTRACT_VERSION } from '../shared/contract';
-import type { GameConfig } from './config';
+import { loadConfig, type GameConfig } from './config';
 import { Simulation } from './core/simulation';
 import { buildHudSnapshot, DEFAULT_SETTINGS } from './hud';
 
@@ -25,6 +26,8 @@ export interface DeviceInput {
   aimWorld: Vec2;
   pointerScreen: Vec2 | null;
   fire: boolean;
+  /** E segurado (nível); a borda chega em actions como 'interact'. Omitido = solto. */
+  interact?: boolean;
   actions: QaAction[];
 }
 
@@ -34,11 +37,16 @@ export class GameController {
   inputEnabled = true;
   manualStepping = false;
   private qaInput: QaInput | null = null;
+  /** Nível de E imposto pelo QA (null = dispositivo). */
+  private qaInteract: boolean | null = null;
   private pointerScreen: Vec2 | null = null;
   private accumulator = 0;
   private readonly hudListeners = new Set<(s: HudSnapshot) => void>();
 
-  constructor(readonly cfg: GameConfig, seed: number = cfg.seed) {
+  constructor(
+    public cfg: GameConfig,
+    seed: number = cfg.seed,
+  ) {
     this.sim = new Simulation(cfg, seed);
   }
 
@@ -63,6 +71,7 @@ export class GameController {
 
   private applyInput(device: DeviceInput): void {
     const input = this.sim.input;
+    input.interact = this.qaInteract ?? (this.qaInput === null && this.inputEnabled && device.interact === true);
     if (this.qaInput) {
       input.moveX = this.qaInput.move.x;
       input.moveY = this.qaInput.move.y;
@@ -101,14 +110,30 @@ export class GameController {
     return () => this.hudListeners.delete(listener);
   }
 
-  restart(seed?: number): void {
+  /** Reinício completo. options troca etapa/loadout antes da nova tentativa (nunca no meio dela). */
+  restart(seed?: number, options?: RestartOptions): void {
     this.accumulator = 0;
+    if (options && (options.stage !== undefined || options.loadout !== undefined)) {
+      const stage = options.stage ?? this.cfg.stage;
+      const lab = options.loadout !== undefined ? options.loadout === 'lab' : this.cfg.survival.labLoadout;
+      this.cfg = loadConfig({ stage, labLoadout: lab });
+      this.sim.reconfigure(this.cfg);
+    }
     this.sim.reset(seed ?? this.sim.seed);
+  }
+
+  setInteractHeld(held: boolean): void {
+    const was = this.sim.input.interact;
+    this.qaInteract = held;
+    this.sim.input.interact = held;
+    // Como a tecla real: descer gera a borda de pressão.
+    if (held && !was) this.sim.queueAction('interact');
   }
 
   setQaInput(partial: Partial<QaInput> | null): void {
     if (partial === null) {
       this.qaInput = null;
+      this.qaInteract = null;
       return;
     }
     const base: QaInput = this.qaInput ?? {
@@ -121,7 +146,7 @@ export class GameController {
       aim: partial.aim ? { ...partial.aim } : base.aim,
       fire: partial.fire ?? base.fire,
     };
-    this.applyInput({ moveX: 0, moveY: 0, aimWorld: this.qaInput.aim, pointerScreen: null, fire: false, actions: [] });
+    this.applyInput({ moveX: 0, moveY: 0, aimWorld: this.qaInput.aim, pointerScreen: null, fire: false, interact: false, actions: [] });
   }
 
   step(count: number, force: boolean): GameSnapshot {
@@ -140,7 +165,7 @@ export class GameController {
       pause: () => this.sim.setPaused(true),
       resume: () => this.sim.setPaused(false),
       isPaused: () => this.sim.paused,
-      restart: (seed) => this.restart(seed),
+      restart: (seed, options) => this.restart(seed, options),
       setSetting: <K extends HudSettingKey>(key: K, value: HudSettings[K]) => {
         this.settings = { ...this.settings, [key]: value };
       },
@@ -165,8 +190,8 @@ export class GameController {
       getHudState: () => this.hudSnapshot(),
       getEvents: (since = 0) => sim.eventsSince(since),
       commands: {
-        restart: (seed) => {
-          ctrl.restart(seed);
+        restart: (seed, options) => {
+          ctrl.restart(seed, options);
           return sim.snapshot();
         },
         pause: () => sim.setPaused(true),
@@ -197,6 +222,13 @@ export class GameController {
         killEnemy: (id) => sim.killTestEnemy(id),
         clearEnemies: () => sim.clearEnemies(),
         spawnCapsule: (x, y) => sim.spawnTestCapsule(x, y),
+        spawnWeapon: (x, y, options) => sim.spawnTestWeapon(x, y, options),
+        spawnCrate: (x, y, options) => sim.spawnTestCrate(x, y, options),
+        spawnHeart: (x, y) => sim.spawnTestHeart(x, y),
+        interact: () => sim.queueAction('interact'),
+        setInteractHeld: (held) => ctrl.setInteractHeld(held),
+        advanceTime: (seconds, force = false) => ctrl.step(Math.max(0, Math.ceil(seconds * sim.cfg.stepHz - 1e-9)), force),
+        setNextHeartRolls: (values) => sim.setNextHeartRolls(values),
       },
     };
   }

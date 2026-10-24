@@ -1,0 +1,337 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Giga Brain\\jogo-infinito\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/reverification-t13b.spec.ts",
+      "tests/e2e/survival-ui-t13.spec.ts",
+      "--grep",
+      "T13b|U37/U39|U31/U32",
+      "--workers=2",
+      "--reporter=list,html,json",
+      "--output=qa/test-results-t13b-dirigida"
+    ],
+    "configFile": "D:\\Giga Brain\\jogo-infinito\\playwright.config.ts",
+    "rootDir": "D:/Giga Brain/jogo-infinito/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Giga Brain/jogo-infinito/qa/test-results-t13b-dirigida",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Giga Brain/jogo-infinito/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Giga Brain\\jogo-infinito\\qa\\test-results-t13b-dirigida",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium",
+        "testDir": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e",
+        "snapshotDir": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "html"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 2,
+    "webServer": {
+      "command": "npm run build && npm run preview",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "reverification-t13b.spec.ts",
+      "file": "reverification-t13b.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "T13b — relógios inteiros após T11b",
+          "file": "reverification-t13b.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "U39: passo 1500 tem cinco segundos exatos e cinco pontos; pausa congela; depois quatro",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1269,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"capsuleAge\": 25,\u001b[22m\n\u001b[32m-   \"capsuleDots\": \"5\",\u001b[39m\n\u001b[31m+   \"capsuleDots\": null,\u001b[39m\n\u001b[2m    \"capsuleRemaining\": 5,\u001b[22m\n\u001b[2m    \"heartAge\": 15,\u001b[22m\n\u001b[32m-   \"heartDots\": \"5\",\u001b[39m\n\u001b[31m+   \"heartDots\": null,\u001b[39m\n\u001b[2m    \"heartRemaining\": 5,\u001b[22m\n\u001b[2m    \"tick\": 1501,\u001b[22m\n\u001b[2m  }\u001b[22m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"capsuleAge\": 25,\u001b[22m\n\u001b[32m-   \"capsuleDots\": \"5\",\u001b[39m\n\u001b[31m+   \"capsuleDots\": null,\u001b[39m\n\u001b[2m    \"capsuleRemaining\": 5,\u001b[22m\n\u001b[2m    \"heartAge\": 15,\u001b[22m\n\u001b[32m-   \"heartDots\": \"5\",\u001b[39m\n\u001b[31m+   \"heartDots\": null,\u001b[39m\n\u001b[2m    \"heartRemaining\": 5,\u001b[22m\n\u001b[2m    \"tick\": 1501,\u001b[22m\n\u001b[2m  }\u001b[22m\n    at D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\reverification-t13b.spec.ts:47:22",
+                        "location": {
+                          "file": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\reverification-t13b.spec.ts",
+                          "column": 22,
+                          "line": 47
+                        },
+                        "snippet": "  45 |     expect(r.exact).toMatchObject({ capsuleAge: 25, heartAge: 15, capsuleRemaining: 5, heartRemaining: 5, capsuleDots: '5', heartDots: '5' });\n  46 |     expect(r.exact.tick - r.before.tick).toBe(1);\n> 47 |     expect(r.paused).toEqual(r.exact);\n     |                      ^\n  48 |     expect(r.four).toMatchObject({ capsuleRemaining: 4, heartRemaining: 4, capsuleDots: '4', heartDots: '4' });\n  49 |     await info.attach('limiar-u39-t13b.json', { body: JSON.stringify(r, null, 2), contentType: 'application/json' });\n  50 |   });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\reverification-t13b.spec.ts",
+                            "column": 22,
+                            "line": 47
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"capsuleAge\": 25,\u001b[22m\n\u001b[32m-   \"capsuleDots\": \"5\",\u001b[39m\n\u001b[31m+   \"capsuleDots\": null,\u001b[39m\n\u001b[2m    \"capsuleRemaining\": 5,\u001b[22m\n\u001b[2m    \"heartAge\": 15,\u001b[22m\n\u001b[32m-   \"heartDots\": \"5\",\u001b[39m\n\u001b[31m+   \"heartDots\": null,\u001b[39m\n\u001b[2m    \"heartRemaining\": 5,\u001b[22m\n\u001b[2m    \"tick\": 1501,\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  45 |     expect(r.exact).toMatchObject({ capsuleAge: 25, heartAge: 15, capsuleRemaining: 5, heartRemaining: 5, capsuleDots: '5', heartDots: '5' });\n  46 |     expect(r.exact.tick - r.before.tick).toBe(1);\n> 47 |     expect(r.paused).toEqual(r.exact);\n     |                      ^\n  48 |     expect(r.four).toMatchObject({ capsuleRemaining: 4, heartRemaining: 4, capsuleDots: '4', heartDots: '4' });\n  49 |     await info.attach('limiar-u39-t13b.json', { body: JSON.stringify(r, null, 2), contentType: 'application/json' });\n  50 |   });\n    at D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\reverification-t13b.spec.ts:47:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-24T05:37:27.674Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\Giga Brain\\jogo-infinito\\qa\\test-results-t13b-dirigida\\reverification-t13b-T13b-—-a79c3-pausa-congela-depois-quatro-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\Giga Brain\\jogo-infinito\\qa\\test-results-t13b-dirigida\\reverification-t13b-T13b-—-a79c3-pausa-congela-depois-quatro-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\Giga Brain\\jogo-infinito\\tests\\e2e\\reverification-t13b.spec.ts",
+                        "column": 22,
+                        "line": 47
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b667c8ee4ce8f256ead6-a7057fcb7c3445158890",
+              "file": "reverification-t13b.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "anel de E: todos os limiares k/30, f00–f15 e uma confirmação só no passo 30",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2037,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-24T05:37:27.695Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "31-limiares-e-t13b.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJyb3dzIjogWwogICAgewogICAgICAiayI6IDAsCiAgICAgICJwcm9ncmVzcyI6IDAsCiAgICAgICJmcmFtZSI6ICJmMDAiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjAwMCIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAxLAogICAgICAicHJvZ3Jlc3MiOiAwLjAzMzMzMzMzMzMzMzMzMzMzLAogICAgICAiZnJhbWUiOiAiZjAwIiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC4wMzMiLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMiwKICAgICAgInByb2dyZXNzIjogMC4wNjY2NjY2NjY2NjY2NjY2NywKICAgICAgImZyYW1lIjogImYwMSIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuMDY3IiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDMsCiAgICAgICJwcm9ncmVzcyI6IDAuMSwKICAgICAgImZyYW1lIjogImYwMSIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuMTAwIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDQsCiAgICAgICJwcm9ncmVzcyI6IDAuMTMzMzMzMzMzMzMzMzMzMzMsCiAgICAgICJmcmFtZSI6ICJmMDIiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjEzMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiA1LAogICAgICAicHJvZ3Jlc3MiOiAwLjE2NjY2NjY2NjY2NjY2NjY2LAogICAgICAiZnJhbWUiOiAiZjAyIiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC4xNjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogNiwKICAgICAgInByb2dyZXNzIjogMC4yLAogICAgICAiZnJhbWUiOiAiZjAzIiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC4yMDAiLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogNywKICAgICAgInByb2dyZXNzIjogMC4yMzMzMzMzMzMzMzMzMzMzNCwKICAgICAgImZyYW1lIjogImYwMyIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuMjMzIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDgsCiAgICAgICJwcm9ncmVzcyI6IDAuMjY2NjY2NjY2NjY2NjY2NjYsCiAgICAgICJmcmFtZSI6ICJmMDQiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjI2NyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiA5LAogICAgICAicHJvZ3Jlc3MiOiAwLjMsCiAgICAgICJmcmFtZSI6ICJmMDQiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjMwMCIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAxMCwKICAgICAgInByb2dyZXNzIjogMC4zMzMzMzMzMzMzMzMzMzMzLAogICAgICAiZnJhbWUiOiAiZjA1IiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC4zMzMiLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMTEsCiAgICAgICJwcm9ncmVzcyI6IDAuMzY2NjY2NjY2NjY2NjY2NjQsCiAgICAgICJmcmFtZSI6ICJmMDUiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjM2NyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAxMiwKICAgICAgInByb2dyZXNzIjogMC40LAogICAgICAiZnJhbWUiOiAiZjA2IiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC40MDAiLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMTMsCiAgICAgICJwcm9ncmVzcyI6IDAuNDMzMzMzMzMzMzMzMzMzMzUsCiAgICAgICJmcmFtZSI6ICJmMDYiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjQzMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAxNCwKICAgICAgInByb2dyZXNzIjogMC40NjY2NjY2NjY2NjY2NjY3LAogICAgICAiZnJhbWUiOiAiZjA3IiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC40NjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMTUsCiAgICAgICJwcm9ncmVzcyI6IDAuNSwKICAgICAgImZyYW1lIjogImYwNyIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuNTAwIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDE2LAogICAgICAicHJvZ3Jlc3MiOiAwLjUzMzMzMzMzMzMzMzMzMzMsCiAgICAgICJmcmFtZSI6ICJmMDgiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjUzMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAxNywKICAgICAgInByb2dyZXNzIjogMC41NjY2NjY2NjY2NjY2NjY3LAogICAgICAiZnJhbWUiOiAiZjA4IiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC41NjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMTgsCiAgICAgICJwcm9ncmVzcyI6IDAuNiwKICAgICAgImZyYW1lIjogImYwOSIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuNjAwIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDE5LAogICAgICAicHJvZ3Jlc3MiOiAwLjYzMzMzMzMzMzMzMzMzMzMsCiAgICAgICJmcmFtZSI6ICJmMDkiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjYzMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAyMCwKICAgICAgInByb2dyZXNzIjogMC42NjY2NjY2NjY2NjY2NjY2LAogICAgICAiZnJhbWUiOiAiZjEwIiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC42NjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMjEsCiAgICAgICJwcm9ncmVzcyI6IDAuNywKICAgICAgImZyYW1lIjogImYxMCIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuNzAwIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDIyLAogICAgICAicHJvZ3Jlc3MiOiAwLjczMzMzMzMzMzMzMzMzMzMsCiAgICAgICJmcmFtZSI6ICJmMTEiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjczMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAyMywKICAgICAgInByb2dyZXNzIjogMC43NjY2NjY2NjY2NjY2NjY3LAogICAgICAiZnJhbWUiOiAiZjExIiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC43NjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMjQsCiAgICAgICJwcm9ncmVzcyI6IDAuOCwKICAgICAgImZyYW1lIjogImYxMiIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuODAwIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDI1LAogICAgICAicHJvZ3Jlc3MiOiAwLjgzMzMzMzMzMzMzMzMzMzQsCiAgICAgICJmcmFtZSI6ICJmMTIiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjgzMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAyNiwKICAgICAgInByb2dyZXNzIjogMC44NjY2NjY2NjY2NjY2NjY3LAogICAgICAiZnJhbWUiOiAiZjEzIiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC44NjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMjcsCiAgICAgICJwcm9ncmVzcyI6IDAuOSwKICAgICAgImZyYW1lIjogImYxMyIsCiAgICAgICJ1aVByb2dyZXNzIjogIjAuOTAwIiwKICAgICAgInNlbGVjdGVkSW5zdGFuY2UiOiAibGFiLXcwMDEiLAogICAgICAicmVwbGFjZWQiOiAwCiAgICB9LAogICAgewogICAgICAiayI6IDI4LAogICAgICAicHJvZ3Jlc3MiOiAwLjkzMzMzMzMzMzMzMzMzMzMsCiAgICAgICJmcmFtZSI6ICJmMTQiLAogICAgICAidWlQcm9ncmVzcyI6ICIwLjkzMyIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImxhYi13MDAxIiwKICAgICAgInJlcGxhY2VkIjogMAogICAgfSwKICAgIHsKICAgICAgImsiOiAyOSwKICAgICAgInByb2dyZXNzIjogMC45NjY2NjY2NjY2NjY2NjY3LAogICAgICAiZnJhbWUiOiAiZjE0IiwKICAgICAgInVpUHJvZ3Jlc3MiOiAiMC45NjciLAogICAgICAic2VsZWN0ZWRJbnN0YW5jZSI6ICJsYWItdzAwMSIsCiAgICAgICJyZXBsYWNlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJrIjogMzAsCiAgICAgICJwcm9ncmVzcyI6IDAsCiAgICAgICJmcmFtZSI6ICJmMTUiLAogICAgICAidWlQcm9ncmVzcyI6ICIxLjAwMCIsCiAgICAgICJzZWxlY3RlZEluc3RhbmNlIjogImFyZW5hLXcwMDIiLAogICAgICAicmVwbGFjZWQiOiAxCiAgICB9CiAgXSwKICAicmVwbGFjZWRBZnRlckhvbGRpbmciOiAxCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b667c8ee4ce8f256ead6-b06c1ef75b266fe5fde1",
+              "file": "reverification-t13b.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "survival-ui-t13.spec.ts",
+      "file": "survival-ui-t13.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "T13 — HUD da sobrevivência U21–U41",
+          "file": "survival-ui-t13.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "U31/U32: anel acompanha 18/30 passos, soltar zera, confirmação não repete",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 876,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-24T05:37:30.320Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "430a8a55660f60285b6b-96330dfc47520bc3d06a",
+              "file": "survival-ui-t13.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "U37/U39: teclas sugeridas, marcadores 5→4 pontos e pausa congela",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 785,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-24T05:37:29.908Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "430a8a55660f60285b6b-1e0b1cbec42157bfee83",
+              "file": "survival-ui-t13.spec.ts",
+              "line": 223,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-24T05:37:27.076Z",
+    "duration": 4370.6140000000005,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

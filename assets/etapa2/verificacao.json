@@ -1,0 +1,101 @@
+{
+  "command": "node tools/art/verificar-etapa2.mjs",
+  "status": "passed",
+  "checks": {
+    "stage2Frames": 367,
+    "stage2Animations": 70,
+    "measuredPoses": 480,
+    "deterministicRegeneration": true,
+    "noClippedDrawingPixels": true,
+    "preservedStage1Files": 14,
+    "unchangedStage1PixelsAndAnchors": 160,
+    "unchangedTorsoFrameNames": true,
+    "validPivots": true,
+    "validAnchors": true,
+    "screenBarrelAngles": true,
+    "monotonicProgress": true,
+    "heartExpiryBlink": true,
+    "distinctCrateStates": true
+  },
+  "phaser": {
+    "phaser": "3.90.0",
+    "renderer": "CANVAS",
+    "atlases": 9,
+    "frames": 865,
+    "animations": 174
+  },
+  "browserErrors": [],
+  "files": [
+    {
+      "file": "p07-tronco-w002.png",
+      "bytes": 115255,
+      "sha256": "f69408682c5c8789c54e4d7e35f329b2c7dfc2952b0fd294d84dac664cdf56a9"
+    },
+    {
+      "file": "p07-tronco-w002.json",
+      "bytes": 142527,
+      "sha256": "f90d7b239617e3f64b6db5ad166535efb5afc08e1816b30a2cb1e1f554850cf1"
+    },
+    {
+      "file": "p07-tronco-w003.png",
+      "bytes": 118511,
+      "sha256": "74a53292767569077aadfc7b80c10afe65c5c31f13cf45ba83814835b9912c96"
+    },
+    {
+      "file": "p07-tronco-w003.json",
+      "bytes": 142519,
+      "sha256": "2f862cbe183735ed40efa1394a14efc2cf64189cd2eba950cabc1ceabe0defac"
+    },
+    {
+      "file": "loot.png",
+      "bytes": 14453,
+      "sha256": "06483051b94bc4ee3c73eb5a04f3a209db8acf9d4b214e39e0f9bcc2d831ca2a"
+    },
+    {
+      "file": "loot.json",
+      "bytes": 14518,
+      "sha256": "0268d8fa3a3eec0031a00c7baee932707f10f1071b7ee3b8b3ce55865d308860"
+    },
+    {
+      "file": "interacao.png",
+      "bytes": 8394,
+      "sha256": "58747a097b1275607dea714e3316c699031efbab3cdedf8260724b5cfee7b31a"
+    },
+    {
+      "file": "interacao.json",
+      "bytes": 11002,
+      "sha256": "2124a8369a86af5110bc6dece224ee29f4dbabad62fcd886fbac4a0eb297bcf0"
+    },
+    {
+      "file": "manifesto.json",
+      "bytes": 28096,
+      "sha256": "52902e3fc69f97a8e298deed8baf90c7237ba32b14a00133028cdabdcaa5b9df"
+    },
+    {
+      "file": "medidas-canos.json",
+      "bytes": 343395,
+      "sha256": "64674ef5305eaf65b20b6f64c928854583648147709a10442ed3796a06954926"
+    },
+    {
+      "file": "contato.png",
+      "bytes": 66636,
+      "sha256": "d4c205047c8d285021c7a8c4cb6e67b6547607041e3777fb4dc5fbe71a470145"
+    }
+  ],
+  "stage1Hashes": {
+    "contato.png": "1530e62c9d1752cf786eb138140c721ab2a8d241ae316e6415bd0739d733738b",
+    "e001.json": "a7dbb896e0316e74e302998d6612f0e27c32858e7afa0cf79d3a4d31b39df82d",
+    "e001.png": "2141582bded166502d8efcdec0866aa9f1a8c8deebc3855ad3c52ef9617bfc8b",
+    "manifesto.json": "89317a857dc01a963c398f5f860c0eda0435674f0da83829588499b6dd249391",
+    "objetos.json": "76e5b8ffadf5b8633000288510c0ef723bb247527565339f32d5ea423b9ab7d6",
+    "objetos.png": "ec78178e142fe9230721913e3b80e50a8f62c91f723548f3c7d514dd2ebb87c5",
+    "p07-pernas.json": "156b0269ffa2fe5a465ce2aa7c38b7c757668b75223b8cb9128d0535aeba73b6",
+    "p07-pernas.png": "a9ea90e29a25d5e2626647ef20f460a32a749a7d3c23b9bc6d2f385d0ada0307",
+    "p07-tronco.json": "8b5b3bed5f09679e0375a9ab61a6137246ac1bdb6fec096cdc8253130160bb7d",
+    "p07-tronco.png": "5955d50266315a1c9869632db7d0691e3b44dfb0c54abcd4493bffc176dda0b8",
+    "phaser-verificacao.png": "4ab8c685203524470039db63f8070a9e188bec738e041aad9da78adb8653105f",
+    "tiles.json": "6a41277c657469471d29c58e17b841c60a9f222fab1ff32298f59e46032a01a2",
+    "tiles.png": "7911b7ebb9cac3fef990d1bd269b3eb407d01d9ebf67e56d9d2ccdb305701f2e",
+    "verificacao.json": "b12b6f839b4b0ff4fea70a7de0edbe970a3fb1dc6a1bfe3feceaa9fe2bd204bf"
+  }
+}

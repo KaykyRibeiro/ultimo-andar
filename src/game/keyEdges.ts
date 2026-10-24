@@ -17,6 +17,7 @@ export const KEY_ACTIONS: Readonly<Record<string, QaAction>> = {
   Numpad1: 'weapon-1',
   Numpad2: 'weapon-2',
   Numpad3: 'weapon-3',
+  KeyE: 'interact',
 };
 
 export interface KeyDownLike {

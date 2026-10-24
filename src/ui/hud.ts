@@ -1,7 +1,9 @@
-// HUD de combate em DOM (design/ui/etapa1-hud.md §4). Lê o retrato a cada quadro e usa eventos só para feedback curto.
-// Posições em unidades lógicas via --u; cada elemento expõe data-hud e data-* para o QA (§9.4).
-import type { GameEvent, HudSnapshot } from '../shared/contract';
+// HUD de combate em DOM (design/ui/etapa1-hud.md §4 e etapa2-inventario.md §4). Lê o retrato a cada quadro e usa
+// eventos só para feedback curto. Posições em unidades lógicas via --u; cada elemento expõe data-hud e data-* para o QA.
+import type { GameEvent, HudSnapshot, Rect } from '../shared/contract';
 import { el, setAttr, setStyle, setText, toggleClass, u } from './dom';
+import { elementView, rarityLabel, reserveFullText, slotWeapon } from './inventory';
+import { SurvivalView, type SurvivalOptions } from './survival';
 import {
   alertText,
   AMMO_ALERT_TEXT,
@@ -39,12 +41,21 @@ const MS = {
   healInterrupted: 300,
   reloadFlash: 80,
   panelHold: 300,
+  // Etapa 2 (etapa2-inventario.md §4)
+  emptySlotBorder: 300,
+  emptySlotText: 800,
+  newTag: 1500,
+  dropText: 1500,
+  heartStripes: 600,
+  heartPlus: 800,
 };
 
 interface WeaponCard {
   root: HTMLElement;
   key: HTMLElement;
+  icon: HTMLElement;
   name: HTMLElement;
+  rarity: HTMLElement;
   magazine: HTMLElement;
   reserve: HTMLElement;
   glyph: HTMLElement;
@@ -55,9 +66,12 @@ interface WeaponCard {
   plusUntil: number;
   flashUntil: number;
   lastMagazine: number;
+  newUntil: number;
+  emptyRejectUntil: number;
+  emptyTextUntil: number;
 }
 
-export interface HudOptions {
+export interface HudOptions extends SurvivalOptions {
   /** Vida recuperada por frasco, para a faixa de prévia da cura (src/data/etapa1.json). */
   healthPerFlask: number;
 }
@@ -70,7 +84,10 @@ export class HudView {
   private readonly healthFill: HTMLElement;
   private readonly healthTrail: HTMLElement;
   private readonly healthPreview: HTMLElement;
+  private readonly healthHeal: HTMLElement;
   private readonly healthText: HTMLElement;
+  private readonly healthPlus: HTMLElement;
+  private readonly survival: SurvivalView;
   private readonly flaskBox: HTMLElement;
   private readonly flaskIconsHost: HTMLElement;
   private readonly flaskIcons: HTMLElement[] = [];
@@ -104,6 +121,10 @@ export class HudView {
   private reserveFullUntil = 0;
   private reserveFullShownAt = -Infinity;
   private escHintHidden = false;
+  private heartHealUntil = 0;
+  private heartPlusUntil = 0;
+  private heartHealFrom = 0;
+  private heartHealTo = 0;
   private last: HudSnapshot | null = null;
 
   constructor(private readonly opts: HudOptions) {
@@ -113,12 +134,15 @@ export class HudView {
     this.healthTrail = el('div', { class: 'bar-trail' });
     this.healthFill = el('div', { class: 'bar-fill' });
     this.healthPreview = el('div', { class: 'bar-preview' });
+    this.healthHeal = el('div', { class: 'bar-heal', 'data-hud': 'heart-heal' });
     this.healthTrack = el('div', { class: 'health-track', 'data-hud': 'health-bar' }, [
       this.healthTrail,
       this.healthFill,
+      this.healthHeal,
       this.healthPreview,
     ]);
     this.healthText = el('div', { class: 'health-text num', 'data-hud': 'health' });
+    this.healthPlus = el('div', { class: 'health-plus num', 'data-hud': 'heart-plus' });
     const flaskIcons = el('div', { class: 'flask-icons' });
     this.flaskText = el('span', { class: 'num' });
     this.flaskBox = el('div', { class: 'flasks', 'data-hud': 'flasks' }, [flaskIcons, this.flaskText]);
@@ -130,6 +154,7 @@ export class HudView {
       status: el('div', { class: 'panel panel-status', 'data-hud': 'panel-status' }, [
         this.healthTrack,
         this.healthText,
+        this.healthPlus,
         this.flaskBox,
         this.dashBox,
         this.rejectText,
@@ -145,18 +170,21 @@ export class HudView {
     this.panels.wave.append(this.waveLabel);
     this.escHint = el('div', { class: 'esc-hint', 'data-hud': 'esc-hint' });
 
-    // --- cartões de arma (§4.3)
+    // --- cartões de arma (§4.3; Etapa 2 §4.1: espaço vazio, raridade, elemento)
     for (let slot = 0; slot < 3; slot++) {
       const key = el('span', { class: 'key' });
+      const icon = el('span', { class: 'emblem' }, ['■']);
       const name = el('span', { class: 'card-name' });
+      const rarity = el('span', { class: 'card-rarity' });
       const magazine = el('span', { class: 'card-mag num' });
       const reserve = el('span', { class: 'card-res num' });
       const glyph = el('span', { class: 'card-glyph' });
       const plus = el('span', { class: 'card-plus' }, ['+1']);
       const bar = el('div', { class: 'card-bar' });
       const root = el('div', { class: 'card', 'data-hud': `weapon-${slot + 1}` }, [
-        el('div', { class: 'card-line1' }, [key, el('span', { class: 'emblem' }, ['■']), name]),
-        el('div', { class: 'card-line2' }, [magazine, el('span', { class: 'sep' }, [' / ']), reserve, glyph, plus]),
+        el('i', { class: 'card-lock' }, ['▼']),
+        el('div', { class: 'card-line1' }, [key, icon, name]),
+        el('div', { class: 'card-line2' }, [magazine, el('span', { class: 'sep' }, [' / ']), reserve, glyph, rarity, plus]),
         el('div', { class: 'card-track' }, [bar]),
       ]);
       setStyle(root, 'left', u(slot * 120));
@@ -164,7 +192,9 @@ export class HudView {
       this.cards.push({
         root,
         key,
+        icon,
         name,
+        rarity,
         magazine,
         reserve,
         glyph,
@@ -175,6 +205,9 @@ export class HudView {
         plusUntil: 0,
         flashUntil: 0,
         lastMagazine: -1,
+        newUntil: 0,
+        emptyRejectUntil: 0,
+        emptyTextUntil: 0,
       });
     }
 
@@ -208,9 +241,11 @@ export class HudView {
     this.pillText = el('span', { class: 'pill-text' });
     this.pill = el('div', { class: 'ammo-pill', 'data-hud': 'ammo-alert' }, [this.pillIcon, this.pillText]);
     this.vignette = el('div', { class: 'vignette', 'data-hud': 'damage-vignette' });
+    this.survival = new SurvivalView({ capsulesPerCrate: opts.capsulesPerCrate, holdSeconds: opts.holdSeconds });
 
     this.root.append(
       this.vignette,
+      this.survival.root,
       this.panels.status,
       this.panels.wave,
       this.escHint,
@@ -232,16 +267,20 @@ export class HudView {
     this.alertKind = null;
     this.alertReshownAt = this.reserveFullShownAt = -Infinity;
     this.pillAnchor = null;
+    this.heartHealUntil = this.heartPlusUntil = 0;
     for (const c of this.cards) {
       c.emptyUntil = c.cancelledUntil = c.plusUntil = c.flashUntil = 0;
+      c.newUntil = c.emptyRejectUntil = c.emptyTextUntil = 0;
       c.lastMagazine = -1;
     }
+    this.survival.reset();
     this.healthTrail.classList.add('no-anim');
     this.last = null;
   }
 
   handleEvent(e: GameEvent, now: number): void {
     const reduceFlashes = this.last?.settings.reduceFlashes ?? false;
+    this.survival.handleEvent(e, now, this.last);
     switch (e.type) {
       case 'damageTaken':
         this.vignetteUntil = now + (reduceFlashes ? MS.vignetteReduced : MS.vignette);
@@ -262,9 +301,43 @@ export class HudView {
       case 'healInterrupted':
         if (e.reason !== 'death') {
           this.healInterruptedUntil = now + MS.healInterrupted;
-          this.showReject('Cura interrompida', now);
+          // O coração completou a vida durante Q: o frasco não foi gasto (§4.2).
+          this.showReject(e.reason === 'fullHealth' ? 'Vida cheia — frasco não usado' : 'Cura interrompida', now);
         }
         break;
+      case 'emptySlotSelected': {
+        const card = this.cards[e.slot];
+        if (card) {
+          card.emptyRejectUntil = now + MS.emptySlotBorder;
+          card.emptyTextUntil = now + MS.emptySlotText;
+        }
+        break;
+      }
+      case 'weaponPickedUp': {
+        const card = this.cards[e.slot];
+        if (card) card.newUntil = now + MS.newTag;
+        break;
+      }
+      case 'weaponReplaced': {
+        const card = this.cards[e.slot];
+        if (card) card.newUntil = now + MS.newTag;
+        const dropped = this.last ? slotWeapon(this.last, e.slot) : null;
+        const name = dropped && dropped.instanceId === e.droppedInstanceId ? dropped.shortName : 'Arma';
+        this.showReject(`${name} largada no chão`, now, MS.dropText);
+        break;
+      }
+      case 'heartCollected': {
+        const max = this.last?.player.maxHealth ?? 100;
+        if (max > 0 && e.healed > 0) {
+          this.heartHealFrom = Math.max(0, (e.health - e.healed) / max);
+          this.heartHealTo = Math.min(1, e.health / max);
+          this.heartHealUntil = now + MS.heartStripes;
+          this.heartPlusUntil = now + MS.heartPlus;
+          setText(this.healthPlus, `+${Math.round(e.healed)}`);
+          setAttr(this.healthPlus, 'data-value', String(e.healed));
+        }
+        break;
+      }
       case 'reloadCancelled': {
         const card = this.cards[e.slot];
         if (card && e.reason !== 'death') card.cancelledUntil = now + MS.reloadCancelled;
@@ -298,9 +371,10 @@ export class HudView {
     }
   }
 
-  private showReject(text: string, now: number): void {
+  private showReject(text: string, now: number, ms: number = MS.rejectText): void {
     setText(this.rejectText, text);
-    this.rejectUntil = now + MS.rejectText;
+    setAttr(this.rejectText, 'data-value', text);
+    this.rejectUntil = now + ms;
   }
 
   /** Reexibe o aviso após tentativa recusada, no máximo uma vez a cada 0,5 s (§4.5). */
@@ -328,7 +402,10 @@ export class HudView {
     toggleClass(this.escHint, 'hidden', this.escHintHidden);
     this.updateCards(snap, now);
     this.updateCrosshair(snap, combat);
-    this.updatePill(snap, now, combat);
+    // Painel e rótulo primeiro; a pílula de munição e os avisos desviam deles (§5.3).
+    const occupied = this.survival.update(snap, now, combat);
+    const pillRect = this.updatePill(snap, now, combat, occupied);
+    this.survival.updateNotice(snap, now, combat, pillRect ? [...occupied, pillRect] : occupied);
     this.updatePanels(snap, now);
     toggleClass(this.vignette, 'on', now < this.vignetteUntil);
     if (prev === null) requestAnimationFrame(() => this.healthTrail.classList.remove('no-anim'));
@@ -348,6 +425,14 @@ export class HudView {
       setStyle(this.healthPreview, 'width', `${(Math.max(0, gain) / p.maxHealth) * 100}%`);
     }
     toggleClass(this.healthPreview, 'on', snap.heal.active);
+    // Cura de coração: trecho listrado por 0,6 s e "+n" por 0,8 s (forma + texto, não só cor).
+    const heartOn = now < this.heartHealUntil;
+    toggleClass(this.healthHeal, 'on', heartOn);
+    if (heartOn) {
+      setStyle(this.healthHeal, 'left', `${this.heartHealFrom * 100}%`);
+      setStyle(this.healthHeal, 'width', `${Math.max(0, this.heartHealTo - this.heartHealFrom) * 100}%`);
+    }
+    toggleClass(this.healthPlus, 'on', now < this.heartPlusUntil);
     const shown = displayHealth(p.health);
     setText(this.healthText, `${critical ? '! ' : ''}${shown}/${p.maxHealth}`);
     setAttr(this.healthText, 'data-value', String(shown));
@@ -413,10 +498,39 @@ export class HudView {
 
   private updateCards(snap: HudSnapshot, now: number): void {
     const keys = [snap.bindings.weapon1, snap.bindings.weapon2, snap.bindings.weapon3];
+    const lockedSlot = snap.interaction?.comparison?.slot ?? null;
     this.cards.forEach((card, slot) => {
-      const w = snap.weapons[slot];
-      toggleClass(card.root, 'hidden', !w);
-      if (!w) return;
+      const w = slotWeapon(snap, slot);
+      const keyText = `[${keys[slot] ?? slot + 1}]`;
+      setText(card.key, keyText);
+      toggleClass(card.root, 'hidden', w === null && !Array.isArray(snap.slots));
+      if (!w) {
+        // Espaço vazio (§4.1): tracejado, nunca ativo; seleção recusada mostra "nada para equipar".
+        const rejected = now < card.emptyRejectUntil;
+        const text = now < card.emptyTextUntil;
+        for (const cls of ['active', 'low', 'empty', 'no-ammo', 'reserve-full', 'reloading', 'waiting-cadence', 'reload-cancelled', 'flash', 'locked', 'new']) {
+          toggleClass(card.root, cls, false);
+        }
+        toggleClass(card.root, 'empty-slot', true);
+        toggleClass(card.root, 'slot-rejected', rejected);
+        setText(card.icon, '');
+        setText(card.name, 'VAZIO');
+        setText(card.magazine, text ? 'nada para equipar' : '—');
+        setText(card.reserve, '');
+        setText(card.glyph, '');
+        setText(card.rarity, '');
+        toggleClass(card.plus, 'on', false);
+        setStyle(card.bar, 'width', '0%');
+        setAttr(card.root, 'title', null);
+        setAttr(card.root, 'data-empty', 'true');
+        setAttr(card.root, 'data-state', ['empty-slot', ...(rejected || text ? ['rejected'] : [])].join(' '));
+        for (const a of ['data-weapon', 'data-magazine', 'data-reserve', 'data-instance', 'data-rarity', 'data-element']) setAttr(card.root, a, null);
+        setAttr(card.root, 'data-reload-progress', '0.000');
+        card.lastMagazine = -1;
+        return;
+      }
+      toggleClass(card.root, 'empty-slot', false);
+      toggleClass(card.root, 'slot-rejected', false);
       if (card.lastMagazine > 0 && w.magazine === 0) card.emptyUntil = now + MS.emptyName;
       if (w.magazine > 0) card.emptyUntil = 0;
       card.lastMagazine = w.magazine;
@@ -424,14 +538,19 @@ export class HudView {
       const states = weaponCardStates(snap, slot);
       if (now < card.cancelledUntil) states.push('reload-cancelled');
       if (now < card.emptyUntil) states.push('empty-flash');
+      if (lockedSlot === slot) states.push('locked');
+      const isNew = now < card.newUntil;
+      if (isNew) states.push('new');
       const has = (s: string): boolean => states.includes(s);
-      for (const cls of ['active', 'low', 'empty', 'no-ammo', 'reserve-full', 'reloading', 'waiting-cadence', 'reload-cancelled']) {
+      for (const cls of ['active', 'low', 'empty', 'no-ammo', 'reserve-full', 'reloading', 'waiting-cadence', 'reload-cancelled', 'locked', 'new']) {
         toggleClass(card.root, cls, has(cls));
       }
       toggleClass(card.root, 'flash', now < card.flashUntil);
 
-      setText(card.key, `[${keys[slot] ?? slot + 1}]`);
-      setText(card.name, has('no-ammo') ? 'SEM MUNIÇÃO' : has('empty-flash') ? 'VAZIO' : w.shortName);
+      const element = elementView(w.element);
+      setText(card.icon, element.icon);
+      const upgrade = w.upgradeLevel > 0 ? ` +${w.upgradeLevel}` : '';
+      setText(card.name, has('no-ammo') ? 'SEM MUNIÇÃO' : has('empty-flash') ? 'VAZIO' : w.shortName + upgrade);
       setAttr(card.root, 'title', w.name);
       setText(card.magazine, `${has('low') ? '▲' : ''}${w.magazine}`);
       setText(card.reserve, `${w.reserve}${has('reserve-full') ? ' MÁX' : ''}`);
@@ -440,10 +559,17 @@ export class HudView {
       setStyle(card.bar, 'width', `${progress * 100}%`);
       const showGlyph = reloading || has('waiting-cadence') || has('reload-cancelled');
       setText(card.glyph, showGlyph ? (has('reload-cancelled') ? '×' : reloadGlyph(progress)) : '');
+      // Raridade sempre em texto (forma da moldura no CSS); NOVA ocupa o lugar por 1,5 s; ◇n = afixos.
+      const affixes = w.affixes.length > 0 ? `◇${w.affixes.length} ` : '';
+      setText(card.rarity, isNew ? 'NOVA' : affixes + rarityLabel(w.rarity));
       toggleClass(card.plus, 'on', now < card.plusUntil);
 
       setAttr(card.root, 'data-state', states.join(' '));
+      setAttr(card.root, 'data-empty', 'false');
       setAttr(card.root, 'data-weapon', w.id);
+      setAttr(card.root, 'data-instance', w.instanceId);
+      setAttr(card.root, 'data-rarity', w.rarity);
+      setAttr(card.root, 'data-element', w.element);
       setAttr(card.root, 'data-magazine', String(w.magazine));
       setAttr(card.root, 'data-reserve', String(w.reserve));
       setAttr(card.root, 'data-reload-progress', progress.toFixed(3));
@@ -474,22 +600,22 @@ export class HudView {
     }
   }
 
-  private updatePill(snap: HudSnapshot, now: number, combat: boolean): void {
+  private updatePill(snap: HudSnapshot, now: number, combat: boolean, avoid: readonly Rect[]): Rect | null {
     const kind = combat ? ammoAlert(snap, now < this.reserveFullUntil) : null;
     if (kind !== this.alertKind) {
       // Entrou num estado novo: aparece por 1,5 s. Saiu do estado: some na hora.
       this.alertKind = kind;
       this.alertUntil = kind ? now + MS.pill : 0;
     }
-    let placed = false;
+    let placed: Rect | null = null;
     if (kind && now < this.alertUntil) {
-      const text = alertText(kind, snap.bindings);
+      const text = kind === 'reserveFull' ? reserveFullText(snap) : alertText(kind, snap.bindings);
       const icon = AMMO_ALERT_TEXT[kind].icon;
       // Largura estimada pela fonte monoespaçada (5u por caractere) e fixada no elemento, para o retângulo ser exato.
       const width = (icon.length + 1 + text.length) * 5 + 6;
-      const choice = choosePillAnchor(snap.player.screenFeet, width, snap.aim.screen, this.pillAnchor);
+      const choice = choosePillAnchor(snap.player.screenFeet, width, snap.aim.screen, this.pillAnchor, avoid);
       if (choice) {
-        placed = true;
+        placed = choice.rect;
         this.pillAnchor = choice.anchor;
         setText(this.pillIcon, icon);
         setText(this.pillText, text);
@@ -507,6 +633,8 @@ export class HudView {
     }
     toggleClass(this.pill, 'hidden', !placed);
     setAttr(this.pill, 'data-state', placed && kind ? kind : 'hidden');
+    setAttr(this.pill, 'data-text', placed ? this.pillText.textContent : null);
+    return placed;
   }
 
   private updatePanels(snap: HudSnapshot, now: number): void {

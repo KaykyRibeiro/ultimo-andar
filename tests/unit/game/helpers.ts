@@ -2,7 +2,8 @@ import { loadConfig } from '../../../src/game/config';
 import { Simulation } from '../../../src/game/core/simulation';
 import type { GameEvent, GameEventType } from '../../../src/shared/contract';
 
-export const cfg = loadConfig();
+/** Fixture de regressão da Etapa 1 (três armas, mira nos pés, cano em pés + mira × 16). */
+export const cfg = loadConfig({ stage: 1 });
 
 /** Simulação de laboratório sem ondas e sem crítico, para cenários isolados. */
 export function labSim(options: { waves?: boolean; critical?: boolean } = {}): Simulation {
@@ -43,4 +44,16 @@ export function totalAmmo(sim: Simulation, slot: number): number {
   const w = sim.weapons[slot];
   if (!w) throw new Error(`sem arma no espaço ${slot}`);
   return w.magazine + w.reserve;
+}
+
+/** Etapa 2 (sobrevivência): início normal só com W001; D-019 na mira e no cano. */
+export const survivalCfg = loadConfig({ stage: 2 });
+const survivalLabCfg = loadConfig({ stage: 2, labLoadout: true });
+
+/** Simulação da Etapa 2, por padrão sem ondas e sem crítico. lab = fixture de três armas. */
+export function survivalSim(options: { lab?: boolean; waves?: boolean; critical?: boolean } = {}): Simulation {
+  const sim = new Simulation(options.lab ? survivalLabCfg : survivalCfg);
+  if (!options.waves) sim.setWavesEnabled(false);
+  sim.criticalEnabled = options.critical ?? false;
+  return sim;
 }

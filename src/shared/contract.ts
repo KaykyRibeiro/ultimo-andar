@@ -5,9 +5,12 @@
 // - HudSnapshot: nomes de design/ui/etapa1-hud.md §9.1, lido pelo HUD a cada quadro.
 // - GameSnapshot: estado completo da simulação (inimigos, projéteis, relógios), usado pelo QA.
 // Eventos (GameEvent) usam os nomes de etapa1-hud.md §9.2, mais eventos extras de inimigo/cápsula.
-// Diferenças em relação à proposta de T04 estão em HUD_CONTRACT_MAPPING, no fim do arquivo.
+// Diferenças em relação à proposta de T04 estão no comentário do fim do arquivo.
+//
+// Versão 2 (Etapa 2, T11): só acrescenta campos, eventos e comandos. Nenhum nome da versão 1 mudou de
+// significado; weapons[] continua indexado pelo espaço (os espaços ocupados são sempre um prefixo 0…n−1).
 
-export const CONTRACT_VERSION = 1;
+export const CONTRACT_VERSION = 2;
 
 export type WeaponId = 'W001' | 'W002' | 'W003';
 
@@ -31,6 +34,43 @@ export type GamePhase = 'running' | 'paused' | 'dead';
 export type WavePhase = 'initial-delay' | 'active' | 'inter-wave' | 'loot' | 'stopped' | 'disabled';
 
 export type ReloadPhase = 'none' | 'waiting-cadence' | 'reloading';
+
+/** 1 = fixture de regressão da Etapa 1; 2 = sobrevivência (padrão do jogo). */
+export type StageId = 1 | 2;
+export type LoadoutMode = 'normal' | 'lab';
+
+/** Chaves de área/assinatura (etapa2.json/comparison/areaSources). */
+export type WeaponAreaKind = 'single-target' | 'pierce-two-distinct-targets' | 'six-pellets-fifty-degree-fan';
+/** Significado do dano por ativação (etapa2.json/comparison/damageMeaning). */
+export type WeaponDamageMeaning = 'one-impact' | 'first-target-plus-sixty-percent-second' | 'sum-of-six-pellets';
+
+export type WeaponLocationView = { kind: 'slot'; slotIndex: number } | { kind: 'ground'; position: Vec2 };
+
+/**
+ * Números da definição para o painel de comparação (etapa2.json/comparison/fields; design/ui/etapa2-inventario.md §6.2).
+ * Sem DPS único: dano por ativação, intervalo, custo e assinatura ficam separados.
+ */
+export interface WeaponStats {
+  damagePerActivation: number;
+  damageMeaning: WeaponDamageMeaning;
+  intervalSeconds: number;
+  ammoCost: number;
+  range: number;
+  area: WeaponAreaKind;
+  /** Efeitos extras: lista vazia = "nenhum" nesta fatia. */
+  effects: string[];
+  // --- detalhes da assinatura (valores da definição)
+  projectiles: number;
+  /** Abertura total do leque (W003: 50); 0 para projétil único. */
+  fanDegrees: number;
+  maxDistinctTargets: number;
+  /** Dano de cada projétil antes de modificadores (W001: 20; W002: 48 no 1º alvo; W003: 9 por pellet). */
+  damagePerProjectile: number;
+  /** W002: 0,6 (28,8 no 2º alvo); 1 nas demais. */
+  secondTargetMultiplier: number;
+  /** Eficiência por carga (dano por ativação ÷ custo): a "troca de sinergia" desta fatia. */
+  damagePerCharge: number;
+}
 
 export interface Vec2 {
   x: number;
@@ -78,7 +118,11 @@ export type BindingAction =
   | 'cycleWeapon'
   | 'dash'
   | 'heal'
-  | 'pause';
+  | 'pause'
+  | 'interact';
+
+/** Segundos finais em que a UI pode indicar expiração (etapa2.json/capsules|hearts/groundVisualWarningSeconds). */
+export const PICKUP_EXPIRY_WARNING_SECONDS = 5;
 
 export interface HudWeapon {
   slot: number;
@@ -90,6 +134,67 @@ export interface HudWeapon {
   magazineCapacity: number;
   reserve: number;
   reserveCapacity: number;
+  // --- v2
+  instanceId: string;
+  family: string;
+  rarity: string;
+  upgradeLevel: number;
+  /** Nomes de exibição; lista vazia nesta etapa. */
+  affixes: string[];
+  stats: WeaponStats;
+}
+
+/** Arma no chão: etiqueta discreta e rótulo completo (nome, classe, elemento e comando). */
+export interface HudGroundWeapon {
+  pickupId: string;
+  instanceId: string;
+  definitionId: WeaponId;
+  shortName: string;
+  rarity: string;
+  screen: Vec2;
+  /** Unidades de mundo até os pés de P07. */
+  distance: number;
+  /** Instância completa com munição viva (nome, família, elemento, stats). */
+  weapon: HudWeapon;
+}
+
+export interface HudCrate {
+  id: string;
+  screen: Vec2;
+  opened: boolean;
+}
+
+export interface HudTimedPickup {
+  id: number;
+  screen: Vec2;
+  /** Segundos de combate ativo restantes (congela em pausa, LOOT e morte). */
+  remainingSeconds: number;
+}
+
+export type InteractionBlockedReason = 'dash' | 'heal' | 'dead' | 'paused';
+
+export interface HudInteraction {
+  /** Alvo único de E: arma no chão ou caixa fechada, a <= 32 dos pés com acesso livre (ordem do spec). */
+  target: {
+    kind: 'weapon' | 'crate';
+    /** instanceId da arma ou da caixa. */
+    id: string;
+    screen: Vec2;
+    /** Caixa do sprite do pickup (40 × 40, pivô em 20,32). */
+    screenBounds: Rect;
+    action: 'pickup' | 'compare' | 'open';
+    /** Espaço que receberá a arma com espaço livre; null com inventário cheio ou caixa. */
+    freeSlot: number | null;
+    weapon: HudWeapon | null;
+  } | null;
+  /** E recusado agora (o jogo também emite interactionRejected na pressão). */
+  blockedReason: InteractionBlockedReason | null;
+  /** E ainda segurado após transação, cancelamento ou bloqueio: precisa soltar e apertar de novo. */
+  requiresRelease: boolean;
+  /** 0…1 em tempo de simulação (0,5 s). */
+  hold: { active: boolean; progress: number };
+  /** Painel de comparação (inventário cheio). Não pausa o jogo; slot travado; valores vivos. */
+  comparison: { pickupId: string; slot: number; current: HudWeapon; incoming: HudWeapon } | null;
 }
 
 export interface HudSnapshot {
@@ -117,9 +222,20 @@ export interface HudSnapshot {
   aim: { screen: Vec2; angleDegrees: number; inDeadZone: boolean };
   arena: { phase: HudArenaPhase; waveIndex: number; waveCount: number; remaining: number };
   threats: Array<{ screenBounds: Rect }>;
-  capsules: Array<{ screen: Vec2 }>;
+  /** v2 acrescenta id e remainingSeconds (aviso nos últimos 5 s). */
+  capsules: Array<{ screen: Vec2; id: number; remainingSeconds: number }>;
   bindings: Record<BindingAction, string>;
   settings: HudSettings;
+  // --- v2 (Etapa 2)
+  /**
+   * Os três espaços, índice = espaço, null = vazio. weapons[] (acima) mantém só os ocupados, que formam sempre
+   * um prefixo 0…n−1 (recolher usa o menor vazio e a troca nunca esvazia espaço); por isso weapons[slot] segue válido.
+   */
+  slots: Array<HudWeapon | null>;
+  groundWeapons: HudGroundWeapon[];
+  crates: HudCrate[];
+  hearts: HudTimedPickup[];
+  interaction: HudInteraction;
 }
 
 // =====================================================================================
@@ -129,6 +245,16 @@ export interface HudSnapshot {
 export interface WeaponView {
   slot: number;
   id: WeaponId;
+  // --- v2: identidade da instância
+  instanceId: string;
+  family: string;
+  element: string;
+  rarity: string;
+  upgradeLevel: number;
+  affixes: unknown[];
+  /** Instante absoluto de simulação em que a cadência libera (preservado ao trocar/largar). */
+  nextActivationAt: number;
+  // ---
   name: string;
   active: boolean;
   magazine: number;
@@ -171,6 +297,10 @@ export interface PlayerView {
   flasks: number;
   maxFlasks: number;
   activeWeaponSlot: number;
+  /** v2: referência da mira (Etapa 2: ombro lógico pés + (0, −25); Etapa 1: pés). */
+  aimReference: Vec2;
+  /** v2: origem do próximo disparo da arma ativa no setor atual (Etapa 2: cano medido; null = anchor ausente). */
+  muzzle: Vec2 | null;
 }
 
 export interface EnemyView {
@@ -207,6 +337,70 @@ export interface CapsuleView {
   y: number;
   ageSeconds: number;
   lifetimeSeconds: number;
+  // --- v2
+  /** Tempo restante exato (passos inteiros restantes ÷ stepHz); use este, não lifetimeSeconds − ageSeconds. */
+  remainingSeconds: number;
+  /** ID estável: 'enemy-<id>', '<caixa>:<índice>' ou 'qa-<n>'. capsuleId (número) continua único e crescente. */
+  key: string;
+  source: 'enemy' | 'crate' | 'qa';
+  enemyId: number | null;
+  crateId: string | null;
+  /** Primeiro tick em que pode ser coletada (caixa: tick do commit + 1). */
+  collectableFromTick: number;
+}
+
+export interface HeartView {
+  id: number;
+  key: string;
+  x: number;
+  y: number;
+  health: number;
+  ageSeconds: number;
+  lifetimeSeconds: number;
+  /** Tempo restante exato (passos inteiros restantes ÷ stepHz). */
+  remainingSeconds: number;
+  enemyId: number | null;
+}
+
+export interface GroundWeaponView extends Omit<WeaponView, 'slot' | 'active' | 'reload' | 'reloadProgress'> {
+  pickupId: string;
+  x: number;
+  y: number;
+}
+
+export interface CrateView {
+  instanceId: string;
+  x: number;
+  y: number;
+  opened: boolean;
+  /** IDs das seis cápsulas criadas na abertura (vazio enquanto fechada). */
+  capsuleIds: number[];
+}
+
+export interface InteractionView {
+  target: { kind: 'weapon' | 'crate'; id: string; pickupId: string | null; x: number; y: number; distance: number } | null;
+  comparison: {
+    pickupId: string;
+    /** Instância no chão (entrada). */
+    instanceId: string;
+    /** Espaço travado na abertura; a arma dele é a que sai. */
+    slot: number;
+    openedAt: number;
+  } | null;
+  /** E segurado (nível) visto no último passo. */
+  held: boolean;
+  /** Pressão consumida (transação, cancelamento ou bloqueio) com E ainda segurado. */
+  requiresRelease: boolean;
+  holdActive: boolean;
+  /** Início do hold em tempo de simulação, ou null. */
+  holdStartedAt: number | null;
+  holdProgress: number;
+  holdSeconds: number;
+}
+
+export interface PoolView {
+  capacity: number;
+  live: number;
 }
 
 export interface WaveView {
@@ -236,13 +430,38 @@ export interface GameSnapshot {
   projectiles: ProjectileView[];
   capsules: CapsuleView[];
   wave: WaveView;
+  // --- v2 (Etapa 2)
+  stage: StageId;
+  loadout: LoadoutMode;
+  slotCount: number;
+  /** Todos os espaços, null = vazio. */
+  slots: Array<WeaponView | null>;
+  groundWeapons: GroundWeaponView[];
+  crates: CrateView[];
+  hearts: HeartView[];
+  interaction: InteractionView;
+  capsulePool: PoolView;
+  heartPool: PoolView;
 }
 
 // =====================================================================================
 // Eventos (etapa1-hud.md §9.2 + extras). Entregues em ordem, por passo de simulação.
 // =====================================================================================
 
-export type ReloadCancelReason = 'weapon-switch' | 'dash' | 'death' | 'heal-start';
+/** 'weapon-transfer' (v2): recolher com auto-equipar ou confirmar substituição. */
+export type ReloadCancelReason = 'weapon-switch' | 'dash' | 'death' | 'heal-start' | 'weapon-transfer';
+/** 'no-target' é extra em relação à T10 (pressão sem alvo ao alcance). */
+export type InteractRejectReason = 'dash' | 'heal' | 'dead' | 'paused' | 'requiresRelease' | 'no-target';
+export type ComparisonCancelReason =
+  | 'target-invalid'
+  | 'out-of-range'
+  | 'line-of-sight-lost'
+  | 'active-slot-change'
+  | 'dash-start'
+  | 'heal-start'
+  | 'pause'
+  | 'death'
+  | 'escape';
 export type ReloadRejectReason = 'full' | 'noReserve' | 'state';
 export type HealInterruptReason = 'damage' | 'dash' | 'fullHealth' | 'death';
 export type HealRejectReason = 'fullHealth' | 'noFlask' | 'dash' | 'state';
@@ -332,8 +551,54 @@ export type GameEventBody =
   | { type: 'enemyMaterialized'; enemyId: number; x: number; y: number }
   | { type: 'enemyTelegraph'; enemyId: number; x: number; y: number; radius: number }
   | { type: 'enemyAttack'; enemyId: number; attackId: number }
-  | { type: 'capsuleSpawned'; capsuleId: number; enemyId: number | null; x: number; y: number }
-  | { type: 'capsuleExpired'; capsuleId: number };
+  | {
+      type: 'capsuleSpawned';
+      capsuleId: number;
+      enemyId: number | null;
+      x: number;
+      y: number;
+      // --- v2
+      /** ID estável: 'enemy-<id>', '<caixa>:<índice>' ou 'qa-<n>'. */
+      key: string;
+      source: 'enemy' | 'crate' | 'qa';
+      crateId: string | null;
+    }
+  /** Só por idade de combate ativo (v2: nunca por falta de espaço no pool). */
+  | { type: 'capsuleExpired'; capsuleId: number }
+  // --- v2 (Etapa 2; nomes de design/ui/etapa2-inventario.md §11.2)
+  /** 1/2/3 num espaço vazio: ativa não muda, nada é criado. */
+  | { type: 'emptySlotSelected'; slot: number }
+  /** E rejeitado sem fila (dash, cura, morte) ou sem alvo ao alcance. */
+  | { type: 'interactionRejected'; reason: InteractRejectReason }
+  | { type: 'comparisonOpened'; pickupId: string; slot: number; instanceId: string }
+  | { type: 'comparisonCancelled'; reason: ComparisonCancelReason; pickupId: string }
+  /** Hold de E começou a contar (abertura da comparação ou nova pressão com o painel aberto). */
+  | { type: 'interactionHoldStarted'; pickupId: string }
+  /** Soltou E antes de 0,5 s: progresso zerado, painel mantido. */
+  | { type: 'interactionHoldReleased'; pickupId: string; progress: number }
+  /** Recolhida para espaço livre (auto-equipada). */
+  | { type: 'weaponPickedUp'; slot: number; instanceId: string; definitionId: WeaponId; pickupId: string }
+  /** Substituição confirmada: a ativa vai ao chão no ponto do pickup recebido. */
+  | {
+      type: 'weaponReplaced';
+      slot: number;
+      pickedInstanceId: string;
+      pickedDefinitionId: WeaponId;
+      droppedInstanceId: string;
+      droppedDefinitionId: WeaponId;
+      droppedPickupId: string;
+      position: Vec2;
+    }
+  | { type: 'crateOpened'; crateId: string; x: number; y: number; capsuleIds: number[]; capsuleKeys: string[] }
+  | { type: 'heartSpawned'; heartId: number; enemyId: number | null; x: number; y: number }
+  | { type: 'heartCollected'; heartId: number; healed: number; health: number }
+  /** Vida cheia ao alcance: o coração fica no chão (uma vez por entrada no alcance). */
+  | { type: 'heartRejectedFullHealth'; heartId: number }
+  | { type: 'heartExpired'; heartId: number }
+  /** Pool autoritativo cresceu (×2); nenhum item é descartado. */
+  | { type: 'pickupPoolGrown'; pool: 'capsule' | 'heart'; capacity: number }
+  /** Recurso inválido (ex.: anchor de cano ausente): a ação é rejeitada, sem fallback silencioso. */
+  | { type: 'assetError'; resource: string; detail: string };
 
 export type GameEvent = GameEventBody & { tick: number };
 export type GameEventType = GameEvent['type'];
@@ -352,8 +617,8 @@ export interface GameHandle {
   pause(): void;
   resume(): void;
   isPaused(): boolean;
-  /** Recria o estado inicial com a mesma seed (ou a informada). */
-  restart(seed?: number): void;
+  /** Recria o estado inicial com a mesma seed (ou a informada). v2: options troca etapa/loadout no reinício. */
+  restart(seed?: number, options?: RestartOptions): void;
   setSetting<K extends HudSettingKey>(key: K, value: HudSettings[K]): void;
   /** Com false, o jogo ignora teclado/mouse (menu aberto). Não pausa sozinho. */
   setInputEnabled(enabled: boolean): void;
@@ -371,6 +636,16 @@ export interface StartGameOptions {
   exposeQaHook?: boolean;
   /** Seed da simulação. Padrão: simulation.seed de src/data/etapa1.json. */
   seed?: number;
+  /** v2. Padrão 2 (sobrevivência). 1 = fixture de regressão da Etapa 1 (três armas, origem antiga do tiro). */
+  stage?: StageId;
+  /** v2. Somente Etapa 2: 'lab' = três armas (fixture de QA). Padrão 'normal' (só W001). */
+  loadout?: LoadoutMode;
+}
+
+/** v2: opções aplicadas somente num reinício completo (nunca alternam armas no meio da tentativa). */
+export interface RestartOptions {
+  stage?: StageId;
+  loadout?: LoadoutMode;
 }
 
 // =====================================================================================
@@ -385,7 +660,9 @@ export type QaAction =
   | 'weapon-2'
   | 'weapon-3'
   | 'weapon-next'
-  | 'weapon-prev';
+  | 'weapon-prev'
+  /** v2: borda de pressão de E (o nível segurado vem de setInteractHeld / tecla). */
+  | 'interact';
 
 export interface QaInput {
   /** Vetor bruto de movimento (como WASD: -1, 0 ou 1 por eixo; é normalizado). */
@@ -400,9 +677,20 @@ export interface QaEventPage {
   nextIndex: number;
 }
 
+export interface QaSpawnWeaponOptions {
+  definitionId: WeaponId;
+  /** Padrão: munição inicial da ficha. Fora de [0, capacidade] ou não inteira = rejeitado (null). */
+  magazine?: number;
+  reserve?: number;
+  /** Afixos opacos (fixture de preservação; sem efeito). */
+  affixes?: unknown[];
+  /** Padrão: 'qa-w<n>'. Repetido na tentativa = rejeitado. */
+  instanceId?: string;
+}
+
 export interface QaCommands {
-  /** Reinício explícito; ajustes de teste (crítico, invulnerável, ondas) voltam ao padrão. */
-  restart(seed?: number): GameSnapshot;
+  /** Reinício explícito; ajustes de teste (crítico, invulnerável, ondas) voltam ao padrão. v2: options = etapa/loadout. */
+  restart(seed?: number, options?: RestartOptions): GameSnapshot;
   pause(): void;
   resume(): void;
   /** Com true o laço em tempo real para; a simulação só avança por step(). */
@@ -428,6 +716,21 @@ export interface QaCommands {
   killEnemy(id: number): boolean;
   clearEnemies(): void;
   spawnCapsule(x: number, y: number): number | null;
+  // --- v2 (Etapa 2)
+  /** Arma no chão (instância nova). Retorna instanceId ou null (posição/munição/ID inválidos). */
+  spawnWeapon(x: number, y: number, options: QaSpawnWeaponOptions): string | null;
+  /** Caixa fechada de seis cápsulas. Retorna o ID ou null. */
+  spawnCrate(x: number, y: number, options?: { instanceId?: string }): string | null;
+  /** Coração de 10 de vida. Retorna o ID ou null. */
+  spawnHeart(x: number, y: number): number | null;
+  /** Toque em E: uma borda de pressão no próximo passo, sem manter segurado. */
+  interact(): void;
+  /** Nível de E segurado. false → true também gera a borda de pressão (como a tecla real). */
+  setInteractHeld(held: boolean): void;
+  /** Avança ceil(segundos × stepHz) passos fixos (mesma regra de pausa de step). */
+  advanceTime(seconds: number, force?: boolean): GameSnapshot;
+  /** Próximas rolagens da stream loot-heart (valores em [0,1)); vazia = volta à stream determinística. */
+  setNextHeartRolls(values: number[]): void;
 }
 
 export interface UltimoAndarQaHook {
@@ -447,6 +750,12 @@ declare global {
 }
 
 /**
+ * Etapa 2 (v2), resumo para WEB/QA (detalhes em src/game/README.md):
+ * - Início normal só com W001; weapons[] lista os espaços ocupados (sempre prefixo), slots[] inclui os vazios.
+ * - E: 'interact' (borda) + nível segurado. Espaço livre recolhe na pressão; inventário cheio abre comparação e
+ *   o hold de 0,5 s de simulação confirma uma vez. Pausa, dash, Q, morte, troca de espaço, alcance e visão cancelam.
+ * - Mira da Etapa 2 medida do ombro (player.aimReference); shotFired.muzzle = cano medido (D-019).
+ *
  * Diferenças em relação à proposta de etapa1-hud.md §9 (T04 permite renomear; avisar T06):
  * - arena.phase: initial-delay → PRE_WAVE, active → WAVE, inter-wave → BETWEEN_WAVES, loot → LOOT.
  *   A onda cancelada pela morte ('stopped') aparece como WAVE; ondas desligadas pelo QA ('disabled') como PRE_WAVE.
@@ -460,4 +769,22 @@ declare global {
  * - damageTaken.attackName / playerDied.cause.attackName = 'Mordida' (nome proposto pela tela de morte de T04).
  * - playerDied.topDamageLast5s: janela de 5 s de tempo ativo (CONC 09, Morte e estatísticas); kills conta só E001 de onda.
  * - Campos extras: damageTaken.enemyId, capsuleCollected.{capsuleId, weaponId, reserve}, shotFired.{weaponId, …}.
+ */
+
+/**
+ * Diferenças da v2 em relação à proposta de design/ui/etapa2-inventario.md §11 (T10; avisar T12):
+ * - HudSnapshot.weapons NÃO ganhou null: continua só com os espaços ocupados, que são sempre o prefixo 0…n−1,
+ *   então weapons[slot] segue válido para o código atual do WEB. A lista com null para vazio é slots[] (comprimento 3).
+ * - capsuleId continua número (único e crescente). O ID estável em texto é CapsuleView.key / capsuleSpawned.key
+ *   ('supply-01:0'…'supply-01:5', 'enemy-<id>', 'qa-<n>'); crateOpened traz capsuleIds (número) e capsuleKeys (texto).
+ * - HudCapsule ganhou id e remainingSeconds, sem remover screen. HudGroundWeapon ganhou weapon (HudWeapon vivo).
+ * - HudWeapon.stats acrescenta detalhes da assinatura (projectiles, fanDegrees, maxDistinctTargets, damagePerProjectile,
+ *   secondTargetMultiplier) e damagePerCharge (troca de eficiência por carga); effects é [] nesta fatia.
+ * - Eventos com os nomes da T10. Extras: comparisonOpened.instanceId, comparisonCancelled.pickupId,
+ *   weaponReplaced.{pickedDefinitionId, droppedDefinitionId}, interactionRejected.reason 'no-target' (pressão sem alvo),
+ *   pickupPoolGrown e assetError. weaponPickedUp é seguido de weaponSwitched (a ativa muda para o espaço novo).
+ * - comparisonCancelled 'escape' só sai quando o Esc do próprio jogo pausa (escapeTogglesPause); handle.pause() dá 'pause'.
+ * - heartRejectedFullHealth: uma vez por entrada no alcance (como capsuleRejectedReserveFull).
+ * - interactionRejected 'paused' e 'requiresRelease' existem no tipo, mas não são emitidos: pausado não há passo,
+ *   e uma pressão nova só existe depois de soltar (repetição automática do teclado é ignorada).
  */

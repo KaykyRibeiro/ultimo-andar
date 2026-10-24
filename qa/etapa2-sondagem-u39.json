@@ -1,0 +1,100 @@
+{
+  "capsule": 2,
+  "heart": 1,
+  "exact": {
+    "tick": 1501,
+    "capsules": [
+      {
+        "id": 1,
+        "screen": {
+          "x": 112,
+          "y": 180
+        },
+        "remainingSeconds": 4.983333333333473
+      },
+      {
+        "id": 2,
+        "screen": {
+          "x": 500,
+          "y": 104
+        },
+        "remainingSeconds": 5.0000000000001386
+      }
+    ],
+    "hearts": [
+      {
+        "id": 1,
+        "screen": {
+          "x": 500,
+          "y": 134
+        },
+        "remainingSeconds": 4.999999999999675
+      }
+    ],
+    "markers": [
+      {
+        "id": "1",
+        "kind": "heart",
+        "dots": "5",
+        "hidden": false
+      },
+      {
+        "id": "1",
+        "kind": "capsule",
+        "dots": "5",
+        "hidden": false
+      }
+    ]
+  },
+  "nextTick": {
+    "tick": 1502,
+    "capsules": [
+      {
+        "id": 1,
+        "screen": {
+          "x": 112,
+          "y": 180
+        },
+        "remainingSeconds": 4.966666666666807
+      },
+      {
+        "id": 2,
+        "screen": {
+          "x": 500,
+          "y": 104
+        },
+        "remainingSeconds": 4.983333333333473
+      }
+    ],
+    "hearts": [
+      {
+        "id": 1,
+        "screen": {
+          "x": 500,
+          "y": 134
+        },
+        "remainingSeconds": 4.983333333333007
+      }
+    ],
+    "markers": [
+      {
+        "id": "1",
+        "kind": "heart",
+        "dots": "5",
+        "hidden": false
+      },
+      {
+        "id": "2",
+        "kind": "capsule",
+        "dots": "5",
+        "hidden": false
+      },
+      {
+        "id": "1",
+        "kind": "capsule",
+        "dots": "5",
+        "hidden": false
+      }
+    ]
+  }
+}

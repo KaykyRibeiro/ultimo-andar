@@ -106,15 +106,17 @@ function caixa(t, P, u0, u1, v0, v1, z0, z1, colors, angle) {
   face([[u0,v0,z1],[u1,v0,z1],[u1,v1,z1],[u0,v1,z1]], colors[0]);
 }
 
-function torso(dir, state, frame) {
+export function torso(dir, state, frame, weapon = 'w001') {
   const t = new Tela(48, 64), a = artAngle(dir,16);
   const P = perspective(a);
   const firing = state === 'disparo';
   const kick = firing ? [2, 1, 0, 0][frame] : 0;
   const breath = !firing && (frame === 2 || frame === 3) ? 1 : 0;
   const hand = P(6, 10 - kick, 25 + breath);
-  const muzzle = P(6, 18 - kick, 25 + breath);
-  const leftHand = P(-1, 8 - kick, 24 + breath);
+  const barrelEnd = {w001:18,w002:20,w003:21}[weapon];
+  if (barrelEnd === undefined) throw new Error(`Arma visual desconhecida: ${weapon}`);
+  const muzzle = P(6, barrelEnd - kick, 25 + breath);
+  const leftHand = P(-1, (weapon === 'w003' ? 12 : 8) - kick, 24 + breath);
   const arms = () => {
     for (const [u, target] of [[-8, leftHand], [8, hand]]) {
       const shoulder = P(u, 0, 27 + breath);
@@ -128,11 +130,22 @@ function torso(dir, state, frame) {
     }
     t.line(hand, muzzle, C.contorno, 5);
     t.line(hand, muzzle, C.metal, 2);
-    t.line(P(6, 12 - kick, 26 + breath), P(6, 16 - kick, 26 + breath), C.ciano, 1);
+    t.line(P(6, 12 - kick, 26 + breath), P(6, barrelEnd - 2 - kick, 26 + breath), C.ciano, 1);
     t.line(P(6, 10 - kick, 24 + breath), P(6, 10 - kick, 21 + breath), C.contorno, 3);
+    if (weapon === 'w002') {
+      const cylinder = P(6,12-kick,25+breath);
+      t.ellipse(cylinder[0],cylinder[1],3,3,C.contorno);
+      t.ellipse(cylinder[0],cylinder[1]-0.5,2,2,C.metalLuz);
+      t.pixel(...P(6,12-kick,26+breath),C.contorno);
+    } else if (weapon === 'w003') {
+      t.line(P(4,12-kick,25+breath),P(4,barrelEnd-kick,25+breath),C.contorno,3);
+      t.line(P(4,13-kick,25+breath),P(4,barrelEnd-kick,25+breath),C.metalLuz,1);
+      t.line(P(6,12-kick,24+breath),P(6,15-kick,24+breath),C.madeiraLuz,3);
+      t.line(P(6,7-kick,24+breath),P(6,10-kick,24+breath),C.madeira,3);
+    }
     // Flash pontual, pequeno e separado do sprite do projétil.
     if (firing && frame === 0) {
-      const tip = P(6, 21 - kick, 25 + breath), l = P(3, 19 - kick, 25 + breath), r = P(9, 19 - kick, 25 + breath);
+      const tip = P(6, barrelEnd + 3 - kick, 25 + breath), l = P(3, barrelEnd + 1 - kick, 25 + breath), r = P(9, barrelEnd + 1 - kick, 25 + breath);
       t.poly([muzzle,l,tip,r], C.ciano); t.line(muzzle, tip, C.branco, 1);
     }
   };
@@ -477,3 +490,6 @@ async function contactSheet(images) {
 }
 
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await generate();
+
+// Primitivas puras reutilizadas pela Etapa 2; importar não grava assets da Etapa 1.
+export { Tela, C, perspective, artAngle, object, legs, tile, text };

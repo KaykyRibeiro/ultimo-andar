@@ -1,0 +1,253 @@
+{
+  "rows": [
+    {
+      "k": 0,
+      "progress": 0,
+      "frame": "f00",
+      "uiProgress": "0.000",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 1,
+      "progress": 0.03333333333333333,
+      "frame": "f00",
+      "uiProgress": "0.033",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 2,
+      "progress": 0.06666666666666667,
+      "frame": "f01",
+      "uiProgress": "0.067",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 3,
+      "progress": 0.1,
+      "frame": "f01",
+      "uiProgress": "0.100",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 4,
+      "progress": 0.13333333333333333,
+      "frame": "f02",
+      "uiProgress": "0.133",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 5,
+      "progress": 0.16666666666666666,
+      "frame": "f02",
+      "uiProgress": "0.167",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 6,
+      "progress": 0.2,
+      "frame": "f03",
+      "uiProgress": "0.200",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 7,
+      "progress": 0.23333333333333334,
+      "frame": "f03",
+      "uiProgress": "0.233",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 8,
+      "progress": 0.26666666666666666,
+      "frame": "f04",
+      "uiProgress": "0.267",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 9,
+      "progress": 0.3,
+      "frame": "f04",
+      "uiProgress": "0.300",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 10,
+      "progress": 0.3333333333333333,
+      "frame": "f05",
+      "uiProgress": "0.333",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 11,
+      "progress": 0.36666666666666664,
+      "frame": "f05",
+      "uiProgress": "0.367",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 12,
+      "progress": 0.4,
+      "frame": "f06",
+      "uiProgress": "0.400",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 13,
+      "progress": 0.43333333333333335,
+      "frame": "f06",
+      "uiProgress": "0.433",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 14,
+      "progress": 0.4666666666666667,
+      "frame": "f07",
+      "uiProgress": "0.467",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 15,
+      "progress": 0.5,
+      "frame": "f07",
+      "uiProgress": "0.500",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 16,
+      "progress": 0.5333333333333333,
+      "frame": "f08",
+      "uiProgress": "0.533",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 17,
+      "progress": 0.5666666666666667,
+      "frame": "f08",
+      "uiProgress": "0.567",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 18,
+      "progress": 0.6,
+      "frame": "f09",
+      "uiProgress": "0.600",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 19,
+      "progress": 0.6333333333333333,
+      "frame": "f09",
+      "uiProgress": "0.633",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 20,
+      "progress": 0.6666666666666666,
+      "frame": "f10",
+      "uiProgress": "0.667",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 21,
+      "progress": 0.7,
+      "frame": "f10",
+      "uiProgress": "0.700",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 22,
+      "progress": 0.7333333333333333,
+      "frame": "f11",
+      "uiProgress": "0.733",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 23,
+      "progress": 0.7666666666666667,
+      "frame": "f11",
+      "uiProgress": "0.767",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 24,
+      "progress": 0.8,
+      "frame": "f12",
+      "uiProgress": "0.800",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 25,
+      "progress": 0.8333333333333334,
+      "frame": "f12",
+      "uiProgress": "0.833",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 26,
+      "progress": 0.8666666666666667,
+      "frame": "f13",
+      "uiProgress": "0.867",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 27,
+      "progress": 0.9,
+      "frame": "f13",
+      "uiProgress": "0.900",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 28,
+      "progress": 0.9333333333333333,
+      "frame": "f14",
+      "uiProgress": "0.933",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 29,
+      "progress": 0.9666666666666667,
+      "frame": "f14",
+      "uiProgress": "0.967",
+      "selectedInstance": "lab-w001",
+      "replaced": 0
+    },
+    {
+      "k": 30,
+      "progress": 0,
+      "frame": "f15",
+      "uiProgress": "1.000",
+      "selectedInstance": "arena-w002",
+      "replaced": 1
+    }
+  ],
+  "replacedAfterHolding": 1
+}
