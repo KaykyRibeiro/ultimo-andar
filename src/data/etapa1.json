@@ -1,0 +1,679 @@
+{
+  "stage": {
+    "id": 1,
+    "status": "proposta-etapa1",
+    "specPath": "design/etapa1/spec-combate.md",
+    "conflictsPath": "design/etapa1/contradicoes.md"
+  },
+  "simulation": {
+    "seed": 707001,
+    "stepHz": 60,
+    "referenceFloor": 1,
+    "pauseFreezesTimers": true
+  },
+  "display": {
+    "logicalWidth": 640,
+    "logicalHeight": 360
+  },
+  "aim": {
+    "sectorCount": 16,
+    "hysteresisDegrees": 2,
+    "deadZoneRadius": 8,
+    "initialAngleDegrees": 0,
+    "zeroAxis": "east",
+    "positiveRotation": "clockwise",
+    "deadZoneInclusive": true,
+    "projectileAngleMode": "continuous",
+    "legsDirectionCount": 8
+  },
+  "player": {
+    "id": "P07",
+    "maxHealth": 100,
+    "initialHealth": 100,
+    "initialShield": 0,
+    "moveSpeed": 155,
+    "collider": {
+      "shape": "circle",
+      "anchor": "feet",
+      "radius": 9
+    },
+    "normalizeMovement": true,
+    "weaponSlots": 3,
+    "initialWeapons": [
+      "W001",
+      "W002",
+      "W003"
+    ],
+    "initialActiveWeapon": "W001",
+    "labLoadout": true,
+    "normalInitialWeapons": [
+      "W001"
+    ],
+    "postDamageProtectionSeconds": 0.6,
+    "dash": {
+      "maxCharges": 2,
+      "initialCharges": 2,
+      "rechargeSeconds": 1.5,
+      "rechargeMode": "sequential",
+      "distance": 96,
+      "durationSeconds": 0.18,
+      "invulnerabilitySeconds": 0.12,
+      "directionPriority": "movement-then-aim",
+      "consumesChargeOnBlockedStart": true,
+      "requiresFreeEndpoint": true,
+      "collisionMode": "swept-circle",
+      "actionLockSeconds": 0.18
+    },
+    "pickup": {
+      "radius": 20,
+      "requiresUnblockedSegment": true
+    },
+    "healing": {
+      "initialFlasks": 2,
+      "maxFlasks": 3,
+      "healthPerFlask": 35,
+      "useSeconds": 0.65,
+      "movementMultiplier": 0.6,
+      "blocksFire": true,
+      "blockedAtFullHealth": true,
+      "interruptOnDamage": true,
+      "interruptOnDash": true,
+      "consumeAt": "completion"
+    }
+  },
+  "combat": {
+    "playerCriticalChance": 0.05,
+    "criticalMultiplier": 1.5,
+    "criticalRollScope": "activation",
+    "enemyCriticalChance": 0,
+    "instancePower": 1,
+    "physicalVsPhysicalMultiplier": 1,
+    "phaseVulnerability": 1,
+    "playerArmor": 0,
+    "damageRounding": "none",
+    "fireMode": "hold",
+    "autoReload": false,
+    "reloadStartsAfterCadence": true,
+    "interruptReloadOn": [
+      "weapon-switch",
+      "dash",
+      "death",
+      "heal-start"
+    ],
+    "fallbackMuzzle": {
+      "forwardOffset": 16
+    },
+    "collision": {
+      "movementSolidTags": [
+        "structural_wall",
+        "locked_door",
+        "arena_boundary",
+        "void",
+        "phaseable",
+        "enemy_body",
+        "player_body"
+      ],
+      "dashHardBlockTags": [
+        "structural_wall",
+        "locked_door",
+        "arena_boundary",
+        "void"
+      ],
+      "dashPassThroughTags": [
+        "phaseable",
+        "enemy_body"
+      ],
+      "projectileBlockTags": [
+        "structural_wall",
+        "locked_door",
+        "arena_boundary",
+        "phaseable"
+      ],
+      "sightBlockTags": [
+        "structural_wall",
+        "locked_door",
+        "arena_boundary",
+        "phaseable"
+      ],
+      "pickupBlockTags": [
+        "structural_wall",
+        "locked_door",
+        "arena_boundary",
+        "phaseable",
+        "void"
+      ],
+      "clearanceEpsilon": 0.01
+    }
+  },
+  "weapons": {
+    "W001": {
+      "name": "Pistola de Serviço",
+      "element": "fisico",
+      "damagePerActivation": 20,
+      "intervalSeconds": 0.3,
+      "ammoCost": 1,
+      "magazineCapacity": 12,
+      "reserveCapacity": 120,
+      "initialMagazine": 12,
+      "initialReserve": 48,
+      "reloadSeconds": 1.1,
+      "range": 420,
+      "projectileSpeed": 720,
+      "projectileRadius": 2,
+      "signature": {
+        "kind": "single",
+        "projectileCount": 1,
+        "maxDistinctTargetsPerProjectile": 1
+      }
+    },
+    "W002": {
+      "name": "Revólver do Porteiro",
+      "element": "fisico",
+      "damagePerActivation": 48,
+      "intervalSeconds": 0.8,
+      "ammoCost": 1,
+      "magazineCapacity": 6,
+      "reserveCapacity": 72,
+      "initialMagazine": 6,
+      "initialReserve": 18,
+      "reloadSeconds": 1.5,
+      "range": 450,
+      "projectileSpeed": 840,
+      "projectileRadius": 2,
+      "signature": {
+        "kind": "pierce",
+        "projectileCount": 1,
+        "maxDistinctTargetsPerProjectile": 2,
+        "secondTargetDamageMultiplier": 0.6
+      }
+    },
+    "W003": {
+      "name": "Escopeta de Bancada",
+      "element": "fisico",
+      "damagePerActivation": 54,
+      "intervalSeconds": 0.95,
+      "ammoCost": 1,
+      "magazineCapacity": 6,
+      "reserveCapacity": 54,
+      "initialMagazine": 6,
+      "initialReserve": 13,
+      "reloadSeconds": 1.6,
+      "range": 180,
+      "projectileSpeed": 600,
+      "projectileRadius": 2,
+      "signature": {
+        "kind": "fan",
+        "projectileCount": 6,
+        "damagePerProjectile": 9,
+        "totalSpreadDegrees": 50,
+        "projectileAngleOffsetsDegrees": [
+          -25,
+          -15,
+          -5,
+          5,
+          15,
+          25
+        ],
+        "maxDistinctTargetsPerProjectile": 1,
+        "maxHitsPerTargetPerActivation": 6
+      }
+    }
+  },
+  "enemy": {
+    "id": "E001",
+    "name": "Rato de Cabo",
+    "affinity": "fisico",
+    "maxHealth": 20,
+    "damage": 14,
+    "moveSpeed": 105,
+    "armor": 0,
+    "collider": {
+      "shape": "circle",
+      "anchor": "feet",
+      "radius": 8
+    },
+    "perceptionRadius": 260,
+    "requiresLineOfSight": true,
+    "lastSeenMemorySeconds": 2,
+    "zigzagAmplitude": 12,
+    "zigzagPeriodSeconds": 0.8,
+    "spawnWarningSeconds": 0.9,
+    "attack": {
+      "triggerDistance": 28,
+      "telegraphSeconds": 0.55,
+      "activeSeconds": 0.1,
+      "shape": "circle",
+      "centerOffset": 18,
+      "radius": 12,
+      "tracksAfterTelegraphStart": false,
+      "maxHitsPerAttack": 1,
+      "recoverySeconds": 0.5,
+      "additionalIntervalSeconds": 0.45,
+      "contactDamage": false
+    },
+    "sameTypeCap": 20,
+    "states": [
+      "SPAWN_WARNING",
+      "IDLE",
+      "CHASE",
+      "TELEGRAPH",
+      "ATTACK",
+      "RECOVERY",
+      "REPOSITION",
+      "DEAD"
+    ]
+  },
+  "ammunition": {
+    "capsulesPerEligibleDeath": 1,
+    "chargesPerCapsule": 1,
+    "lifetimeActiveCombatSeconds": 30,
+    "destination": "active-weapon-reserve",
+    "leaveOnGroundWhenReserveFull": true,
+    "deathRewardDeduplication": "enemy-instance-id",
+    "expiryBeforePickupOnTie": true,
+    "pickupOrigin": "enemy-feet-or-nearest-reachable-free-point",
+    "pauseExpiryInLootState": true
+  },
+  "arena": {
+    "id": "etapa1-laboratorio",
+    "tileSize": 32,
+    "widthTiles": 20,
+    "heightTiles": 11,
+    "coordinateOrigin": "top-left",
+    "geometryRectangles": "half-open",
+    "alignInViewport": "center",
+    "structuralWalls": [
+      {
+        "id": "wall-top",
+        "x": 0,
+        "y": 0,
+        "width": 20,
+        "height": 1
+      },
+      {
+        "id": "wall-bottom",
+        "x": 0,
+        "y": 10,
+        "width": 20,
+        "height": 1
+      },
+      {
+        "id": "wall-left",
+        "x": 0,
+        "y": 1,
+        "width": 1,
+        "height": 9
+      },
+      {
+        "id": "wall-right",
+        "x": 19,
+        "y": 1,
+        "width": 1,
+        "height": 9
+      },
+      {
+        "id": "wall-inner-north",
+        "x": 10,
+        "y": 2,
+        "width": 1,
+        "height": 2
+      },
+      {
+        "id": "wall-inner-south",
+        "x": 10,
+        "y": 7,
+        "width": 1,
+        "height": 2
+      }
+    ],
+    "phaseableObjects": [
+      {
+        "id": "table",
+        "x": 5,
+        "y": 3,
+        "width": 2,
+        "height": 1
+      },
+      {
+        "id": "crate",
+        "x": 14,
+        "y": 7,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "id": "cabinet",
+        "x": 5,
+        "y": 6,
+        "width": 2,
+        "height": 2
+      }
+    ],
+    "voids": [
+      {
+        "id": "pit",
+        "x": 13,
+        "y": 3,
+        "width": 2,
+        "height": 2
+      }
+    ],
+    "playerSpawn": {
+      "x": 3.5,
+      "y": 5.5
+    },
+    "enemySpawnPoints": [
+      {
+        "id": "s0",
+        "x": 16.5,
+        "y": 2.5
+      },
+      {
+        "id": "s1",
+        "x": 16.5,
+        "y": 8.5
+      },
+      {
+        "id": "s2",
+        "x": 8.5,
+        "y": 2.5
+      },
+      {
+        "id": "s3",
+        "x": 8.5,
+        "y": 8.5
+      },
+      {
+        "id": "s4",
+        "x": 3.5,
+        "y": 8.5
+      },
+      {
+        "id": "s5",
+        "x": 3.5,
+        "y": 2.5
+      }
+    ],
+    "waves": {
+      "initialDelaySeconds": 1,
+      "interWaveDelaySeconds": 2,
+      "repeat": false,
+      "maxAlive": 6,
+      "minimumPlayerSpawnDistance": 96,
+      "minimumEnemySpawnDistance": 20,
+      "blockedSpawnRetrySeconds": 0.25,
+      "completionState": "LOOT",
+      "definitions": [
+        {
+          "id": 1,
+          "enemyId": "E001",
+          "spawnPointOrder": [
+            "s0",
+            "s1"
+          ]
+        },
+        {
+          "id": 2,
+          "enemyId": "E001",
+          "spawnPointOrder": [
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": 3,
+          "enemyId": "E001",
+          "spawnPointOrder": [
+            "s0",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "policy": "longest-json-pointer-prefix",
+    "defaultStatus": "proposta-etapa1",
+    "defaultSource": "design/etapa1/spec-combate.md",
+    "defaultSection": "Contrato da Etapa 1 e rastreabilidade completa",
+    "sources": {
+      "T02": {
+        "file": "equipe/tarefas/etapa1.md",
+        "section": "T02 / T05 / contexto comum",
+        "status": "tarefa-do-gerente"
+      },
+      "P07": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/personagem/01_passageira_07.md",
+        "section": "Atributos iniciais propostos; Dash; Dano e morte",
+        "status": "concepcao-v0.1"
+      },
+      "COMBATE": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/02_combate_mira_e_dash.md",
+        "section": "Entrada; Resolução de tiro; Dash; Dano e controle",
+        "status": "concepcao-v0.1"
+      },
+      "ARTE": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/direcao/01_arte_e_animacao.md",
+        "section": "Escala e composição; Mira em todas as direções",
+        "status": "concepcao-v0.1"
+      },
+      "W001": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w001.md",
+        "section": "Parâmetros-base; Assinatura de disparo; Aquisição; Inventário e munição",
+        "status": "concepcao-v0.1"
+      },
+      "W002": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w002.md",
+        "section": "Parâmetros-base; Assinatura de disparo; Aquisição; Inventário e munição",
+        "status": "concepcao-v0.1"
+      },
+      "W003": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/armas/w003.md",
+        "section": "Parâmetros-base; Assinatura de disparo; Aquisição; Inventário e munição",
+        "status": "concepcao-v0.1"
+      },
+      "E001": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/inimigos/fraco/e001.md",
+        "section": "Parâmetros-base candidatos; Máquina de comportamento; Antecipação e contrajogada; Sinergia de horda; Recompensa",
+        "status": "concepcao-v0.1"
+      },
+      "LOOT": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/04_inventario_municao_e_loot.md",
+        "section": "Munição; Elegibilidade e exploração; Cura (somente para fechar Q solicitado em T02/T05)",
+        "status": "concepcao-v0.1"
+      },
+      "ELEMENTOS": {
+        "file": "Ultimo_Andar_Concepcao_Completa_v0_1/ultimo-andar/sistemas/03_elementos_e_estados.md",
+        "section": "Multiplicador de dano recebido: físico × Físico",
+        "status": "concepcao-v0.1"
+      }
+    },
+    "assignments": [
+      {
+        "source": "T02",
+        "paths": [
+          "/stage/id"
+        ]
+      },
+      {
+        "source": "ARTE",
+        "paths": [
+          "/display",
+          "/aim/sectorCount",
+          "/aim/hysteresisDegrees",
+          "/aim/deadZoneRadius",
+          "/aim/projectileAngleMode",
+          "/aim/legsDirectionCount",
+          "/arena/tileSize"
+        ]
+      },
+      {
+        "source": "P07",
+        "paths": [
+          "/player/id",
+          "/player/maxHealth",
+          "/player/initialShield",
+          "/player/moveSpeed",
+          "/player/collider",
+          "/player/weaponSlots",
+          "/player/postDamageProtectionSeconds",
+          "/player/dash/maxCharges",
+          "/player/dash/rechargeSeconds",
+          "/player/dash/rechargeMode",
+          "/player/dash/distance",
+          "/player/dash/durationSeconds",
+          "/player/dash/invulnerabilitySeconds",
+          "/player/dash/directionPriority",
+          "/player/pickup/radius",
+          "/player/healing/initialFlasks",
+          "/player/healing/maxFlasks",
+        "/player/healing/healthPerFlask",
+        "/player/normalInitialWeapons"
+        ]
+      },
+      {
+        "source": "COMBATE",
+        "paths": [
+          "/player/normalizeMovement",
+          "/player/dash/consumesChargeOnBlockedStart",
+          "/player/dash/requiresFreeEndpoint",
+          "/combat/playerCriticalChance",
+          "/combat/criticalMultiplier",
+          "/combat/collision/dashHardBlockTags",
+          "/combat/collision/dashPassThroughTags"
+        ]
+      },
+      {
+        "source": "LOOT",
+        "paths": [
+          "/player/healing/useSeconds",
+          "/player/healing/movementMultiplier",
+          "/player/healing/blocksFire",
+          "/player/healing/blockedAtFullHealth",
+          "/player/healing/interruptOnDamage",
+          "/player/healing/consumeAt",
+          "/ammunition/capsulesPerEligibleDeath",
+          "/ammunition/chargesPerCapsule",
+          "/ammunition/lifetimeActiveCombatSeconds",
+          "/ammunition/destination",
+          "/ammunition/leaveOnGroundWhenReserveFull",
+          "/ammunition/pauseExpiryInLootState"
+        ]
+      },
+      {
+        "source": "ELEMENTOS",
+        "paths": [
+          "/combat/physicalVsPhysicalMultiplier"
+        ],
+        "note": "C-05: seguir matriz; redação das fichas de armas é conflitante."
+      },
+      {
+        "source": "W001",
+        "paths": [
+          "/weapons/W001/name",
+          "/weapons/W001/element",
+          "/weapons/W001/damagePerActivation",
+          "/weapons/W001/intervalSeconds",
+          "/weapons/W001/ammoCost",
+          "/weapons/W001/magazineCapacity",
+          "/weapons/W001/reserveCapacity",
+          "/weapons/W001/initialMagazine",
+          "/weapons/W001/reloadSeconds",
+          "/weapons/W001/range"
+        ]
+      },
+      {
+        "source": "W002",
+        "paths": [
+          "/weapons/W002/name",
+          "/weapons/W002/element",
+          "/weapons/W002/damagePerActivation",
+          "/weapons/W002/intervalSeconds",
+          "/weapons/W002/ammoCost",
+          "/weapons/W002/magazineCapacity",
+          "/weapons/W002/reserveCapacity",
+          "/weapons/W002/initialMagazine",
+          "/weapons/W002/reloadSeconds",
+          "/weapons/W002/range"
+        ]
+      },
+      {
+        "source": "W003",
+        "paths": [
+          "/weapons/W003/name",
+          "/weapons/W003/element",
+          "/weapons/W003/damagePerActivation",
+          "/weapons/W003/intervalSeconds",
+          "/weapons/W003/ammoCost",
+          "/weapons/W003/magazineCapacity",
+          "/weapons/W003/reserveCapacity",
+          "/weapons/W003/initialMagazine",
+          "/weapons/W003/reloadSeconds",
+          "/weapons/W003/range"
+        ]
+      },
+      {
+        "source": "W001",
+        "paths": [
+          "/weapons/W001/initialReserve",
+          "/weapons/W001/signature"
+        ]
+      },
+      {
+        "source": "W002",
+        "paths": [
+          "/weapons/W002/signature"
+        ],
+        "note": "C-01: 48 é dano no primeiro alvo; segundo recebe 60%, não limita soma da cadeia."
+      },
+      {
+        "source": "W003",
+        "paths": [
+          "/weapons/W003/signature/kind",
+          "/weapons/W003/signature/projectileCount",
+          "/weapons/W003/signature/damagePerProjectile",
+          "/weapons/W003/signature/totalSpreadDegrees"
+        ]
+      },
+      {
+        "source": "E001",
+        "paths": [
+          "/enemy/id",
+          "/enemy/name",
+          "/enemy/affinity",
+          "/enemy/maxHealth",
+          "/enemy/damage",
+          "/enemy/moveSpeed",
+          "/enemy/armor",
+          "/enemy/perceptionRadius",
+          "/enemy/requiresLineOfSight",
+          "/enemy/spawnWarningSeconds",
+          "/enemy/attack/telegraphSeconds",
+          "/enemy/attack/tracksAfterTelegraphStart",
+          "/enemy/attack/recoverySeconds",
+          "/enemy/attack/additionalIntervalSeconds",
+          "/enemy/sameTypeCap"
+        ]
+    },
+    {
+      "source": "COMBATE",
+      "paths": [
+        "/combat/interruptReloadOn/0",
+        "/combat/interruptReloadOn/1"
+      ]
+    },
+    {
+      "source": "P07",
+      "paths": [
+        "/combat/interruptReloadOn/2"
+      ]
+    }
+  ]
+  }
+}

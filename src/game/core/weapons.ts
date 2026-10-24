@@ -1,0 +1,112 @@
+// Instância de arma: carregador, reserva, cadência e recarga interrompível.
+// Relógios são instantes absolutos do tempo de simulação: uma ação iniciada no instante t com duração D
+// conclui no primeiro passo em que agora >= t + D, sem arredondar a duração e sem depender da ordem do passo.
+import type { ReloadPhase } from '../../shared/contract';
+import type { WeaponDef } from '../config';
+import { TIME_EPS } from './math';
+
+export interface WeaponInstance {
+  def: WeaponDef;
+  magazine: number;
+  reserve: number;
+  /** Instante em que a cadência libera nova ativação; corre também com a arma inativa ou em dash. */
+  readyAt: number;
+  reload: ReloadPhase;
+  /** Início da contagem de reloadSeconds (fim da cadência pendente, se havia). */
+  reloadStartAt: number;
+  reloadEndsAt: number;
+}
+
+export function createWeapon(def: WeaponDef): WeaponInstance {
+  return {
+    def,
+    magazine: def.initialMagazine,
+    reserve: def.initialReserve,
+    readyAt: -Infinity,
+    reload: 'none',
+    reloadStartAt: 0,
+    reloadEndsAt: 0,
+  };
+}
+
+export function cadenceReady(w: WeaponInstance, now: number): boolean {
+  return now >= w.readyAt - TIME_EPS;
+}
+
+export function cooldownRemaining(w: WeaponInstance, now: number): number {
+  return cadenceReady(w, now) ? 0 : w.readyAt - now;
+}
+
+export function hasAmmoForShot(w: WeaponInstance): boolean {
+  return w.magazine >= w.def.ammoCost;
+}
+
+/** R só é aceito com arma não cheia, reserva positiva e sem recarga em curso. */
+export function canStartReload(w: WeaponInstance): boolean {
+  return w.reload === 'none' && w.magazine < w.def.magazineCapacity && w.reserve > 0;
+}
+
+/** Inicia recarga; se ainda houver cadência, aguarda seu fim e só então conta reloadSeconds. */
+export function startReload(w: WeaponInstance, now: number): boolean {
+  if (!canStartReload(w)) return false;
+  const start = Math.max(now, w.readyAt);
+  w.reloadStartAt = start;
+  w.reloadEndsAt = start + w.def.reloadSeconds;
+  w.reload = cadenceReady(w, now) ? 'reloading' : 'waiting-cadence';
+  return true;
+}
+
+/** Cancela espera/recarga sem transferência parcial e sem progresso guardado. */
+export function cancelReload(w: WeaponInstance): boolean {
+  if (w.reload === 'none') return false;
+  w.reload = 'none';
+  w.reloadStartAt = 0;
+  w.reloadEndsAt = 0;
+  return true;
+}
+
+/** Debita a ativação e inicia a cadência. O chamador já validou estado, cadência, munição e cano. */
+export function consumeShot(w: WeaponInstance, now: number): void {
+  w.magazine -= w.def.ammoCost;
+  w.readyAt = now + w.def.intervalSeconds;
+}
+
+/** Avança a recarga da arma ativa. Retorna a quantidade transferida no evento único de conclusão, ou null. */
+export function updateReload(w: WeaponInstance, now: number): number | null {
+  if (w.reload === 'none') return null;
+  if (now >= w.reloadEndsAt - TIME_EPS) return completeReload(w);
+  w.reload = now >= w.reloadStartAt - TIME_EPS ? 'reloading' : 'waiting-cadence';
+  return null;
+}
+
+/** Transferência atômica: min(capacidade − carregador, reserva) sai da reserva e entra no carregador. */
+export function completeReload(w: WeaponInstance): number {
+  const amount = Math.min(w.def.magazineCapacity - w.magazine, w.reserve);
+  w.reserve -= amount;
+  w.magazine += amount;
+  w.reload = 'none';
+  w.reloadStartAt = 0;
+  w.reloadEndsAt = 0;
+  return amount;
+}
+
+/** Cápsula soma cargas à reserva (nunca ao carregador). Retorna false se a reserva está cheia. */
+export function addReserve(w: WeaponInstance, charges: number): boolean {
+  if (w.reserve >= w.def.reserveCapacity) return false;
+  w.reserve = Math.min(w.def.reserveCapacity, w.reserve + charges);
+  return true;
+}
+
+export function reloadProgress(w: WeaponInstance, now: number): number {
+  if (w.reload !== 'reloading' || w.def.reloadSeconds <= 0) return 0;
+  return Math.min(1, Math.max(0, (now - w.reloadStartAt) / w.def.reloadSeconds));
+}
+
+/** Dano aliado: impacto × poder × físico-contra-físico × 100/(100+armadura) × vulnerabilidade × crítico. */
+export function computeDamage(
+  base: number,
+  m: { instancePower: number; elementMultiplier: number; armor: number; phaseVulnerability: number; criticalMultiplier: number | null },
+): number {
+  const defense = 100 / (100 + Math.max(0, m.armor));
+  return base * m.instancePower * m.elementMultiplier * defense * m.phaseVulnerability * (m.criticalMultiplier ?? 1);
+}

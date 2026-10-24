@@ -1,0 +1,165 @@
+{
+  "frames": {
+    "tiles/chao": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "tiles/parede-estrutural": {
+      "frame": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "tiles/mesa-phaseable": {
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "tiles/caixa-phaseable": {
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "tiles/fosso": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "customData": {
+        "pivotPixels": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  },
+  "meta": {
+    "app": "Ultimo Andar / gerador autoral etapa1",
+    "version": "1.0",
+    "image": "tiles.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 160,
+      "h": 32
+    },
+    "scale": "1"
+  }
+}

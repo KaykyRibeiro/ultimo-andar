@@ -1,0 +1,3194 @@
+{
+  "schema": "ultimo-andar/arte-etapa1/v1",
+  "status": "provisorio",
+  "generator": "tools/art/gerar-etapa1.mjs",
+  "coordinateSystem": {
+    "units": "pixels-logicos",
+    "angleZero": "E",
+    "positiveAngle": "clockwise",
+    "screenY": "down",
+    "p07FootPivot": {
+      "x": 24,
+      "y": 58
+    }
+  },
+  "provenance": {
+    "origin": "Codigo de desenho autoral do projeto; sem recursos externos",
+    "externalAssets": [],
+    "license": "Uso no projeto Ultimo Andar; nenhuma licenca externa incorporada"
+  },
+  "palette": {
+    "contorno": "#141c2b",
+    "sombra": "#0b101b",
+    "branco": "#f5fbef",
+    "amarelo": "#ead07a",
+    "amareloLuz": "#fff0ad",
+    "amareloSombra": "#aa803e",
+    "ciano": "#69e1e8",
+    "cianoSombra": "#337e99",
+    "pele": "#dba879",
+    "peleSombra": "#95694e",
+    "cabelo": "#493b3d",
+    "cabeloLuz": "#77605a",
+    "tecido": "#354557",
+    "tecidoLuz": "#617184",
+    "borracha": "#202b3b",
+    "metal": "#83939e",
+    "metalLuz": "#bdcad0",
+    "rato": "#919aa6",
+    "ratoSombra": "#596775",
+    "orelha": "#be9290",
+    "perigo": "#f59b52",
+    "perigoLuz": "#ffd28a",
+    "chao": "#303e4c",
+    "chaoLuz": "#3c4c5b",
+    "junta": "#222d3c",
+    "parede": "#536573",
+    "paredeLuz": "#758692",
+    "madeira": "#78634e",
+    "madeiraLuz": "#ac9165",
+    "fosso": "#101723"
+  },
+  "directions16": [
+    {
+      "index": 0,
+      "name": "E",
+      "degrees": 0,
+      "radians": 0
+    },
+    {
+      "index": 1,
+      "name": "ESE",
+      "degrees": 22.5,
+      "radians": 0.39269908169872414
+    },
+    {
+      "index": 2,
+      "name": "SE",
+      "degrees": 45,
+      "radians": 0.7853981633974483
+    },
+    {
+      "index": 3,
+      "name": "SSE",
+      "degrees": 67.5,
+      "radians": 1.1780972450961724
+    },
+    {
+      "index": 4,
+      "name": "S",
+      "degrees": 90,
+      "radians": 1.5707963267948966
+    },
+    {
+      "index": 5,
+      "name": "SSW",
+      "degrees": 112.5,
+      "radians": 1.9634954084936207
+    },
+    {
+      "index": 6,
+      "name": "SW",
+      "degrees": 135,
+      "radians": 2.356194490192345
+    },
+    {
+      "index": 7,
+      "name": "WSW",
+      "degrees": 157.5,
+      "radians": 2.748893571891069
+    },
+    {
+      "index": 8,
+      "name": "W",
+      "degrees": 180,
+      "radians": 3.141592653589793
+    },
+    {
+      "index": 9,
+      "name": "WNW",
+      "degrees": 202.5,
+      "radians": 3.5342917352885173
+    },
+    {
+      "index": 10,
+      "name": "NW",
+      "degrees": 225,
+      "radians": 3.9269908169872414
+    },
+    {
+      "index": 11,
+      "name": "NNW",
+      "degrees": 247.5,
+      "radians": 4.319689898685965
+    },
+    {
+      "index": 12,
+      "name": "N",
+      "degrees": 270,
+      "radians": 4.71238898038469
+    },
+    {
+      "index": 13,
+      "name": "NNE",
+      "degrees": 292.5,
+      "radians": 5.105088062083414
+    },
+    {
+      "index": 14,
+      "name": "NE",
+      "degrees": 315,
+      "radians": 5.497787143782138
+    },
+    {
+      "index": 15,
+      "name": "ENE",
+      "degrees": 337.5,
+      "radians": 5.890486225480862
+    }
+  ],
+  "directions8": [
+    {
+      "index": 0,
+      "name": "E",
+      "degrees": 0
+    },
+    {
+      "index": 1,
+      "name": "SE",
+      "degrees": 45
+    },
+    {
+      "index": 2,
+      "name": "S",
+      "degrees": 90
+    },
+    {
+      "index": 3,
+      "name": "SW",
+      "degrees": 135
+    },
+    {
+      "index": 4,
+      "name": "W",
+      "degrees": 180
+    },
+    {
+      "index": 5,
+      "name": "NW",
+      "degrees": 225
+    },
+    {
+      "index": 6,
+      "name": "N",
+      "degrees": 270
+    },
+    {
+      "index": 7,
+      "name": "NE",
+      "degrees": 315
+    }
+  ],
+  "atlases": [
+    {
+      "key": "p07-tronco",
+      "image": "p07-tronco.png",
+      "data": "p07-tronco.json",
+      "frames": 160,
+      "frameSize": {
+        "w": 48,
+        "h": 64
+      },
+      "pivot": {
+        "x": 24,
+        "y": 58
+      }
+    },
+    {
+      "key": "p07-pernas",
+      "image": "p07-pernas.png",
+      "data": "p07-pernas.json",
+      "frames": 72,
+      "frameSize": {
+        "w": 48,
+        "h": 64
+      },
+      "pivot": {
+        "x": 24,
+        "y": 58
+      }
+    },
+    {
+      "key": "e001",
+      "image": "e001.png",
+      "data": "e001.json",
+      "frames": 256,
+      "frameSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 16,
+        "y": 23
+      }
+    },
+    {
+      "key": "objetos",
+      "image": "objetos.png",
+      "data": "objetos.json",
+      "frames": 5,
+      "frameSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 16,
+        "y": 16
+      }
+    },
+    {
+      "key": "tiles",
+      "image": "tiles.png",
+      "data": "tiles.json",
+      "frames": 5,
+      "frameSize": {
+        "w": 32,
+        "h": 32
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "animations": [
+    {
+      "key": "p07-tronco/idle/d00",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d00/f00",
+        "p07-tronco/idle/d00/f01",
+        "p07-tronco/idle/d00/f02",
+        "p07-tronco/idle/d00/f03",
+        "p07-tronco/idle/d00/f04",
+        "p07-tronco/idle/d00/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d01",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d01/f00",
+        "p07-tronco/idle/d01/f01",
+        "p07-tronco/idle/d01/f02",
+        "p07-tronco/idle/d01/f03",
+        "p07-tronco/idle/d01/f04",
+        "p07-tronco/idle/d01/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d02",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d02/f00",
+        "p07-tronco/idle/d02/f01",
+        "p07-tronco/idle/d02/f02",
+        "p07-tronco/idle/d02/f03",
+        "p07-tronco/idle/d02/f04",
+        "p07-tronco/idle/d02/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d03",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d03/f00",
+        "p07-tronco/idle/d03/f01",
+        "p07-tronco/idle/d03/f02",
+        "p07-tronco/idle/d03/f03",
+        "p07-tronco/idle/d03/f04",
+        "p07-tronco/idle/d03/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d04",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d04/f00",
+        "p07-tronco/idle/d04/f01",
+        "p07-tronco/idle/d04/f02",
+        "p07-tronco/idle/d04/f03",
+        "p07-tronco/idle/d04/f04",
+        "p07-tronco/idle/d04/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d05",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d05/f00",
+        "p07-tronco/idle/d05/f01",
+        "p07-tronco/idle/d05/f02",
+        "p07-tronco/idle/d05/f03",
+        "p07-tronco/idle/d05/f04",
+        "p07-tronco/idle/d05/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d06",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d06/f00",
+        "p07-tronco/idle/d06/f01",
+        "p07-tronco/idle/d06/f02",
+        "p07-tronco/idle/d06/f03",
+        "p07-tronco/idle/d06/f04",
+        "p07-tronco/idle/d06/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d07",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d07/f00",
+        "p07-tronco/idle/d07/f01",
+        "p07-tronco/idle/d07/f02",
+        "p07-tronco/idle/d07/f03",
+        "p07-tronco/idle/d07/f04",
+        "p07-tronco/idle/d07/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d08",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d08/f00",
+        "p07-tronco/idle/d08/f01",
+        "p07-tronco/idle/d08/f02",
+        "p07-tronco/idle/d08/f03",
+        "p07-tronco/idle/d08/f04",
+        "p07-tronco/idle/d08/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d09",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d09/f00",
+        "p07-tronco/idle/d09/f01",
+        "p07-tronco/idle/d09/f02",
+        "p07-tronco/idle/d09/f03",
+        "p07-tronco/idle/d09/f04",
+        "p07-tronco/idle/d09/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d10",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d10/f00",
+        "p07-tronco/idle/d10/f01",
+        "p07-tronco/idle/d10/f02",
+        "p07-tronco/idle/d10/f03",
+        "p07-tronco/idle/d10/f04",
+        "p07-tronco/idle/d10/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d11",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d11/f00",
+        "p07-tronco/idle/d11/f01",
+        "p07-tronco/idle/d11/f02",
+        "p07-tronco/idle/d11/f03",
+        "p07-tronco/idle/d11/f04",
+        "p07-tronco/idle/d11/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d12",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d12/f00",
+        "p07-tronco/idle/d12/f01",
+        "p07-tronco/idle/d12/f02",
+        "p07-tronco/idle/d12/f03",
+        "p07-tronco/idle/d12/f04",
+        "p07-tronco/idle/d12/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d13",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d13/f00",
+        "p07-tronco/idle/d13/f01",
+        "p07-tronco/idle/d13/f02",
+        "p07-tronco/idle/d13/f03",
+        "p07-tronco/idle/d13/f04",
+        "p07-tronco/idle/d13/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d14",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d14/f00",
+        "p07-tronco/idle/d14/f01",
+        "p07-tronco/idle/d14/f02",
+        "p07-tronco/idle/d14/f03",
+        "p07-tronco/idle/d14/f04",
+        "p07-tronco/idle/d14/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/idle/d15",
+      "atlas": "p07-tronco",
+      "frameRate": 8,
+      "repeat": -1,
+      "frames": [
+        "p07-tronco/idle/d15/f00",
+        "p07-tronco/idle/d15/f01",
+        "p07-tronco/idle/d15/f02",
+        "p07-tronco/idle/d15/f03",
+        "p07-tronco/idle/d15/f04",
+        "p07-tronco/idle/d15/f05"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d00",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d00/f00",
+        "p07-tronco/disparo/d00/f01",
+        "p07-tronco/disparo/d00/f02",
+        "p07-tronco/disparo/d00/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d01",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d01/f00",
+        "p07-tronco/disparo/d01/f01",
+        "p07-tronco/disparo/d01/f02",
+        "p07-tronco/disparo/d01/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d02",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d02/f00",
+        "p07-tronco/disparo/d02/f01",
+        "p07-tronco/disparo/d02/f02",
+        "p07-tronco/disparo/d02/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d03",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d03/f00",
+        "p07-tronco/disparo/d03/f01",
+        "p07-tronco/disparo/d03/f02",
+        "p07-tronco/disparo/d03/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d04",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d04/f00",
+        "p07-tronco/disparo/d04/f01",
+        "p07-tronco/disparo/d04/f02",
+        "p07-tronco/disparo/d04/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d05",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d05/f00",
+        "p07-tronco/disparo/d05/f01",
+        "p07-tronco/disparo/d05/f02",
+        "p07-tronco/disparo/d05/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d06",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d06/f00",
+        "p07-tronco/disparo/d06/f01",
+        "p07-tronco/disparo/d06/f02",
+        "p07-tronco/disparo/d06/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d07",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d07/f00",
+        "p07-tronco/disparo/d07/f01",
+        "p07-tronco/disparo/d07/f02",
+        "p07-tronco/disparo/d07/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d08",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d08/f00",
+        "p07-tronco/disparo/d08/f01",
+        "p07-tronco/disparo/d08/f02",
+        "p07-tronco/disparo/d08/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d09",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d09/f00",
+        "p07-tronco/disparo/d09/f01",
+        "p07-tronco/disparo/d09/f02",
+        "p07-tronco/disparo/d09/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d10",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d10/f00",
+        "p07-tronco/disparo/d10/f01",
+        "p07-tronco/disparo/d10/f02",
+        "p07-tronco/disparo/d10/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d11",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d11/f00",
+        "p07-tronco/disparo/d11/f01",
+        "p07-tronco/disparo/d11/f02",
+        "p07-tronco/disparo/d11/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d12",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d12/f00",
+        "p07-tronco/disparo/d12/f01",
+        "p07-tronco/disparo/d12/f02",
+        "p07-tronco/disparo/d12/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d13",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d13/f00",
+        "p07-tronco/disparo/d13/f01",
+        "p07-tronco/disparo/d13/f02",
+        "p07-tronco/disparo/d13/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d14",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d14/f00",
+        "p07-tronco/disparo/d14/f01",
+        "p07-tronco/disparo/d14/f02",
+        "p07-tronco/disparo/d14/f03"
+      ]
+    },
+    {
+      "key": "p07-tronco/disparo/d15",
+      "atlas": "p07-tronco",
+      "frameRate": 24,
+      "repeat": 0,
+      "frames": [
+        "p07-tronco/disparo/d15/f00",
+        "p07-tronco/disparo/d15/f01",
+        "p07-tronco/disparo/d15/f02",
+        "p07-tronco/disparo/d15/f03"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d00",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d00/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d01",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d01/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d02",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d02/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d03",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d03/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d04",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d04/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d05",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d05/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d06",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d06/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/parado/d07",
+      "atlas": "p07-pernas",
+      "frameRate": 1,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/parado/d07/f00"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d00",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d00/f00",
+        "p07-pernas/locomocao/d00/f01",
+        "p07-pernas/locomocao/d00/f02",
+        "p07-pernas/locomocao/d00/f03",
+        "p07-pernas/locomocao/d00/f04",
+        "p07-pernas/locomocao/d00/f05",
+        "p07-pernas/locomocao/d00/f06",
+        "p07-pernas/locomocao/d00/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d01",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d01/f00",
+        "p07-pernas/locomocao/d01/f01",
+        "p07-pernas/locomocao/d01/f02",
+        "p07-pernas/locomocao/d01/f03",
+        "p07-pernas/locomocao/d01/f04",
+        "p07-pernas/locomocao/d01/f05",
+        "p07-pernas/locomocao/d01/f06",
+        "p07-pernas/locomocao/d01/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d02",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d02/f00",
+        "p07-pernas/locomocao/d02/f01",
+        "p07-pernas/locomocao/d02/f02",
+        "p07-pernas/locomocao/d02/f03",
+        "p07-pernas/locomocao/d02/f04",
+        "p07-pernas/locomocao/d02/f05",
+        "p07-pernas/locomocao/d02/f06",
+        "p07-pernas/locomocao/d02/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d03",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d03/f00",
+        "p07-pernas/locomocao/d03/f01",
+        "p07-pernas/locomocao/d03/f02",
+        "p07-pernas/locomocao/d03/f03",
+        "p07-pernas/locomocao/d03/f04",
+        "p07-pernas/locomocao/d03/f05",
+        "p07-pernas/locomocao/d03/f06",
+        "p07-pernas/locomocao/d03/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d04",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d04/f00",
+        "p07-pernas/locomocao/d04/f01",
+        "p07-pernas/locomocao/d04/f02",
+        "p07-pernas/locomocao/d04/f03",
+        "p07-pernas/locomocao/d04/f04",
+        "p07-pernas/locomocao/d04/f05",
+        "p07-pernas/locomocao/d04/f06",
+        "p07-pernas/locomocao/d04/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d05",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d05/f00",
+        "p07-pernas/locomocao/d05/f01",
+        "p07-pernas/locomocao/d05/f02",
+        "p07-pernas/locomocao/d05/f03",
+        "p07-pernas/locomocao/d05/f04",
+        "p07-pernas/locomocao/d05/f05",
+        "p07-pernas/locomocao/d05/f06",
+        "p07-pernas/locomocao/d05/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d06",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d06/f00",
+        "p07-pernas/locomocao/d06/f01",
+        "p07-pernas/locomocao/d06/f02",
+        "p07-pernas/locomocao/d06/f03",
+        "p07-pernas/locomocao/d06/f04",
+        "p07-pernas/locomocao/d06/f05",
+        "p07-pernas/locomocao/d06/f06",
+        "p07-pernas/locomocao/d06/f07"
+      ]
+    },
+    {
+      "key": "p07-pernas/locomocao/d07",
+      "atlas": "p07-pernas",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "p07-pernas/locomocao/d07/f00",
+        "p07-pernas/locomocao/d07/f01",
+        "p07-pernas/locomocao/d07/f02",
+        "p07-pernas/locomocao/d07/f03",
+        "p07-pernas/locomocao/d07/f04",
+        "p07-pernas/locomocao/d07/f05",
+        "p07-pernas/locomocao/d07/f06",
+        "p07-pernas/locomocao/d07/f07"
+      ]
+    },
+    {
+      "key": "e001/idle/d00",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d00/f00",
+        "e001/idle/d00/f01",
+        "e001/idle/d00/f02",
+        "e001/idle/d00/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d01",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d01/f00",
+        "e001/idle/d01/f01",
+        "e001/idle/d01/f02",
+        "e001/idle/d01/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d02",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d02/f00",
+        "e001/idle/d02/f01",
+        "e001/idle/d02/f02",
+        "e001/idle/d02/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d03",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d03/f00",
+        "e001/idle/d03/f01",
+        "e001/idle/d03/f02",
+        "e001/idle/d03/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d04",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d04/f00",
+        "e001/idle/d04/f01",
+        "e001/idle/d04/f02",
+        "e001/idle/d04/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d05",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d05/f00",
+        "e001/idle/d05/f01",
+        "e001/idle/d05/f02",
+        "e001/idle/d05/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d06",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d06/f00",
+        "e001/idle/d06/f01",
+        "e001/idle/d06/f02",
+        "e001/idle/d06/f03"
+      ]
+    },
+    {
+      "key": "e001/idle/d07",
+      "atlas": "e001",
+      "frameRate": 6,
+      "repeat": -1,
+      "frames": [
+        "e001/idle/d07/f00",
+        "e001/idle/d07/f01",
+        "e001/idle/d07/f02",
+        "e001/idle/d07/f03"
+      ]
+    },
+    {
+      "key": "e001/move/d00",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d00/f00",
+        "e001/move/d00/f01",
+        "e001/move/d00/f02",
+        "e001/move/d00/f03",
+        "e001/move/d00/f04",
+        "e001/move/d00/f05",
+        "e001/move/d00/f06",
+        "e001/move/d00/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d01",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d01/f00",
+        "e001/move/d01/f01",
+        "e001/move/d01/f02",
+        "e001/move/d01/f03",
+        "e001/move/d01/f04",
+        "e001/move/d01/f05",
+        "e001/move/d01/f06",
+        "e001/move/d01/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d02",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d02/f00",
+        "e001/move/d02/f01",
+        "e001/move/d02/f02",
+        "e001/move/d02/f03",
+        "e001/move/d02/f04",
+        "e001/move/d02/f05",
+        "e001/move/d02/f06",
+        "e001/move/d02/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d03",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d03/f00",
+        "e001/move/d03/f01",
+        "e001/move/d03/f02",
+        "e001/move/d03/f03",
+        "e001/move/d03/f04",
+        "e001/move/d03/f05",
+        "e001/move/d03/f06",
+        "e001/move/d03/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d04",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d04/f00",
+        "e001/move/d04/f01",
+        "e001/move/d04/f02",
+        "e001/move/d04/f03",
+        "e001/move/d04/f04",
+        "e001/move/d04/f05",
+        "e001/move/d04/f06",
+        "e001/move/d04/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d05",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d05/f00",
+        "e001/move/d05/f01",
+        "e001/move/d05/f02",
+        "e001/move/d05/f03",
+        "e001/move/d05/f04",
+        "e001/move/d05/f05",
+        "e001/move/d05/f06",
+        "e001/move/d05/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d06",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d06/f00",
+        "e001/move/d06/f01",
+        "e001/move/d06/f02",
+        "e001/move/d06/f03",
+        "e001/move/d06/f04",
+        "e001/move/d06/f05",
+        "e001/move/d06/f06",
+        "e001/move/d06/f07"
+      ]
+    },
+    {
+      "key": "e001/move/d07",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": -1,
+      "frames": [
+        "e001/move/d07/f00",
+        "e001/move/d07/f01",
+        "e001/move/d07/f02",
+        "e001/move/d07/f03",
+        "e001/move/d07/f04",
+        "e001/move/d07/f05",
+        "e001/move/d07/f06",
+        "e001/move/d07/f07"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d00",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d00/f00",
+        "e001/preparacao/d00/f01",
+        "e001/preparacao/d00/f02",
+        "e001/preparacao/d00/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d01",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d01/f00",
+        "e001/preparacao/d01/f01",
+        "e001/preparacao/d01/f02",
+        "e001/preparacao/d01/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d02",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d02/f00",
+        "e001/preparacao/d02/f01",
+        "e001/preparacao/d02/f02",
+        "e001/preparacao/d02/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d03",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d03/f00",
+        "e001/preparacao/d03/f01",
+        "e001/preparacao/d03/f02",
+        "e001/preparacao/d03/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d04",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d04/f00",
+        "e001/preparacao/d04/f01",
+        "e001/preparacao/d04/f02",
+        "e001/preparacao/d04/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d05",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d05/f00",
+        "e001/preparacao/d05/f01",
+        "e001/preparacao/d05/f02",
+        "e001/preparacao/d05/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d06",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d06/f00",
+        "e001/preparacao/d06/f01",
+        "e001/preparacao/d06/f02",
+        "e001/preparacao/d06/f03"
+      ]
+    },
+    {
+      "key": "e001/preparacao/d07",
+      "atlas": "e001",
+      "frameRate": 7.2727272727272725,
+      "repeat": 0,
+      "frames": [
+        "e001/preparacao/d07/f00",
+        "e001/preparacao/d07/f01",
+        "e001/preparacao/d07/f02",
+        "e001/preparacao/d07/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d00",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d00/f00",
+        "e001/ataque/d00/f01",
+        "e001/ataque/d00/f02",
+        "e001/ataque/d00/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d01",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d01/f00",
+        "e001/ataque/d01/f01",
+        "e001/ataque/d01/f02",
+        "e001/ataque/d01/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d02",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d02/f00",
+        "e001/ataque/d02/f01",
+        "e001/ataque/d02/f02",
+        "e001/ataque/d02/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d03",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d03/f00",
+        "e001/ataque/d03/f01",
+        "e001/ataque/d03/f02",
+        "e001/ataque/d03/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d04",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d04/f00",
+        "e001/ataque/d04/f01",
+        "e001/ataque/d04/f02",
+        "e001/ataque/d04/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d05",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d05/f00",
+        "e001/ataque/d05/f01",
+        "e001/ataque/d05/f02",
+        "e001/ataque/d05/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d06",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d06/f00",
+        "e001/ataque/d06/f01",
+        "e001/ataque/d06/f02",
+        "e001/ataque/d06/f03"
+      ]
+    },
+    {
+      "key": "e001/ataque/d07",
+      "atlas": "e001",
+      "frameRate": 20,
+      "repeat": 0,
+      "frames": [
+        "e001/ataque/d07/f00",
+        "e001/ataque/d07/f01",
+        "e001/ataque/d07/f02",
+        "e001/ataque/d07/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d00",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d00/f00",
+        "e001/recuperacao/d00/f01",
+        "e001/recuperacao/d00/f02",
+        "e001/recuperacao/d00/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d01",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d01/f00",
+        "e001/recuperacao/d01/f01",
+        "e001/recuperacao/d01/f02",
+        "e001/recuperacao/d01/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d02",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d02/f00",
+        "e001/recuperacao/d02/f01",
+        "e001/recuperacao/d02/f02",
+        "e001/recuperacao/d02/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d03",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d03/f00",
+        "e001/recuperacao/d03/f01",
+        "e001/recuperacao/d03/f02",
+        "e001/recuperacao/d03/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d04",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d04/f00",
+        "e001/recuperacao/d04/f01",
+        "e001/recuperacao/d04/f02",
+        "e001/recuperacao/d04/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d05",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d05/f00",
+        "e001/recuperacao/d05/f01",
+        "e001/recuperacao/d05/f02",
+        "e001/recuperacao/d05/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d06",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d06/f00",
+        "e001/recuperacao/d06/f01",
+        "e001/recuperacao/d06/f02",
+        "e001/recuperacao/d06/f03"
+      ]
+    },
+    {
+      "key": "e001/recuperacao/d07",
+      "atlas": "e001",
+      "frameRate": 8,
+      "repeat": 0,
+      "frames": [
+        "e001/recuperacao/d07/f00",
+        "e001/recuperacao/d07/f01",
+        "e001/recuperacao/d07/f02",
+        "e001/recuperacao/d07/f03"
+      ]
+    },
+    {
+      "key": "e001/impacto/d00",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d00/f00",
+        "e001/impacto/d00/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d01",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d01/f00",
+        "e001/impacto/d01/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d02",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d02/f00",
+        "e001/impacto/d02/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d03",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d03/f00",
+        "e001/impacto/d03/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d04",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d04/f00",
+        "e001/impacto/d04/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d05",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d05/f00",
+        "e001/impacto/d05/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d06",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d06/f00",
+        "e001/impacto/d06/f01"
+      ]
+    },
+    {
+      "key": "e001/impacto/d07",
+      "atlas": "e001",
+      "frameRate": 12,
+      "repeat": 0,
+      "frames": [
+        "e001/impacto/d07/f00",
+        "e001/impacto/d07/f01"
+      ]
+    },
+    {
+      "key": "e001/morte/d00",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d00/f00",
+        "e001/morte/d00/f01",
+        "e001/morte/d00/f02",
+        "e001/morte/d00/f03",
+        "e001/morte/d00/f04",
+        "e001/morte/d00/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d01",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d01/f00",
+        "e001/morte/d01/f01",
+        "e001/morte/d01/f02",
+        "e001/morte/d01/f03",
+        "e001/morte/d01/f04",
+        "e001/morte/d01/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d02",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d02/f00",
+        "e001/morte/d02/f01",
+        "e001/morte/d02/f02",
+        "e001/morte/d02/f03",
+        "e001/morte/d02/f04",
+        "e001/morte/d02/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d03",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d03/f00",
+        "e001/morte/d03/f01",
+        "e001/morte/d03/f02",
+        "e001/morte/d03/f03",
+        "e001/morte/d03/f04",
+        "e001/morte/d03/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d04",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d04/f00",
+        "e001/morte/d04/f01",
+        "e001/morte/d04/f02",
+        "e001/morte/d04/f03",
+        "e001/morte/d04/f04",
+        "e001/morte/d04/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d05",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d05/f00",
+        "e001/morte/d05/f01",
+        "e001/morte/d05/f02",
+        "e001/morte/d05/f03",
+        "e001/morte/d05/f04",
+        "e001/morte/d05/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d06",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d06/f00",
+        "e001/morte/d06/f01",
+        "e001/morte/d06/f02",
+        "e001/morte/d06/f03",
+        "e001/morte/d06/f04",
+        "e001/morte/d06/f05"
+      ]
+    },
+    {
+      "key": "e001/morte/d07",
+      "atlas": "e001",
+      "frameRate": 10,
+      "repeat": 0,
+      "frames": [
+        "e001/morte/d07/f00",
+        "e001/morte/d07/f01",
+        "e001/morte/d07/f02",
+        "e001/morte/d07/f03",
+        "e001/morte/d07/f04",
+        "e001/morte/d07/f05"
+      ]
+    }
+  ],
+  "poseAnchors": {
+    "p07-tronco/idle/d00/f00": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d00/f01": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d00/f02": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 35
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 35
+      }
+    },
+    "p07-tronco/idle/d00/f03": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 35
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 35
+      }
+    },
+    "p07-tronco/idle/d00/f04": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d00/f05": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d01/f00": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d01/f01": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d01/f02": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d01/f03": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d01/f04": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d01/f05": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d02/f00": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d02/f01": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d02/f02": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d02/f03": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d02/f04": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d02/f05": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d03/f00": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d03/f01": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d03/f02": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d03/f03": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d03/f04": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d03/f05": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d04/f00": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d04/f01": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d04/f02": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d04/f03": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d04/f04": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d04/f05": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/idle/d05/f00": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d05/f01": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d05/f02": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d05/f03": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d05/f04": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d05/f05": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 41
+      }
+    },
+    "p07-tronco/idle/d06/f00": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d06/f01": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d06/f02": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 35
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 39
+      }
+    },
+    "p07-tronco/idle/d06/f03": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 35
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 39
+      }
+    },
+    "p07-tronco/idle/d06/f04": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d06/f05": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 40
+      }
+    },
+    "p07-tronco/idle/d07/f00": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d07/f01": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d07/f02": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 33
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 35
+      }
+    },
+    "p07-tronco/idle/d07/f03": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 33
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 35
+      }
+    },
+    "p07-tronco/idle/d07/f04": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d07/f05": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 36
+      }
+    },
+    "p07-tronco/idle/d08/f00": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d08/f01": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d08/f02": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 29
+      }
+    },
+    "p07-tronco/idle/d08/f03": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 29
+      }
+    },
+    "p07-tronco/idle/d08/f04": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d08/f05": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d09/f00": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d09/f01": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d09/f02": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d09/f03": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d09/f04": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d09/f05": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d10/f00": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d10/f01": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d10/f02": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 26
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 23
+      }
+    },
+    "p07-tronco/idle/d10/f03": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 26
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 23
+      }
+    },
+    "p07-tronco/idle/d10/f04": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d10/f05": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d11/f00": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d11/f01": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d11/f02": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 26
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 23
+      }
+    },
+    "p07-tronco/idle/d11/f03": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 26
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 23
+      }
+    },
+    "p07-tronco/idle/d11/f04": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d11/f05": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d12/f00": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d12/f01": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d12/f02": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 23
+      }
+    },
+    "p07-tronco/idle/d12/f03": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 23
+      }
+    },
+    "p07-tronco/idle/d12/f04": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d12/f05": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d13/f00": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d13/f01": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d13/f02": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d13/f03": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 24
+      }
+    },
+    "p07-tronco/idle/d13/f04": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d13/f05": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d14/f00": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 26
+      }
+    },
+    "p07-tronco/idle/d14/f01": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 26
+      }
+    },
+    "p07-tronco/idle/d14/f02": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d14/f03": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 25
+      }
+    },
+    "p07-tronco/idle/d14/f04": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 26
+      }
+    },
+    "p07-tronco/idle/d14/f05": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 26
+      }
+    },
+    "p07-tronco/idle/d15/f00": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d15/f01": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d15/f02": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 31
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 29
+      }
+    },
+    "p07-tronco/idle/d15/f03": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 31
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 29
+      }
+    },
+    "p07-tronco/idle/d15/f04": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 30
+      }
+    },
+    "p07-tronco/idle/d15/f05": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d00/f00": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 40,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d00/f01": {
+      "maoDianteira": {
+        "x": 33,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 41,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d00/f02": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d00/f03": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d01/f00": {
+      "maoDianteira": {
+        "x": 26,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "p07-tronco/disparo/d01/f01": {
+      "maoDianteira": {
+        "x": 27,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 33,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d01/f02": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d01/f03": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d02/f00": {
+      "maoDianteira": {
+        "x": 22,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d02/f01": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d02/f02": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d02/f03": {
+      "maoDianteira": {
+        "x": 23,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d03/f00": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d03/f01": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d03/f02": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d03/f03": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 39
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d04/f00": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d04/f01": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d04/f02": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d04/f03": {
+      "maoDianteira": {
+        "x": 18,
+        "y": 38
+      },
+      "bocaArma": {
+        "x": 18,
+        "y": 42
+      }
+    },
+    "p07-tronco/disparo/d05/f00": {
+      "maoDianteira": {
+        "x": 17,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 15,
+        "y": 40
+      }
+    },
+    "p07-tronco/disparo/d05/f01": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 15,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d05/f02": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d05/f03": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 37
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 41
+      }
+    },
+    "p07-tronco/disparo/d06/f00": {
+      "maoDianteira": {
+        "x": 15,
+        "y": 35
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 39
+      }
+    },
+    "p07-tronco/disparo/d06/f01": {
+      "maoDianteira": {
+        "x": 15,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 39
+      }
+    },
+    "p07-tronco/disparo/d06/f02": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 40
+      }
+    },
+    "p07-tronco/disparo/d06/f03": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 36
+      },
+      "bocaArma": {
+        "x": 11,
+        "y": 40
+      }
+    },
+    "p07-tronco/disparo/d07/f00": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 33
+      },
+      "bocaArma": {
+        "x": 8,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d07/f01": {
+      "maoDianteira": {
+        "x": 13,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 7,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d07/f02": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d07/f03": {
+      "maoDianteira": {
+        "x": 12,
+        "y": 34
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 36
+      }
+    },
+    "p07-tronco/disparo/d08/f00": {
+      "maoDianteira": {
+        "x": 16,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 8,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d08/f01": {
+      "maoDianteira": {
+        "x": 15,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 7,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d08/f02": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d08/f03": {
+      "maoDianteira": {
+        "x": 14,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 6,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d09/f00": {
+      "maoDianteira": {
+        "x": 22,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 16,
+        "y": 26
+      }
+    },
+    "p07-tronco/disparo/d09/f01": {
+      "maoDianteira": {
+        "x": 21,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 15,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d09/f02": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d09/f03": {
+      "maoDianteira": {
+        "x": 20,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d10/f00": {
+      "maoDianteira": {
+        "x": 26,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d10/f01": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 22,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d10/f02": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d10/f03": {
+      "maoDianteira": {
+        "x": 25,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 21,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d11/f00": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 27,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d11/f01": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d11/f02": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d11/f03": {
+      "maoDianteira": {
+        "x": 28,
+        "y": 27
+      },
+      "bocaArma": {
+        "x": 26,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d12/f00": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d12/f01": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d12/f02": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d12/f03": {
+      "maoDianteira": {
+        "x": 30,
+        "y": 28
+      },
+      "bocaArma": {
+        "x": 30,
+        "y": 24
+      }
+    },
+    "p07-tronco/disparo/d13/f00": {
+      "maoDianteira": {
+        "x": 31,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 33,
+        "y": 26
+      }
+    },
+    "p07-tronco/disparo/d13/f01": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 33,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d13/f02": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d13/f03": {
+      "maoDianteira": {
+        "x": 32,
+        "y": 29
+      },
+      "bocaArma": {
+        "x": 34,
+        "y": 25
+      }
+    },
+    "p07-tronco/disparo/d14/f00": {
+      "maoDianteira": {
+        "x": 33,
+        "y": 31
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 27
+      }
+    },
+    "p07-tronco/disparo/d14/f01": {
+      "maoDianteira": {
+        "x": 33,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 27
+      }
+    },
+    "p07-tronco/disparo/d14/f02": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 26
+      }
+    },
+    "p07-tronco/disparo/d14/f03": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 30
+      },
+      "bocaArma": {
+        "x": 37,
+        "y": 26
+      }
+    },
+    "p07-tronco/disparo/d15/f00": {
+      "maoDianteira": {
+        "x": 34,
+        "y": 33
+      },
+      "bocaArma": {
+        "x": 40,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d15/f01": {
+      "maoDianteira": {
+        "x": 35,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 41,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d15/f02": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 30
+      }
+    },
+    "p07-tronco/disparo/d15/f03": {
+      "maoDianteira": {
+        "x": 36,
+        "y": 32
+      },
+      "bocaArma": {
+        "x": 42,
+        "y": 30
+      }
+    }
+  },
+  "notes": [
+    "bocaArma e maoDianteira sao coordenadas do quadro sem trim; subtrair pivotPixels para obter deslocamento local em relacao aos pes",
+    "nao somar a rotacao continua do cursor ao deslocamento de uma pose ja orientada",
+    "tronco contem arma provisoria W001; icones W002/W003 sao itens/HUD, nao novas animacoes de arma",
+    "tempos de animacao sao proposta visual; eventos de disparo, dano e invulnerabilidade pertencem a logica"
+  ]
+}

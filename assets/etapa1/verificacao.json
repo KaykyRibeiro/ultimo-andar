@@ -1,0 +1,89 @@
+{
+  "command": "node tools/art/verificar-etapa1.mjs",
+  "status": "passed",
+  "checks": {
+    "frames": 498,
+    "uniqueTorsoDirectionsPerState": 16,
+    "animations": 104,
+    "deterministicRegeneration": true,
+    "noClippedDrawingPixels": true,
+    "nonemptyFrames": true,
+    "uniqueAtlasCells": true,
+    "frameBounds": true,
+    "pivots": true,
+    "anchorsOnVisiblePixels": true,
+    "weaponDirectionMatchesScreenAngle": true
+  },
+  "phaser": {
+    "phaser": "3.90.0",
+    "renderer": "CANVAS",
+    "atlases": 5,
+    "frames": 498,
+    "animations": 104,
+    "pivots": "ok",
+    "anchors": "ok"
+  },
+  "browserErrors": [],
+  "files": [
+    {
+      "file": "p07-tronco.png",
+      "bytes": 112556,
+      "sha256": "5955d50266315a1c9869632db7d0691e3b44dfb0c54abcd4493bffc176dda0b8"
+    },
+    {
+      "file": "p07-tronco.json",
+      "bytes": 125402,
+      "sha256": "8b5b3bed5f09679e0375a9ab61a6137246ac1bdb6fec096cdc8253130160bb7d"
+    },
+    {
+      "file": "p07-pernas.png",
+      "bytes": 24259,
+      "sha256": "a9ea90e29a25d5e2626647ef20f460a32a749a7d3c23b9bc6d2f385d0ada0307"
+    },
+    {
+      "file": "p07-pernas.json",
+      "bytes": 41086,
+      "sha256": "156b0269ffa2fe5a465ce2aa7c38b7c757668b75223b8cb9128d0535aeba73b6"
+    },
+    {
+      "file": "e001.png",
+      "bytes": 102728,
+      "sha256": "2141582bded166502d8efcdec0866aa9f1a8c8deebc3855ad3c52ef9617bfc8b"
+    },
+    {
+      "file": "e001.json",
+      "bytes": 143329,
+      "sha256": "a7dbb896e0316e74e302998d6612f0e27c32858e7afa0cf79d3a4d31b39df82d"
+    },
+    {
+      "file": "objetos.png",
+      "bytes": 1171,
+      "sha256": "ec78178e142fe9230721913e3b80e50a8f62c91f723548f3c7d514dd2ebb87c5"
+    },
+    {
+      "file": "objetos.json",
+      "bytes": 2746,
+      "sha256": "76e5b8ffadf5b8633000288510c0ef723bb247527565339f32d5ea423b9ab7d6"
+    },
+    {
+      "file": "tiles.png",
+      "bytes": 1444,
+      "sha256": "7911b7ebb9cac3fef990d1bd269b3eb407d01d9ebf67e56d9d2ccdb305701f2e"
+    },
+    {
+      "file": "tiles.json",
+      "bytes": 2717,
+      "sha256": "6a41277c657469471d29c58e17b841c60a9f222fab1ff32298f59e46032a01a2"
+    },
+    {
+      "file": "manifesto.json",
+      "bytes": 63733,
+      "sha256": "89317a857dc01a963c398f5f860c0eda0435674f0da83829588499b6dd249391"
+    },
+    {
+      "file": "contato.png",
+      "bytes": 57275,
+      "sha256": "1530e62c9d1752cf786eb138140c721ab2a8d241ae316e6415bd0739d733738b"
+    }
+  ]
+}
